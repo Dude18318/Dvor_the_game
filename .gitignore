@@ -12,3 +12,11 @@ tmp/
 *.key
 *.local
 Thumbs.db
+
+.godot/
+build/
+*.pck
+export_credentials.cfg
+*.translation
+
+.vite/

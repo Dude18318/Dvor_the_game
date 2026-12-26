@@ -1,0 +1,55 @@
+[gd_scene format=3]
+[sub_resource type="BoxShape3D" id="r1"]
+size = Vector3(0.32,5.2,0.32)
+[sub_resource type="StandardMaterial3D" id="r3"]
+roughness = 1.0
+texture_filter = 0
+albedo_color = Color(0.2863,0.3294,0.3882,1)
+[sub_resource type="BoxMesh" id="r4"]
+size = Vector3(0.15,5.5,0.15)
+material = SubResource("r3")
+[sub_resource type="StandardMaterial3D" id="r6"]
+roughness = 1.0
+texture_filter = 0
+albedo_color = Color(0.1608,0.1608,0.2078,1)
+[sub_resource type="BoxMesh" id="r7"]
+size = Vector3(0.29,1.1,0.29)
+material = SubResource("r6")
+[sub_resource type="BoxMesh" id="r9"]
+size = Vector3(1.14,0.11,0.12)
+material = SubResource("r3")
+[sub_resource type="BoxMesh" id="r11"]
+size = Vector3(0.81,0.14,0.42)
+material = SubResource("r3")
+[sub_resource type="StandardMaterial3D" id="r13"]
+roughness = 1.0
+texture_filter = 0
+albedo_color = Color(1.0000,0.9098,0.6745,1)
+[sub_resource type="BoxMesh" id="r14"]
+size = Vector3(0.67,0.08,0.35)
+material = SubResource("r13")
+[node name="streetlight" type="StaticBody3D"]
+collision_layer = 2
+[node name="Collider2" type="CollisionShape3D" parent="."]
+position = Vector3(0,2.6,0)
+shape = SubResource("r1")
+[node name="Part5" type="MeshInstance3D" parent="."]
+position = Vector3(0,2.75,0)
+rotation_degrees = Vector3(0,0,0)
+mesh = SubResource("r4")
+[node name="Part8" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.55,0)
+rotation_degrees = Vector3(0,0,0)
+mesh = SubResource("r7")
+[node name="Part10" type="MeshInstance3D" parent="."]
+position = Vector3(0.46,5.6,0)
+rotation_degrees = Vector3(0,0,16)
+mesh = SubResource("r9")
+[node name="Part12" type="MeshInstance3D" parent="."]
+position = Vector3(1,5.74,0)
+rotation_degrees = Vector3(0,0,0)
+mesh = SubResource("r11")
+[node name="Part15" type="MeshInstance3D" parent="."]
+position = Vector3(1,5.64,0)
+rotation_degrees = Vector3(0,0,0)
+mesh = SubResource("r14")

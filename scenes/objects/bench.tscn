@@ -1,0 +1,79 @@
+[gd_scene format=3]
+[sub_resource type="BoxShape3D" id="r1"]
+size = Vector3(2,0.96,0.65)
+[sub_resource type="StandardMaterial3D" id="r3"]
+roughness = 1.0
+texture_filter = 0
+albedo_color = Color(0.2863,0.3294,0.3882,1)
+[sub_resource type="BoxMesh" id="r4"]
+size = Vector3(0.09,0.55,0.54)
+material = SubResource("r3")
+[sub_resource type="StandardMaterial3D" id="r6"]
+roughness = 1.0
+texture_filter = 0
+albedo_color = Color(0.1608,0.1608,0.2078,1)
+[sub_resource type="BoxMesh" id="r7"]
+size = Vector3(0.08,0.68,0.07)
+material = SubResource("r6")
+[sub_resource type="StandardMaterial3D" id="r11"]
+roughness = 1.0
+texture_filter = 0
+albedo_color = Color(0.7255,0.4000,0.2118,1)
+[sub_resource type="BoxMesh" id="r12"]
+size = Vector3(2,0.08,0.16)
+material = SubResource("r11")
+[sub_resource type="BoxMesh" id="r14"]
+size = Vector3(2,0.11,0.07)
+material = SubResource("r11")
+[sub_resource type="StandardMaterial3D" id="r17"]
+roughness = 1.0
+texture_filter = 0
+albedo_color = Color(0.9373,0.6784,0.3882,1)
+[sub_resource type="BoxMesh" id="r18"]
+size = Vector3(2,0.11,0.07)
+material = SubResource("r17")
+[node name="bench" type="StaticBody3D"]
+collision_layer = 2
+[node name="Collider2" type="CollisionShape3D" parent="."]
+position = Vector3(0,0.48,0)
+shape = SubResource("r1")
+[node name="Part5" type="MeshInstance3D" parent="."]
+position = Vector3(-0.8,0.28,0)
+rotation_degrees = Vector3(0,0,0)
+mesh = SubResource("r4")
+[node name="Part8" type="MeshInstance3D" parent="."]
+position = Vector3(-0.8,0.7,-0.25)
+rotation_degrees = Vector3(0,0,0)
+mesh = SubResource("r7")
+[node name="Part9" type="MeshInstance3D" parent="."]
+position = Vector3(0.8,0.28,0)
+rotation_degrees = Vector3(0,0,0)
+mesh = SubResource("r4")
+[node name="Part10" type="MeshInstance3D" parent="."]
+position = Vector3(0.8,0.7,-0.25)
+rotation_degrees = Vector3(0,0,0)
+mesh = SubResource("r7")
+[node name="Part13" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.55,-0.19)
+rotation_degrees = Vector3(0,0,0)
+mesh = SubResource("r12")
+[node name="Part15" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.72,-0.22)
+rotation_degrees = Vector3(0,0,0)
+mesh = SubResource("r14")
+[node name="Part16" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.55,0)
+rotation_degrees = Vector3(0,0,0)
+mesh = SubResource("r12")
+[node name="Part19" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.86,-0.22)
+rotation_degrees = Vector3(0,0,0)
+mesh = SubResource("r18")
+[node name="Part20" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.55,0.19)
+rotation_degrees = Vector3(0,0,0)
+mesh = SubResource("r12")
+[node name="Part21" type="MeshInstance3D" parent="."]
+position = Vector3(0,1,-0.22)
+rotation_degrees = Vector3(0,0,0)
+mesh = SubResource("r14")

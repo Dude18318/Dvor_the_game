@@ -1,0 +1,271 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/world/car.gd" id="script"]
+[sub_resource type="BoxShape3D" id="r1"]
+size = Vector3(4.35,1.48,1.9)
+[sub_resource type="StandardMaterial3D" id="r3"]
+roughness = 1.0
+texture_filter = 0
+albedo_color = Color(0.8157,0.7098,0.5255,1)
+[sub_resource type="BoxMesh" id="r4"]
+size = Vector3(4.35,0.61,1.84)
+material = SubResource("r3")
+[sub_resource type="StandardMaterial3D" id="r6"]
+roughness = 1.0
+texture_filter = 0
+albedo_color = Color(0.1529,0.2196,0.2627,1)
+[sub_resource type="BoxMesh" id="r7"]
+size = Vector3(2.61,0.62,1.65)
+material = SubResource("r6")
+[sub_resource type="BoxMesh" id="r9"]
+size = Vector3(2.29,0.1,1.72)
+material = SubResource("r3")
+[sub_resource type="StandardMaterial3D" id="r11"]
+roughness = 1.0
+texture_filter = 0
+albedo_color = Color(0.2745,0.3490,0.4078,1)
+[sub_resource type="BoxMesh" id="r12"]
+size = Vector3(0.08,0.72,1.68)
+material = SubResource("r11")
+[sub_resource type="StandardMaterial3D" id="r14"]
+roughness = 1.0
+texture_filter = 0
+albedo_color = Color(0.2863,0.3294,0.3882,1)
+[sub_resource type="BoxMesh" id="r15"]
+size = Vector3(0.13,0.16,1.91)
+material = SubResource("r14")
+[sub_resource type="StandardMaterial3D" id="r17"]
+roughness = 1.0
+texture_filter = 0
+albedo_color = Color(0.1608,0.1608,0.2078,1)
+[sub_resource type="BoxMesh" id="r18"]
+size = Vector3(0.04,0.22,0.8)
+material = SubResource("r17")
+[sub_resource type="StandardMaterial3D" id="r20"]
+roughness = 1.0
+texture_filter = 0
+albedo_color = Color(0.8941,0.8314,0.6941,1)
+[sub_resource type="BoxMesh" id="r21"]
+size = Vector3(0.04,0.11,0.42)
+material = SubResource("r20")
+[sub_resource type="BoxMesh" id="r23"]
+size = Vector3(0.09,0.62,0.05)
+material = SubResource("r3")
+[sub_resource type="BoxMesh" id="r25"]
+size = Vector3(0.2,0.14,0.21)
+material = SubResource("r3")
+[sub_resource type="BoxMesh" id="r27"]
+size = Vector3(3.8,0.07,0.02)
+material = SubResource("r17")
+[sub_resource type="StandardMaterial3D" id="r29"]
+roughness = 1.0
+texture_filter = 0
+albedo_color = Color(0.9412,0.3176,0.1647,1)
+[sub_resource type="BoxMesh" id="r30"]
+size = Vector3(0.08,0.22,0.46)
+material = SubResource("r29")
+[sub_resource type="CylinderMesh" id="r32"]
+top_radius = 0.375
+bottom_radius = 0.375
+radial_segments = 12
+height = 0.24
+material = SubResource("r17")
+[sub_resource type="StandardMaterial3D" id="r34"]
+roughness = 1.0
+texture_filter = 0
+albedo_color = Color(0.6667,0.6431,0.5804,1)
+[sub_resource type="CylinderMesh" id="r35"]
+top_radius = 0.195
+bottom_radius = 0.195
+radial_segments = 12
+height = 0.04
+material = SubResource("r34")
+[sub_resource type="BoxMesh" id="r37"]
+size = Vector3(0.19,0.05,0.035)
+material = SubResource("r14")
+[sub_resource type="StandardMaterial3D" id="r50"]
+roughness = 1.0
+texture_filter = 0
+albedo_color = Color(1.0000,0.9255,0.6706,1)
+[sub_resource type="BoxMesh" id="r51"]
+size = Vector3(0.08,0.22,0.46)
+material = SubResource("r50")
+[node name="taxi" type="StaticBody3D"]
+collision_layer = 2
+script = ExtResource("script")
+paint = 0
+[node name="Collider2" type="CollisionShape3D" parent="."]
+position = Vector3(0,0.74,0)
+shape = SubResource("r1")
+[node name="Part5" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.59,0)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r4")
+[node name="Part8" type="MeshInstance3D" parent="."]
+position = Vector3(-0.14,1.15,0)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r7")
+[node name="Part10" type="MeshInstance3D" parent="."]
+position = Vector3(-0.14,1.49,0)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r9")
+[node name="Part13" type="MeshInstance3D" parent="."]
+position = Vector3(-1.48,1.16,0)
+rotation_degrees = Vector3(0,0,-28)
+cast_shadow = 3
+mesh = SubResource("r12")
+[node name="Part16" type="MeshInstance3D" parent="."]
+position = Vector3(-2.17,0.42,0)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r15")
+[node name="Part19" type="MeshInstance3D" parent="."]
+position = Vector3(-2.19,0.7,0)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r18")
+[node name="Part22" type="MeshInstance3D" parent="."]
+position = Vector3(-2.22,0.58,0)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r21")
+[node name="Part24" type="MeshInstance3D" parent="."]
+position = Vector3(-0.15,1.13,-0.84)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r23")
+[node name="Part26" type="MeshInstance3D" parent="."]
+position = Vector3(0.83,1,-0.96)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r25")
+[node name="Part28" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.4,-0.94)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r27")
+[node name="Part31" type="MeshInstance3D" parent="."]
+position = Vector3(-2.18,0.71,-0.65)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r30")
+[node name="Part33" type="MeshInstance3D" parent="."]
+position = Vector3(-1.42,0.36,-0.9)
+rotation_degrees = Vector3(90,0,0)
+cast_shadow = 3
+mesh = SubResource("r32")
+[node name="Part36" type="MeshInstance3D" parent="."]
+position = Vector3(-1.42,0.36,-1.03)
+rotation_degrees = Vector3(90,0,0)
+cast_shadow = 3
+mesh = SubResource("r35")
+[node name="Part38" type="MeshInstance3D" parent="."]
+position = Vector3(-0.6,0.79,-0.93)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r37")
+[node name="Part39" type="MeshInstance3D" parent="."]
+position = Vector3(-2.18,0.71,0.65)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r30")
+[node name="Part40" type="MeshInstance3D" parent="."]
+position = Vector3(-1.42,0.36,0.9)
+rotation_degrees = Vector3(90,0,0)
+cast_shadow = 3
+mesh = SubResource("r32")
+[node name="Part41" type="MeshInstance3D" parent="."]
+position = Vector3(-1.42,0.36,1.03)
+rotation_degrees = Vector3(90,0,0)
+cast_shadow = 3
+mesh = SubResource("r35")
+[node name="Part42" type="MeshInstance3D" parent="."]
+position = Vector3(-0.6,0.79,0.93)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r37")
+[node name="Part43" type="MeshInstance3D" parent="."]
+position = Vector3(1.2000000000000002,1.16,0)
+rotation_degrees = Vector3(0,0,28)
+cast_shadow = 3
+mesh = SubResource("r12")
+[node name="Part44" type="MeshInstance3D" parent="."]
+position = Vector3(2.17,0.42,0)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r15")
+[node name="Part45" type="MeshInstance3D" parent="."]
+position = Vector3(2.19,0.7,0)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r18")
+[node name="Part46" type="MeshInstance3D" parent="."]
+position = Vector3(2.22,0.58,0)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r21")
+[node name="Part47" type="MeshInstance3D" parent="."]
+position = Vector3(-0.15,1.13,0.84)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r23")
+[node name="Part48" type="MeshInstance3D" parent="."]
+position = Vector3(0.83,1,0.96)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r25")
+[node name="Part49" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.4,0.94)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r27")
+[node name="Part52" type="MeshInstance3D" parent="."]
+position = Vector3(2.18,0.71,-0.65)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r51")
+[node name="Part53" type="MeshInstance3D" parent="."]
+position = Vector3(1.42,0.36,-0.9)
+rotation_degrees = Vector3(90,0,0)
+cast_shadow = 3
+mesh = SubResource("r32")
+[node name="Part54" type="MeshInstance3D" parent="."]
+position = Vector3(1.42,0.36,-1.03)
+rotation_degrees = Vector3(90,0,0)
+cast_shadow = 3
+mesh = SubResource("r35")
+[node name="Part55" type="MeshInstance3D" parent="."]
+position = Vector3(0.6,0.79,-0.93)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r37")
+[node name="Part56" type="MeshInstance3D" parent="."]
+position = Vector3(2.18,0.71,0.65)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r51")
+[node name="Part57" type="MeshInstance3D" parent="."]
+position = Vector3(1.42,0.36,0.9)
+rotation_degrees = Vector3(90,0,0)
+cast_shadow = 3
+mesh = SubResource("r32")
+[node name="Part58" type="MeshInstance3D" parent="."]
+position = Vector3(1.42,0.36,1.03)
+rotation_degrees = Vector3(90,0,0)
+cast_shadow = 3
+mesh = SubResource("r35")
+[node name="Part59" type="MeshInstance3D" parent="."]
+position = Vector3(0.6,0.79,0.93)
+rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
+mesh = SubResource("r37")
+
+[node name="Body" type="Sprite3D" parent="."]
+position = Vector3(0,1.02,0)
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+cast_shadow = 0
+pixel_size = 0.0148

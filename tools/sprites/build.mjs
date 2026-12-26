@@ -1,11 +1,11 @@
 import sharp from "sharp";
 import { mkdir } from "node:fs/promises";
 const input = process.argv[2] ?? "references/obrygan.png",
-  dir = "public/assets/characters/obrygan";
+  dir = "assets/characters/obrygan";
 await mkdir(dir, { recursive: true });
 const { width, height } = await sharp(input).metadata();
 console.log(width, height);
-const layers = [];
+await mkdir("tmp",{recursive:true}); const layers = [];
 for (let i = 0; i < 8; i++) {
   const left = Math.round(((i % 4) * width) / 4),
     top = Math.round(((i >> 2) * height) / 2);
@@ -64,4 +64,4 @@ await sharp({
 })
   .composite(layers)
   .png()
-  .toFile(dir + "/walk.png");
+  .toFile("tmp/walk.png");
