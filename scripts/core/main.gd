@@ -9,7 +9,8 @@ var mode := Mode.EXPLORATION
 var pending: bool = false
 var pointer: Vector2
 var elapsed: float = 0.0
-var faded: Array[GeometryInstance3D] = []
+var cutaway := preload("res://scripts/world/cutaway.gd").new()
+
 
 func _ready() -> void:
 	rig.target = player
@@ -67,17 +68,14 @@ func _physics_process(delta: float) -> void:
 	$Target.visible = elapsed > 0
 	var focus: Vector3 = player.global_position + Vector3.UP*0.65
 	var obstacle := space.intersect_ray(PhysicsRayQueryParameters3D.create(focus,focus+camera.global_basis.z*40,10))
-	for part in faded:
-		part.transparency = 0
-	faded.clear()
-	if obstacle:
-		var blocker: Node = obstacle.collider
-		if blocker.name == "Crown":
-			blocker = blocker.get_parent()
-		for child in blocker.get_children():
-			if child is GeometryInstance3D:
-				child.transparency = 0.74
-				faded.append(child)
+	var blocker: StaticBody3D = obstacle.get("collider")
+	var house := blocker != null and blocker.has_node("CoreCollider")
+	cutaway.update(blocker if house else null, focus)
+	var covered := blocker != null and not house
+	var sprite: AnimatedSprite3D = player.sprite
+	if sprite.no_depth_test != covered:
+		sprite.no_depth_test = covered
+		sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED if covered else SpriteBase3D.ALPHA_CUT_DISCARD
+		sprite.render_priority = 10 if covered else 0
 	if hud.debug.visible:
 		hud.update_debug(player,rig,world_to_cell(player.position),Mode.keys()[mode])
-

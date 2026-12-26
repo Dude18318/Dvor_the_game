@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/substation-front.png" id="front"]
+[ext_resource type="Texture2D" path="res://assets/textures/substation-east.png" id="east"]
+[ext_resource type="Texture2D" path="res://assets/textures/substation-back.png" id="back"]
+[ext_resource type="Texture2D" path="res://assets/textures/substation-west.png" id="west"]
+[ext_resource type="Texture2D" path="res://assets/textures/substation-roof.png" id="roof"]
+
+[sub_resource type="BoxShape3D" id="Volume"]
+size = Vector3(6, 3.55, 3.2)
+
+[sub_resource type="StandardMaterial3D" id="Metal"]
+albedo_color = Color(0.54,0.59,0.63,1)
+
+[sub_resource type="StandardMaterial3D" id="Trim"]
+albedo_color = Color(0.22,0.23,0.25,1)
+
+[sub_resource type="StandardMaterial3D" id="mat_front"]
+texture_filter = 0
+roughness = 1.0
+albedo_color = Color(0.84,0.84,0.86,1)
+albedo_texture = ExtResource("front")
+
+[sub_resource type="QuadMesh" id="wall_front"]
+size = Vector2(6,3.25)
+material = SubResource("mat_front")
+
+[sub_resource type="StandardMaterial3D" id="mat_east"]
+texture_filter = 0
+roughness = 1.0
+albedo_color = Color(0.84,0.84,0.86,1)
+albedo_texture = ExtResource("east")
+
+[sub_resource type="QuadMesh" id="wall_east"]
+size = Vector2(3.2,3.25)
+material = SubResource("mat_east")
+
+[sub_resource type="StandardMaterial3D" id="mat_back"]
+texture_filter = 0
+roughness = 1.0
+albedo_color = Color(0.84,0.84,0.86,1)
+albedo_texture = ExtResource("back")
+
+[sub_resource type="QuadMesh" id="wall_back"]
+size = Vector2(6,3.25)
+material = SubResource("mat_back")
+
+[sub_resource type="StandardMaterial3D" id="mat_west"]
+texture_filter = 0
+roughness = 1.0
+albedo_color = Color(0.84,0.84,0.86,1)
+albedo_texture = ExtResource("west")
+
+[sub_resource type="QuadMesh" id="wall_west"]
+size = Vector2(3.2,3.25)
+material = SubResource("mat_west")
+
+[sub_resource type="StandardMaterial3D" id="mat_roof"]
+texture_filter = 0
+roughness = 1.0
+albedo_color = Color(0.84,0.84,0.86,1)
+albedo_texture = ExtResource("roof")
+
+[sub_resource type="BoxMesh" id="Core"]
+size = Vector3(5.98,3.24,3.18)
+material = SubResource("Trim")
+
+[sub_resource type="BoxMesh" id="Band"]
+size = Vector3(6.12,0.11,3.32)
+material = SubResource("Trim")
+
+[sub_resource type="BoxMesh" id="Roof"]
+size = Vector3(6.16,0.12,3.36)
+material = SubResource("mat_roof")
+
+[sub_resource type="BoxMesh" id="North"]
+size = Vector3(6.25,0.21,0.15)
+material = SubResource("Metal")
+
+[sub_resource type="BoxMesh" id="South"]
+size = Vector3(6.25,0.21,0.15)
+material = SubResource("Metal")
+
+[sub_resource type="BoxMesh" id="Left"]
+size = Vector3(0.15,0.21,3.15)
+material = SubResource("Metal")
+
+[sub_resource type="BoxMesh" id="Right"]
+size = Vector3(0.15,0.21,3.15)
+material = SubResource("Metal")
+
+[node name="Substation" type="StaticBody3D"]
+collision_layer = 2
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0,1.775,0)
+shape = SubResource("Volume")
+
+[node name="FRONTWall" type="MeshInstance3D" parent="."]
+position = Vector3(0,1.625,1.6)
+rotation_degrees = Vector3(0,0,0)
+mesh = SubResource("wall_front")
+
+[node name="EASTWall" type="MeshInstance3D" parent="."]
+position = Vector3(3,1.625,0)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("wall_east")
+
+[node name="BACKWall" type="MeshInstance3D" parent="."]
+position = Vector3(0,1.625,-1.6)
+rotation_degrees = Vector3(0,180,0)
+mesh = SubResource("wall_back")
+
+[node name="WESTWall" type="MeshInstance3D" parent="."]
+position = Vector3(-3,1.625,0)
+rotation_degrees = Vector3(0,270,0)
+mesh = SubResource("wall_west")
+
+[node name="Core" type="MeshInstance3D" parent="."]
+position = Vector3(0,1.62,0)
+mesh = SubResource("Core")
+
+[node name="Band" type="MeshInstance3D" parent="."]
+position = Vector3(0,3.28,0)
+mesh = SubResource("Band")
+
+[node name="Roof" type="MeshInstance3D" parent="."]
+position = Vector3(0,3.375,0)
+mesh = SubResource("Roof")
+
+[node name="North" type="MeshInstance3D" parent="."]
+position = Vector3(0,3.48,-1.65)
+mesh = SubResource("North")
+
+[node name="South" type="MeshInstance3D" parent="."]
+position = Vector3(0,3.48,1.65)
+mesh = SubResource("South")
+
+[node name="Left" type="MeshInstance3D" parent="."]
+position = Vector3(-3.05,3.48,0)
+mesh = SubResource("Left")
+
+[node name="Right" type="MeshInstance3D" parent="."]
+position = Vector3(3.05,3.48,0)
+mesh = SubResource("Right")

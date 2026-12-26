@@ -1,4 +1,5 @@
 [gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/world/bench.gd" id="views"]
 [sub_resource type="BoxShape3D" id="r1"]
 size = Vector3(2,0.96,0.65)
 [sub_resource type="StandardMaterial3D" id="r3"]
@@ -34,46 +35,65 @@ size = Vector3(2,0.11,0.07)
 material = SubResource("r17")
 [node name="bench" type="StaticBody3D"]
 collision_layer = 2
+script = ExtResource("views")
 [node name="Collider2" type="CollisionShape3D" parent="."]
 position = Vector3(0,0.48,0)
 shape = SubResource("r1")
 [node name="Part5" type="MeshInstance3D" parent="."]
 position = Vector3(-0.8,0.28,0)
 rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
 mesh = SubResource("r4")
 [node name="Part8" type="MeshInstance3D" parent="."]
 position = Vector3(-0.8,0.7,-0.25)
 rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
 mesh = SubResource("r7")
 [node name="Part9" type="MeshInstance3D" parent="."]
 position = Vector3(0.8,0.28,0)
 rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
 mesh = SubResource("r4")
 [node name="Part10" type="MeshInstance3D" parent="."]
 position = Vector3(0.8,0.7,-0.25)
 rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
 mesh = SubResource("r7")
 [node name="Part13" type="MeshInstance3D" parent="."]
 position = Vector3(0,0.55,-0.19)
 rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
 mesh = SubResource("r12")
 [node name="Part15" type="MeshInstance3D" parent="."]
 position = Vector3(0,0.72,-0.22)
 rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
 mesh = SubResource("r14")
 [node name="Part16" type="MeshInstance3D" parent="."]
 position = Vector3(0,0.55,0)
 rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
 mesh = SubResource("r12")
 [node name="Part19" type="MeshInstance3D" parent="."]
 position = Vector3(0,0.86,-0.22)
 rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
 mesh = SubResource("r18")
 [node name="Part20" type="MeshInstance3D" parent="."]
 position = Vector3(0,0.55,0.19)
 rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
 mesh = SubResource("r12")
 [node name="Part21" type="MeshInstance3D" parent="."]
 position = Vector3(0,1,-0.22)
 rotation_degrees = Vector3(0,0,0)
+cast_shadow = 3
 mesh = SubResource("r14")
+
+[node name="Slats" type="Sprite3D" parent="."]
+position = Vector3(0,0.55,0)
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+pixel_size = 0.0122
+cast_shadow = 0

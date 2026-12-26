@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/rug-pothole.png" id="rug"]
+
+[sub_resource type="StandardMaterial3D" id="fabric"]
+transparency = 1
+render_priority = -2
+texture_filter = 0
+albedo_texture = ExtResource("rug")
+albedo_color = Color(0.8,0.8,0.8,1)
+roughness = 1.0
+
+[sub_resource type="PlaneMesh" id="patch"]
+size = Vector2(3.2,3.2)
+material = SubResource("fabric")
+
+[node name="RugPothole" type="MeshInstance3D"]
+cast_shadow = 0
+mesh = SubResource("patch")

@@ -1,0 +1,438 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/apartment_block.tscn" id="block"]
+[ext_resource type="Texture2D" path="res://assets/textures/oskol-right.png" id="windows"]
+[ext_resource type="Texture2D" path="res://assets/textures/oskol-side.png" id="panels"]
+
+[sub_resource type="StandardMaterial3D" id="Cement"]
+albedo_color = Color(0.64,0.61,0.55,1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Stone"]
+albedo_color = Color(0.42,0.39,0.35,1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Dark"]
+albedo_color = Color(0.28,0.26,0.24,1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Trim"]
+albedo_color = Color(0.73,0.71,0.66,1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="CoreCollider"]
+size = Vector3(12.4, 27, 7.2)
+
+[sub_resource type="BoxMesh" id="Core"]
+size = Vector3(12.4, 26.5, 7.2)
+material = SubResource("Cement")
+
+[sub_resource type="BoxShape3D" id="EastCollider"]
+size = Vector3(11.2, 21.5, 8)
+
+[sub_resource type="BoxMesh" id="EastWing"]
+size = Vector3(11.2, 21, 8)
+material = SubResource("Cement")
+
+[sub_resource type="StandardMaterial3D" id="EastPanelsMat"]
+albedo_texture = ExtResource("panels")
+albedo_color = Color(0.82,0.82,0.84,1)
+texture_filter = 0
+uv1_scale = Vector3(1, 0.768, 1)
+uv1_offset = Vector3(0,0,0)
+
+[sub_resource type="QuadMesh" id="EastPanels"]
+size = Vector2(8,21.5)
+material = SubResource("EastPanelsMat")
+
+[sub_resource type="StandardMaterial3D" id="EastWindowsMat"]
+albedo_texture = ExtResource("windows")
+albedo_color = Color(0.82,0.82,0.84,1)
+texture_filter = 0
+uv1_scale = Vector3(2, 0.768, 1)
+uv1_offset = Vector3(0,0,0)
+
+[sub_resource type="QuadMesh" id="EastWindows"]
+size = Vector2(11.2,21.5)
+material = SubResource("EastWindowsMat")
+
+[sub_resource type="StandardMaterial3D" id="RearMat"]
+albedo_texture = ExtResource("panels")
+albedo_color = Color(0.82,0.82,0.84,1)
+texture_filter = 0
+uv1_scale = Vector3(0.689, 1, 1)
+uv1_offset = Vector3(0.311,0,0)
+
+[sub_resource type="QuadMesh" id="Rear"]
+size = Vector2(12.4,27)
+material = SubResource("RearMat")
+
+[sub_resource type="StandardMaterial3D" id="UpperRearMat"]
+albedo_texture = ExtResource("panels")
+albedo_color = Color(0.82,0.82,0.84,1)
+texture_filter = 0
+uv1_scale = Vector3(0.622, 0.768, 1)
+uv1_offset = Vector3(0,0,0)
+
+[sub_resource type="QuadMesh" id="UpperRear"]
+size = Vector2(11.2,21.5)
+material = SubResource("UpperRearMat")
+
+[sub_resource type="BoxMesh" id="Soffit"]
+size = Vector3(11.2, 1.55, 8.02)
+material = SubResource("Dark")
+
+[sub_resource type="BoxMesh" id="FrontLintel"]
+size = Vector3(11.24, 1.45, 0.76)
+material = SubResource("Trim")
+
+[sub_resource type="BoxMesh" id="FrontCap"]
+size = Vector3(11.28, 0.1, 0.8)
+material = SubResource("Stone")
+
+[sub_resource type="BoxMesh" id="FrontSeam"]
+size = Vector3(0.04, 1.45, 0.025)
+material = SubResource("Dark")
+
+[sub_resource type="BoxMesh" id="FrontShade"]
+size = Vector3(11.22, 0.17, 0.8)
+material = SubResource("Stone")
+
+[sub_resource type="BoxMesh" id="BackLintel"]
+size = Vector3(11.24, 1.45, 0.76)
+material = SubResource("Trim")
+
+[sub_resource type="BoxMesh" id="BackCap"]
+size = Vector3(11.28, 0.1, 0.8)
+material = SubResource("Stone")
+
+[sub_resource type="BoxMesh" id="BackSeam"]
+size = Vector3(0.04, 1.45, 0.025)
+material = SubResource("Dark")
+
+[sub_resource type="BoxMesh" id="BackShade"]
+size = Vector3(11.22, 0.17, 0.8)
+material = SubResource("Stone")
+
+[sub_resource type="BoxMesh" id="Support0"]
+size = Vector3(0.34, 4.04, 9.1)
+material = SubResource("Stone")
+
+[sub_resource type="BoxShape3D" id="Barrier0"]
+size = Vector3(0.46, 4, 9.38)
+
+[sub_resource type="BoxMesh" id="Island0"]
+size = Vector3(0.64, 0.15, 9.65)
+material = SubResource("Cement")
+
+[sub_resource type="BoxMesh" id="Front0Pillar"]
+size = Vector3(0.49, 3.97, 0.81)
+material = SubResource("Cement")
+
+[sub_resource type="BoxMesh" id="Front0Base"]
+size = Vector3(0.51, 0.74, 0.84)
+material = SubResource("Stone")
+
+[sub_resource type="BoxMesh" id="Front0Band"]
+size = Vector3(0.52, 0.07, 0.86)
+material = SubResource("Dark")
+
+[sub_resource type="BoxMesh" id="Back0Pillar"]
+size = Vector3(0.49, 3.97, 0.81)
+material = SubResource("Cement")
+
+[sub_resource type="BoxMesh" id="Back0Base"]
+size = Vector3(0.51, 0.74, 0.84)
+material = SubResource("Stone")
+
+[sub_resource type="BoxMesh" id="Back0Band"]
+size = Vector3(0.52, 0.07, 0.86)
+material = SubResource("Dark")
+
+[sub_resource type="BoxMesh" id="Support1"]
+size = Vector3(0.34, 4.04, 9.1)
+material = SubResource("Stone")
+
+[sub_resource type="BoxShape3D" id="Barrier1"]
+size = Vector3(0.46, 4, 9.38)
+
+[sub_resource type="BoxMesh" id="Island1"]
+size = Vector3(0.64, 0.15, 9.65)
+material = SubResource("Cement")
+
+[sub_resource type="BoxMesh" id="Front1Pillar"]
+size = Vector3(0.49, 3.97, 0.81)
+material = SubResource("Cement")
+
+[sub_resource type="BoxMesh" id="Front1Base"]
+size = Vector3(0.51, 0.74, 0.84)
+material = SubResource("Stone")
+
+[sub_resource type="BoxMesh" id="Front1Band"]
+size = Vector3(0.52, 0.07, 0.86)
+material = SubResource("Dark")
+
+[sub_resource type="BoxMesh" id="Back1Pillar"]
+size = Vector3(0.49, 3.97, 0.81)
+material = SubResource("Cement")
+
+[sub_resource type="BoxMesh" id="Back1Base"]
+size = Vector3(0.51, 0.74, 0.84)
+material = SubResource("Stone")
+
+[sub_resource type="BoxMesh" id="Back1Band"]
+size = Vector3(0.52, 0.07, 0.86)
+material = SubResource("Dark")
+
+[sub_resource type="BoxMesh" id="Support2"]
+size = Vector3(0.34, 4.04, 9.1)
+material = SubResource("Stone")
+
+[sub_resource type="BoxShape3D" id="Barrier2"]
+size = Vector3(0.46, 4, 9.38)
+
+[sub_resource type="BoxMesh" id="Island2"]
+size = Vector3(0.64, 0.15, 9.65)
+material = SubResource("Cement")
+
+[sub_resource type="BoxMesh" id="Front2Pillar"]
+size = Vector3(0.49, 3.97, 0.81)
+material = SubResource("Cement")
+
+[sub_resource type="BoxMesh" id="Front2Base"]
+size = Vector3(0.51, 0.74, 0.84)
+material = SubResource("Stone")
+
+[sub_resource type="BoxMesh" id="Front2Band"]
+size = Vector3(0.52, 0.07, 0.86)
+material = SubResource("Dark")
+
+[sub_resource type="BoxMesh" id="Back2Pillar"]
+size = Vector3(0.49, 3.97, 0.81)
+material = SubResource("Cement")
+
+[sub_resource type="BoxMesh" id="Back2Base"]
+size = Vector3(0.51, 0.74, 0.84)
+material = SubResource("Stone")
+
+[sub_resource type="BoxMesh" id="Back2Band"]
+size = Vector3(0.52, 0.07, 0.86)
+material = SubResource("Dark")
+
+[sub_resource type="StandardMaterial3D" id="RoofSurface"]
+albedo_color = Color(0.384,0.388,0.384,1)
+
+[sub_resource type="BoxMesh" id="RoofDeck"]
+size = Vector3(23.2,0.06,6.96)
+material = SubResource("RoofSurface")
+
+[sub_resource type="BoxMesh" id="DeckExtension"]
+size = Vector3(10.75,0.06,0.76)
+material = SubResource("RoofSurface")
+
+[sub_resource type="BoxMesh" id="RearEdge"]
+size = Vector3(23.38,0.51,0.22)
+material = SubResource("Trim")
+
+[sub_resource type="BoxMesh" id="FrontEdge"]
+size = Vector3(11.2,0.51,0.22)
+material = SubResource("Trim")
+
+[node name="ArchBlock" instance=ExtResource("block")]
+
+[node name="CoreCollider" parent="."]
+position = Vector3(-2.8, 13.5, -0.4)
+shape = SubResource("CoreCollider")
+
+[node name="Core" parent="."]
+position = Vector3(-2.8, 13.25, -0.4)
+mesh = SubResource("Core")
+
+[node name="EastCollider" parent="."]
+position = Vector3(9, 16.25, 0)
+shape = SubResource("EastCollider")
+
+[node name="EastWing" parent="."]
+position = Vector3(9, 16, 0)
+mesh = SubResource("EastWing")
+
+[node name="EastPanels" parent="."]
+position = Vector3(14.612, 16.25, 0)
+mesh = SubResource("EastPanels")
+
+[node name="EastWindows" parent="."]
+position = Vector3(9, 16.25, 4.014)
+mesh = SubResource("EastWindows")
+
+[node name="Rear" parent="."]
+position = Vector3(-2.8, 13.5, -4.012)
+mesh = SubResource("Rear")
+
+[node name="UpperRear" type="MeshInstance3D" parent="."]
+position = Vector3(9, 16.25, -4.012)
+mesh = SubResource("UpperRear")
+rotation_degrees = Vector3(0,180,0)
+cast_shadow = 0
+
+[node name="Soffit" type="MeshInstance3D" parent="."]
+position = Vector3(9, 4.73, 0)
+mesh = SubResource("Soffit")
+
+[node name="FrontLintel" type="MeshInstance3D" parent="."]
+position = Vector3(9, 4.85, 4.26)
+mesh = SubResource("FrontLintel")
+
+[node name="FrontCap" type="MeshInstance3D" parent="."]
+position = Vector3(9, 5.61, 4.26)
+mesh = SubResource("FrontCap")
+
+[node name="FrontSeam" type="MeshInstance3D" parent="."]
+position = Vector3(9, 4.85, 4.648)
+mesh = SubResource("FrontSeam")
+
+[node name="FrontShade" type="MeshInstance3D" parent="."]
+position = Vector3(9, 4.04, 4.25)
+mesh = SubResource("FrontShade")
+
+[node name="BackLintel" type="MeshInstance3D" parent="."]
+position = Vector3(9, 4.85, -4.26)
+mesh = SubResource("BackLintel")
+
+[node name="BackCap" type="MeshInstance3D" parent="."]
+position = Vector3(9, 5.61, -4.26)
+mesh = SubResource("BackCap")
+
+[node name="BackSeam" type="MeshInstance3D" parent="."]
+position = Vector3(9, 4.85, -4.648)
+mesh = SubResource("BackSeam")
+
+[node name="BackShade" type="MeshInstance3D" parent="."]
+position = Vector3(9, 4.04, -4.25)
+mesh = SubResource("BackShade")
+
+[node name="Support0" type="MeshInstance3D" parent="."]
+position = Vector3(3.56, 2.02, 0)
+mesh = SubResource("Support0")
+
+[node name="Barrier0" type="CollisionShape3D" parent="."]
+position = Vector3(3.56, 2, 0)
+shape = SubResource("Barrier0")
+
+[node name="Island0" type="MeshInstance3D" parent="."]
+position = Vector3(3.56, 0.075, 0)
+mesh = SubResource("Island0")
+
+[node name="Front0Pillar" type="MeshInstance3D" parent="."]
+position = Vector3(3.56, 2.1, 4.19)
+mesh = SubResource("Front0Pillar")
+
+[node name="Front0Base" type="MeshInstance3D" parent="."]
+position = Vector3(3.56, 0.52, 4.19)
+mesh = SubResource("Front0Base")
+
+[node name="Front0Band" type="MeshInstance3D" parent="."]
+position = Vector3(3.56, 0.87, 4.19)
+mesh = SubResource("Front0Band")
+
+[node name="Back0Pillar" type="MeshInstance3D" parent="."]
+position = Vector3(3.56, 2.1, -4.19)
+mesh = SubResource("Back0Pillar")
+
+[node name="Back0Base" type="MeshInstance3D" parent="."]
+position = Vector3(3.56, 0.52, -4.19)
+mesh = SubResource("Back0Base")
+
+[node name="Back0Band" type="MeshInstance3D" parent="."]
+position = Vector3(3.56, 0.87, -4.19)
+mesh = SubResource("Back0Band")
+
+[node name="Support1" type="MeshInstance3D" parent="."]
+position = Vector3(9, 2.02, 0)
+mesh = SubResource("Support1")
+
+[node name="Barrier1" type="CollisionShape3D" parent="."]
+position = Vector3(9, 2, 0)
+shape = SubResource("Barrier1")
+
+[node name="Island1" type="MeshInstance3D" parent="."]
+position = Vector3(9, 0.075, 0)
+mesh = SubResource("Island1")
+
+[node name="Front1Pillar" type="MeshInstance3D" parent="."]
+position = Vector3(9, 2.1, 4.19)
+mesh = SubResource("Front1Pillar")
+
+[node name="Front1Base" type="MeshInstance3D" parent="."]
+position = Vector3(9, 0.52, 4.19)
+mesh = SubResource("Front1Base")
+
+[node name="Front1Band" type="MeshInstance3D" parent="."]
+position = Vector3(9, 0.87, 4.19)
+mesh = SubResource("Front1Band")
+
+[node name="Back1Pillar" type="MeshInstance3D" parent="."]
+position = Vector3(9, 2.1, -4.19)
+mesh = SubResource("Back1Pillar")
+
+[node name="Back1Base" type="MeshInstance3D" parent="."]
+position = Vector3(9, 0.52, -4.19)
+mesh = SubResource("Back1Base")
+
+[node name="Back1Band" type="MeshInstance3D" parent="."]
+position = Vector3(9, 0.87, -4.19)
+mesh = SubResource("Back1Band")
+
+[node name="Support2" type="MeshInstance3D" parent="."]
+position = Vector3(14.44, 2.02, 0)
+mesh = SubResource("Support2")
+
+[node name="Barrier2" type="CollisionShape3D" parent="."]
+position = Vector3(14.44, 2, 0)
+shape = SubResource("Barrier2")
+
+[node name="Island2" type="MeshInstance3D" parent="."]
+position = Vector3(14.44, 0.075, 0)
+mesh = SubResource("Island2")
+
+[node name="Front2Pillar" type="MeshInstance3D" parent="."]
+position = Vector3(14.44, 2.1, 4.19)
+mesh = SubResource("Front2Pillar")
+
+[node name="Front2Base" type="MeshInstance3D" parent="."]
+position = Vector3(14.44, 0.52, 4.19)
+mesh = SubResource("Front2Base")
+
+[node name="Front2Band" type="MeshInstance3D" parent="."]
+position = Vector3(14.44, 0.87, 4.19)
+mesh = SubResource("Front2Band")
+
+[node name="Back2Pillar" type="MeshInstance3D" parent="."]
+position = Vector3(14.44, 2.1, -4.19)
+mesh = SubResource("Back2Pillar")
+
+[node name="Back2Base" type="MeshInstance3D" parent="."]
+position = Vector3(14.44, 0.52, -4.19)
+mesh = SubResource("Back2Base")
+
+[node name="Back2Band" type="MeshInstance3D" parent="."]
+position = Vector3(14.44, 0.87, -4.19)
+mesh = SubResource("Back2Band")
+
+[node name="Roof" parent="."]
+position = Vector3(2.8,26.52,-0.46)
+mesh = SubResource("RoofDeck")
+
+[node name="RoofEast" parent="."]
+position = Vector3(9,26.52,3.4)
+mesh = SubResource("DeckExtension")
+
+[node name="EastParapet" parent="."]
+position = Vector3(14.49,26.745,0)
+
+[node name="BackRim" parent="."]
+position = Vector3(2.8,26.745,-3.89)
+mesh = SubResource("RearEdge")
+
+[node name="EastFrontRim" parent="."]
+position = Vector3(9,26.745,3.89)
+mesh = SubResource("FrontEdge")

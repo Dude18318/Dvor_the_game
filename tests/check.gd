@@ -97,6 +97,26 @@ func run() -> void:
 	check(player.position.x>12 and player.position.x<13,"car collision")
 	Input.action_release("right")
 	Input.action_release("down")
+	for lane: float in [3.48,8.92]:
+		player.position = Vector3(lane,0,-6.5)
+		var exit := Vector3(lane,0.2,-18.2)
+		player.navigate(exit)
+		var deviation := 0.0
+		for step in range(260):
+			await physics_frame
+			deviation = maxf(deviation,absf(player.position.x-lane))
+			if not player.routing:
+				break
+		check(player.position.distance_to(exit)<0.4 and deviation<0.7,"arch lane %.2f" % lane)
+	var space := player.get_world_3d().direct_space_state
+	var pillar := PhysicsRayQueryParameters3D.create(Vector3(6.2,1,-6),Vector3(6.2,1,-12),2)
+	check(not space.intersect_ray(pillar).is_empty(),"arch support collision")
+	check(game.get_node("Yard").find_children("*","MeshInstance3D").filter(func(n: Node) -> bool: return n.name.begins_with("RugPothole")).size() == 1,"one rug")
+	var booth := PhysicsRayQueryParameters3D.create(Vector3(-9,1,-1),Vector3(-9,1,-5),2)
+	check(space.intersect_ray(booth).get("collider") == game.get_node("Yard/Substation"),"substation collision")
+	check(is_equal_approx(game.get_node("Yard/ArchBlock/EastCollider").shape.size.x,11.2),"double arch width")
+	var loft := PhysicsRayQueryParameters3D.create(Vector3(-4.15,1,-2),Vector3(-4.15,1,-5),2)
+	check(space.intersect_ray(loft).get("collider") == game.get_node("Yard/Dovecote"),"dovecote collision")
 	game.set_mode(1)
 	check(not player.exploring,"mode")
 	quit(failures)
