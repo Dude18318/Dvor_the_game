@@ -1,0 +1,32 @@
+{
+  "name": "dvor",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=18.20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "lint": "eslint src tests tools",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "sprites:build": "node tools/sprites/build.mjs"
+  },
+  "dependencies": {
+    "phaser": "3.90.0",
+    "@fontsource/press-start-2p": "5.2.5"
+  },
+  "devDependencies": {
+    "sharp": "0.33.5",
+    "typescript": "5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.4",
+    "eslint": "9.29.0",
+    "typescript-eslint": "8.34.1",
+    "prettier": "3.5.3",
+    "playwright-core": "1.55.0"
+  }
+}

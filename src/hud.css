@@ -1,0 +1,105 @@
+aside {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  color: #ffedce;
+  font: 11px "Press Start 2P";
+  text-shadow: 2px 2px #171522;
+}
+section,
+header,
+footer,
+pre {
+  position: absolute;
+  background: #191923f5;
+  border: 2px solid #b59c77;
+  box-shadow:
+    0 0 0 3px #16141b,
+    0 5px 0 3px #14111a66,
+    inset 0 0 0 2px #393743;
+  padding: 9px;
+}
+section {
+  top: 16px;
+  left: 16px;
+  display: flex;
+  gap: 11px;
+  align-items: center;
+}
+.portrait {
+  height: 56px;
+  width: 56px;
+  background: #514239
+    url("/assets/characters/obrygan/walk.png") -372px -22px/1280px 180px;
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 2px #957958;
+}
+small {
+  font-size: 8px;
+  color: #ebb665;
+  margin-left: 8px;
+}
+.hp,
+.st {
+  font-size: 9px;
+  line-height: 14px;
+  text-align: center;
+  margin-top: 6px;
+  box-shadow:
+    0 0 0 2px #090b13,
+    inset 0 2px #ffffff36,
+    inset 0 -2px #160f2344;
+}
+.hp {
+  background: #ba3939;
+}
+.st {
+  background: #478548;
+}
+header {
+  right: 16px;
+  top: 16px;
+  padding: 12px 20px;
+  letter-spacing: 3px;
+}
+footer {
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+}
+footer div {
+  width: 45px;
+  height: 45px;
+  background: #262936;
+  border: 2px solid #726659;
+  text-align: right;
+  font-size: 9px;
+}
+footer canvas {
+  display: block;
+  width: 33px;
+  height: 33px;
+  margin: 3px auto 0;
+}
+pre {
+  left: 16px;
+  top: 98px;
+  line-height: 1.4;
+}
+@media (max-width: 500px), (max-height: 500px) {
+  section,
+  header {
+    scale: 0.72;
+    transform-origin: top left;
+  }
+  header {
+    transform-origin: top right;
+  }
+  footer {
+    transform: translateX(-50%) scale(0.75);
+    transform-origin: bottom;
+  }
+}
