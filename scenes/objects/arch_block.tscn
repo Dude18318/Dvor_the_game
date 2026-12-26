@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/textures/smoker.png" id="smoker"]
+[ext_resource type="Script" path="res://scripts/world/smoker.gd" id="smoking"]
 [ext_resource type="PackedScene" path="res://scenes/objects/apartment_block.tscn" id="block"]
 [ext_resource type="Texture2D" path="res://assets/textures/oskol-right.png" id="windows"]
 [ext_resource type="Texture2D" path="res://assets/textures/oskol-side.png" id="panels"]
@@ -467,3 +469,16 @@ mesh = SubResource("Riser")
 [node name="ReturnBend" type="MeshInstance3D" parent="."]
 position = Vector3(14.56,3.36,4.04)
 mesh = SubResource("Bend")
+
+[node name="Smoker" type="Sprite3D" parent="."]
+position = Vector3(-4.89, 5.11, 4.028)
+cast_shadow = 0
+double_sided = false
+shaded = true
+texture_filter = 1
+modulate = Color(0.82, 0.82, 0.84, 1)
+pixel_size = 0.0125
+texture = ExtResource("smoker")
+hframes = 4
+vframes = 4
+script = ExtResource("smoking")

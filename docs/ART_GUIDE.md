@@ -76,3 +76,6 @@ references/cars.png содержит белый и синий седаны по 
 ## Интерьер
 
 Планировка ориентируется на references/apartment.png. Листы мебели лежат в assets/textures/flat. В flat_art.gdshader параметр region задаёт область листа в пикселях, skew компенсирует изометрический наклон настенных объектов, rug задаёт углы ковра на полу. Паркет, кафель и обои использует flat_surface.gdshader.
+
+## Сосед в окне
+В arch_block.tscn узел Smoker занимает правое окно второго этажа на панели WestWindows. Для пересборки атласа из references/smoker.png запустите Godot с параметрами `--headless --script tools/sprites/smoker.gd`. Скрипт выпрямляет 16 кадров, длительность каждого задаётся в scripts/world/smoker.gd.

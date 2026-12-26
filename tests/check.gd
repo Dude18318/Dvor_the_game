@@ -31,6 +31,14 @@ func run() -> void:
 		check(loop.playing and loop.stream.loop_mode == AudioStreamWAV.LOOP_FORWARD, path)
 	var entrances := game.get_node("Yard").find_children("CentralPanel", "MeshInstance3D", true, false)
 	check(entrances.size() == 5, "five entrances")
+	var smoker := game.get_node("Yard/ArchBlock/Smoker") as Sprite3D
+	check(smoker.global_position.y > 3 and smoker.global_position.y < 6, "second floor")
+	var windows := game.get_node("Yard/ArchBlock/WestWindows") as MeshInstance3D
+	var offset := windows.to_local(smoker.global_position)
+	check(offset.x > 0 and offset.x < 2.8 and absf(offset.z) < 0.03, "right window on west panel")
+	check(smoker.hframes * smoker.vframes == 16, "smoker frames")
+	smoker._process(1.7)
+	check(smoker.frame > 0, "smoker animation")
 	var toggle := InputEventKey.new()
 	toggle.physical_keycode = KEY_F
 	toggle.pressed = true

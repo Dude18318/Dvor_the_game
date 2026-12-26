@@ -15,7 +15,7 @@ func run() -> void:
 	opening.settings_path = "user://opening_test.cfg"
 	root.add_child(opening)
 	opening.set_process(false)
-	check(opening.caption.visible and opening.frame.region.position == Vector2.ZERO, "still")
+	check(opening.caption.visible and opening.frame.region == opening.MIRROR_VIEW, "still")
 	check(opening.music.stream.loop and opening.music.stream.get_length() > 189, "full looping track")
 	var n := InputEventKey.new()
 	n.physical_keycode = KEY_N
@@ -28,8 +28,18 @@ func run() -> void:
 	check(settings.load(opening.settings_path) == OK and not settings.get_value("audio", "enabled"), "saved preference")
 	root.push_input(n.duplicate(),true)
 	check(opening.music.playing and not opening.music.stream_paused, "resume via N")
+	for start: float in [opening.FIRST, opening.LAST]:
+		var clean := true
+		for i in range(30):
+			opening.seconds = start + (i + 0.5) / 10.0
+			opening._render_intro()
+			var region: Rect2 = opening.frame.region
+			region.position -= Vector2(i % 6, floori(i / 6.0)) * Vector2(640, 360)
+			clean = clean and region.end.x <= 560 and is_equal_approx(region.size.aspect(), 16.0 / 9.0)
+		check(clean, "mirror framing for 30 frames")
+	opening.seconds = 0.0
 	opening._process(4.25)
-	check(not opening.caption.visible and opening.frame.atlas == opening.SIGH and opening.frame.region.position != Vector2.ZERO, "sigh")
+	check(not opening.caption.visible and opening.frame.atlas == opening.SIGH and opening.frame.region.position != opening.MIRROR_VIEW.position, "sigh")
 	opening._process(2.2)
 	check(opening.caption.visible and opening.caption.text == opening.THOUGHT_TWO and opening.frame.atlas == opening.MIRROR, "second thought")
 	opening._process(4.7)
