@@ -29,6 +29,13 @@ func run() -> void:
 			var shot := root.get_texture().get_image()
 			print("IMAGE ",shot.get_size())
 			shot.save_png("res://docs/yard-%d.png" % size.x)
+		root.size = Vector2i(1366,768)
+		game.rig.camera_size = 12.0
+		Input.action_press("up")
+		Input.action_press("right")
+		for i in range(14):
+			await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("res://docs/walk-ne.png")
 		quit()
 		return
 	Input.action_press("right")
@@ -42,6 +49,19 @@ func run() -> void:
 	for i in range(5):
 		await physics_frame
 	check(player.sprite.animation == &"idle_se","idle")
+	check(player.sprite.sprite_frames.get_frame_count("walk_ne") == 8, "rear frames")
+	Input.action_press("up")
+	for i in range(12):
+		await physics_frame
+	check(player.sprite.animation == &"walk_ne", "rear walking")
+	Input.action_release("up")
+	for i in range(3):
+		await physics_frame
+	check(player.sprite.animation == &"idle_ne", "rear idle")
+	player.animate(Vector2(-1,-1),"walk")
+	check(player.sprite.flip_h and player.sprite.animation == &"walk_ne", "rear mirror")
+	player.animate(Vector2.LEFT,"walk")
+	check(player.sprite.flip_h and player.sprite.animation == &"walk_se", "left fallback")
 	var mouse := InputEventMouseButton.new()
 	mouse.position = game.rig.camera.unproject_position(Vector3(-2,0,1))
 	mouse.button_index = MOUSE_BUTTON_LEFT
@@ -80,4 +100,3 @@ func run() -> void:
 	game.set_mode(1)
 	check(not player.exploring,"mode")
 	quit(failures)
-

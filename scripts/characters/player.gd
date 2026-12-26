@@ -20,7 +20,7 @@ func animate(direction: Vector2, state: String) -> void:
 	if direction.length_squared() > 0.001:
 		facing = posmod(roundi(direction.angle() / (PI/4)),8)
 	for distance in range(5):
-		for side: int in [1,-1]:
+		for side: int in ([-1,1] if facing == 4 else [1,-1]):
 			var index := posmod(facing+distance*side,8)
 			for mirror: bool in [false,true]:
 				var name_id := StringName(state+"_"+DIRECTIONS[posmod(4-index,8) if mirror else index])

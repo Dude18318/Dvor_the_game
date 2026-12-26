@@ -1,6 +1,8 @@
 import sharp from "sharp";
 import { mkdir } from "node:fs/promises";
-const input = process.argv[2] ?? "references/obrygan.png",
+const rear = process.argv[2] === "--rear";
+const prefix = rear ? "walk-ne" : "walk";
+const input = rear ? "references/obrygan-ne.png" : process.argv[2] ?? "references/obrygan.png",
   dir = "assets/characters/obrygan";
 await mkdir(dir, { recursive: true });
 const { width, height } = await sharp(input).metadata();
@@ -52,7 +54,7 @@ for (let i = 0; i < 8; i++) {
     data.copy(out, (y * w + x) * 4, t * 4, t * 4 + 3);
     out[(y * w + x) * 4 + 3] = 255;
   }
-  const file = dir + "/walk-" + i + ".png";
+  const file = dir + "/" + prefix + "-" + i + ".png";
   await sharp(out, { raw: { width: w, height: h, channels: 4 } })
     .resize(64, 72, { kernel: "nearest", fit: "fill" })
     .png()
@@ -64,4 +66,4 @@ await sharp({
 })
   .composite(layers)
   .png()
-  .toFile("tmp/walk.png");
+  .toFile("tmp/" + prefix + ".png");
