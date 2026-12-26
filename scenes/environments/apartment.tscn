@@ -1,0 +1,1869 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/world/apartment.gd" id="interior"]
+[ext_resource type="Shader" path="res://assets/materials/flat_surface.gdshader" id="finish"]
+[ext_resource type="Shader" path="res://assets/materials/flat_art.gdshader" id="art"]
+[ext_resource type="Texture2D" path="res://assets/textures/flat/living.png" id="living"]
+[ext_resource type="Texture2D" path="res://assets/textures/flat/bedroom.png" id="bedroom"]
+[ext_resource type="Texture2D" path="res://assets/textures/flat/bath.png" id="bath"]
+[ext_resource type="Texture2D" path="res://assets/textures/flat/hall.png" id="hall"]
+[ext_resource type="Texture2D" path="res://assets/textures/flat/kitchen.png" id="kitchen"]
+[ext_resource type="Texture2D" path="res://assets/textures/flat/kitchen-side.png" id="kitchen-side"]
+[ext_resource type="NavigationMesh" path="res://resources/maps/apartment.tres" id="map"]
+[sub_resource type="ShaderMaterial" id="Part0"]
+shader = ExtResource("finish")
+shader_parameter/finish = 1
+shader_parameter/base = Color(0.7176,0.5412,0.3765,1)
+[sub_resource type="BoxMesh" id="Part1"]
+size = Vector3(4.8, 0.18, 4.8)
+material = SubResource("Part0")
+[sub_resource type="BoxShape3D" id="Part2"]
+size = Vector3(4.8, 0.18, 4.8)
+[sub_resource type="ShaderMaterial" id="Part3"]
+shader = ExtResource("finish")
+shader_parameter/finish = 0
+shader_parameter/base = Color(0.2588,0.2235,0.2196,1)
+[sub_resource type="BoxMesh" id="Part4"]
+size = Vector3(4.825, 0.12, 4.825)
+material = SubResource("Part3")
+[sub_resource type="ShaderMaterial" id="Part5"]
+shader = ExtResource("finish")
+shader_parameter/finish = 1
+shader_parameter/base = Color(0.7333,0.5137,0.3137,1)
+[sub_resource type="BoxMesh" id="Part6"]
+size = Vector3(5.2, 0.18, 4.8)
+material = SubResource("Part5")
+[sub_resource type="BoxShape3D" id="Part7"]
+size = Vector3(5.2, 0.18, 4.8)
+[sub_resource type="BoxMesh" id="Part8"]
+size = Vector3(5.225, 0.12, 4.825)
+material = SubResource("Part3")
+[sub_resource type="ShaderMaterial" id="Part9"]
+shader = ExtResource("finish")
+shader_parameter/finish = 2
+shader_parameter/base = Color(0.8157,0.6745,0.5020,1)
+[sub_resource type="BoxMesh" id="Part10"]
+size = Vector3(4.8, 0.18, 5.4)
+material = SubResource("Part9")
+[sub_resource type="BoxShape3D" id="Part11"]
+size = Vector3(4.8, 0.18, 5.4)
+[sub_resource type="BoxMesh" id="Part12"]
+size = Vector3(4.825, 0.12, 5.425)
+material = SubResource("Part3")
+[sub_resource type="ShaderMaterial" id="Part13"]
+shader = ExtResource("finish")
+shader_parameter/finish = 1
+shader_parameter/base = Color(0.7412,0.5333,0.3451,1)
+[sub_resource type="BoxMesh" id="Part14"]
+size = Vector3(6, 0.18, 5.4)
+material = SubResource("Part13")
+[sub_resource type="BoxShape3D" id="Part15"]
+size = Vector3(6, 0.18, 5.4)
+[sub_resource type="BoxMesh" id="Part16"]
+size = Vector3(6.025, 0.12, 5.425)
+material = SubResource("Part3")
+[sub_resource type="ShaderMaterial" id="Part17"]
+shader = ExtResource("finish")
+shader_parameter/finish = 3
+shader_parameter/base = Color(0.8078,0.7569,0.6510,1)
+[sub_resource type="BoxMesh" id="Part18"]
+size = Vector3(4.5, 0.18, 4.8)
+material = SubResource("Part17")
+[sub_resource type="BoxShape3D" id="Part19"]
+size = Vector3(4.5, 0.18, 4.8)
+[sub_resource type="BoxMesh" id="Part20"]
+size = Vector3(4.525, 0.12, 4.825)
+material = SubResource("Part3")
+[sub_resource type="ShaderMaterial" id="Part21"]
+shader = ExtResource("finish")
+shader_parameter/finish = 0
+shader_parameter/base = Color(0.1255,0.1412,0.1765,1)
+[sub_resource type="BoxMesh" id="Part22"]
+size = Vector3(95, 0.04, 95)
+material = SubResource("Part21")
+[sub_resource type="ShaderMaterial" id="Part23"]
+shader = ExtResource("finish")
+shader_parameter/finish = 4
+shader_parameter/base = Color(0.7137,0.7294,0.5294,1)
+[sub_resource type="BoxMesh" id="Part24"]
+size = Vector3(0.15, 2.9, 4.8)
+material = SubResource("Part23")
+[sub_resource type="BoxShape3D" id="Part25"]
+size = Vector3(0.15, 2.85, 4.8)
+[sub_resource type="ShaderMaterial" id="Part26"]
+shader = ExtResource("finish")
+shader_parameter/finish = 0
+shader_parameter/base = Color(0.9451,0.8863,0.7490,1)
+[sub_resource type="BoxMesh" id="Part27"]
+size = Vector3(0.18, 0.045, 4.8)
+material = SubResource("Part26")
+[sub_resource type="ShaderMaterial" id="Part28"]
+shader = ExtResource("finish")
+shader_parameter/finish = 0
+shader_parameter/base = Color(0.4627,0.3255,0.2314,1)
+[sub_resource type="BoxMesh" id="Part29"]
+size = Vector3(0.195, 0.145, 4.8)
+material = SubResource("Part28")
+[sub_resource type="BoxMesh" id="Part30"]
+size = Vector3(5.2, 2.9, 0.15)
+material = SubResource("Part23")
+[sub_resource type="BoxShape3D" id="Part31"]
+size = Vector3(5.2, 2.85, 0.15)
+[sub_resource type="BoxMesh" id="Part32"]
+size = Vector3(5.2, 0.045, 0.18)
+material = SubResource("Part26")
+[sub_resource type="BoxMesh" id="Part33"]
+size = Vector3(5.2, 0.145, 0.195)
+material = SubResource("Part28")
+[sub_resource type="ShaderMaterial" id="Part34"]
+shader = ExtResource("finish")
+shader_parameter/finish = 5
+shader_parameter/base = Color(0.8902,0.7922,0.6157,1)
+[sub_resource type="BoxMesh" id="Part35"]
+size = Vector3(0.15, 2.9, 5.4)
+material = SubResource("Part34")
+[sub_resource type="BoxShape3D" id="Part36"]
+size = Vector3(0.15, 2.85, 5.4)
+[sub_resource type="BoxMesh" id="Part37"]
+size = Vector3(0.18, 0.045, 5.4)
+material = SubResource("Part26")
+[sub_resource type="BoxMesh" id="Part38"]
+size = Vector3(0.195, 0.145, 5.4)
+material = SubResource("Part28")
+[sub_resource type="ShaderMaterial" id="Part39"]
+shader = ExtResource("finish")
+shader_parameter/finish = 4
+shader_parameter/base = Color(0.8510,0.7647,0.6314,1)
+[sub_resource type="BoxMesh" id="Part40"]
+size = Vector3(4.8, 2.9, 0.15)
+material = SubResource("Part39")
+[sub_resource type="BoxShape3D" id="Part41"]
+size = Vector3(4.8, 2.85, 0.15)
+[sub_resource type="BoxMesh" id="Part42"]
+size = Vector3(4.8, 0.045, 0.18)
+material = SubResource("Part26")
+[sub_resource type="BoxMesh" id="Part43"]
+size = Vector3(4.8, 0.145, 0.195)
+material = SubResource("Part28")
+[sub_resource type="ShaderMaterial" id="Part44"]
+shader = ExtResource("finish")
+shader_parameter/finish = 0
+shader_parameter/base = Color(0.5294,0.3725,0.2667,1)
+[sub_resource type="BoxMesh" id="Part45"]
+size = Vector3(0.105, 0.094, 5.4)
+material = SubResource("Part44")
+[sub_resource type="BoxShape3D" id="Part46"]
+size = Vector3(0.105, 2.85, 5.4)
+[sub_resource type="BoxMesh" id="Part47"]
+size = Vector3(0.15, 2.9, 2.75)
+material = SubResource("Part39")
+[sub_resource type="BoxShape3D" id="Part48"]
+size = Vector3(0.15, 2.85, 2.75)
+[sub_resource type="BoxMesh" id="Part49"]
+size = Vector3(0.18, 0.045, 2.75)
+material = SubResource("Part26")
+[sub_resource type="BoxMesh" id="Part50"]
+size = Vector3(0.195, 0.145, 2.75)
+material = SubResource("Part28")
+[sub_resource type="BoxMesh" id="Part51"]
+size = Vector3(0.15, 2.9, 0.42)
+material = SubResource("Part39")
+[sub_resource type="BoxShape3D" id="Part52"]
+size = Vector3(0.15, 2.85, 0.42)
+[sub_resource type="BoxMesh" id="Part53"]
+size = Vector3(0.18, 0.045, 0.42)
+material = SubResource("Part26")
+[sub_resource type="BoxMesh" id="Part54"]
+size = Vector3(0.195, 0.145, 0.42)
+material = SubResource("Part28")
+[sub_resource type="BoxMesh" id="Part55"]
+size = Vector3(2.52, 1.4, 0.15)
+material = SubResource("Part39")
+[sub_resource type="BoxShape3D" id="Part56"]
+size = Vector3(2.52, 2.85, 0.15)
+[sub_resource type="BoxMesh" id="Part57"]
+size = Vector3(2.52, 0.045, 0.18)
+material = SubResource("Part26")
+[sub_resource type="BoxMesh" id="Part58"]
+size = Vector3(2.52, 0.145, 0.195)
+material = SubResource("Part28")
+[sub_resource type="BoxMesh" id="Part59"]
+size = Vector3(0.55, 1.4, 0.15)
+material = SubResource("Part39")
+[sub_resource type="BoxShape3D" id="Part60"]
+size = Vector3(0.55, 2.85, 0.15)
+[sub_resource type="BoxMesh" id="Part61"]
+size = Vector3(0.55, 0.045, 0.18)
+material = SubResource("Part26")
+[sub_resource type="BoxMesh" id="Part62"]
+size = Vector3(0.55, 0.145, 0.195)
+material = SubResource("Part28")
+[sub_resource type="ShaderMaterial" id="Part63"]
+shader = ExtResource("finish")
+shader_parameter/finish = 5
+shader_parameter/base = Color(0.8314,0.8078,0.7333,1)
+[sub_resource type="BoxMesh" id="Part64"]
+size = Vector3(0.15, 2.45, 2.54)
+material = SubResource("Part63")
+[sub_resource type="BoxShape3D" id="Part65"]
+size = Vector3(0.15, 2.85, 2.54)
+[sub_resource type="BoxMesh" id="Part66"]
+size = Vector3(0.18, 0.045, 2.54)
+material = SubResource("Part26")
+[sub_resource type="BoxMesh" id="Part67"]
+size = Vector3(0.195, 0.145, 2.54)
+material = SubResource("Part28")
+[sub_resource type="BoxMesh" id="Part68"]
+size = Vector3(0.15, 1.35, 0.58)
+material = SubResource("Part63")
+[sub_resource type="BoxShape3D" id="Part69"]
+size = Vector3(0.15, 2.85, 0.58)
+[sub_resource type="BoxMesh" id="Part70"]
+size = Vector3(0.18, 0.045, 0.58)
+material = SubResource("Part26")
+[sub_resource type="BoxMesh" id="Part71"]
+size = Vector3(0.195, 0.145, 0.58)
+material = SubResource("Part28")
+[sub_resource type="BoxMesh" id="Part72"]
+size = Vector3(4.5, 2.9, 0.15)
+material = SubResource("Part63")
+[sub_resource type="BoxShape3D" id="Part73"]
+size = Vector3(4.5, 2.85, 0.15)
+[sub_resource type="BoxMesh" id="Part74"]
+size = Vector3(4.5, 0.045, 0.18)
+material = SubResource("Part26")
+[sub_resource type="BoxMesh" id="Part75"]
+size = Vector3(4.5, 0.145, 0.195)
+material = SubResource("Part28")
+[sub_resource type="BoxMesh" id="Part76"]
+size = Vector3(0.105, 0.094, 4.8)
+material = SubResource("Part44")
+[sub_resource type="BoxShape3D" id="Part77"]
+size = Vector3(0.105, 2.85, 4.8)
+[sub_resource type="BoxMesh" id="Part78"]
+size = Vector3(3.3, 0.094, 0.105)
+material = SubResource("Part44")
+[sub_resource type="BoxShape3D" id="Part79"]
+size = Vector3(3.3, 2.85, 0.105)
+[sub_resource type="BoxMesh" id="Part80"]
+size = Vector3(5.2, 0.094, 0.105)
+material = SubResource("Part44")
+[sub_resource type="BoxShape3D" id="Part81"]
+size = Vector3(5.2, 2.85, 0.105)
+[sub_resource type="BoxMesh" id="Part82"]
+size = Vector3(2.88, 2.9, 0.15)
+material = SubResource("Part39")
+[sub_resource type="BoxShape3D" id="Part83"]
+size = Vector3(2.88, 2.85, 0.15)
+[sub_resource type="BoxMesh" id="Part84"]
+size = Vector3(2.88, 0.045, 0.18)
+material = SubResource("Part26")
+[sub_resource type="BoxMesh" id="Part85"]
+size = Vector3(2.88, 0.145, 0.195)
+material = SubResource("Part28")
+[sub_resource type="BoxMesh" id="Part86"]
+size = Vector3(1.45, 1.35, 0.15)
+material = SubResource("Part39")
+[sub_resource type="BoxShape3D" id="Part87"]
+size = Vector3(1.45, 2.85, 0.15)
+[sub_resource type="BoxMesh" id="Part88"]
+size = Vector3(1.45, 0.045, 0.18)
+material = SubResource("Part26")
+[sub_resource type="BoxMesh" id="Part89"]
+size = Vector3(1.45, 0.145, 0.195)
+material = SubResource("Part28")
+[sub_resource type="BoxMesh" id="Part90"]
+size = Vector3(0.15, 2.9, 5.4)
+material = SubResource("Part39")
+[sub_resource type="BoxMesh" id="Part91"]
+size = Vector3(6, 0.094, 0.105)
+material = SubResource("Part44")
+[sub_resource type="BoxShape3D" id="Part92"]
+size = Vector3(6, 2.85, 0.105)
+[sub_resource type="ShaderMaterial" id="Part93"]
+shader = ExtResource("finish")
+shader_parameter/finish = 0
+shader_parameter/base = Color(0.5333,0.3647,0.2549,1)
+[sub_resource type="BoxMesh" id="Part94"]
+size = Vector3(0.215, 2.3, 0.104)
+material = SubResource("Part93")
+[sub_resource type="BoxMesh" id="Part95"]
+size = Vector3(0.215, 0.13, 1.73)
+material = SubResource("Part93")
+[sub_resource type="ShaderMaterial" id="Part96"]
+shader = ExtResource("finish")
+shader_parameter/finish = 4
+shader_parameter/base = Color(0.8510,0.7725,0.6431,1)
+[sub_resource type="BoxMesh" id="Part97"]
+size = Vector3(0.215, 0.53, 1.73)
+material = SubResource("Part96")
+[sub_resource type="ShaderMaterial" id="Part98"]
+shader = ExtResource("finish")
+shader_parameter/finish = 0
+shader_parameter/base = Color(0.5216,0.3373,0.2078,1)
+[sub_resource type="BoxMesh" id="Part99"]
+size = Vector3(0.215, 0.024, 1.73)
+material = SubResource("Part98")
+[sub_resource type="BoxMesh" id="Part100"]
+size = Vector3(0.104, 1.38, 0.215)
+material = SubResource("Part93")
+[sub_resource type="BoxMesh" id="Part101"]
+size = Vector3(0.104, 2.3, 0.215)
+material = SubResource("Part93")
+[sub_resource type="ShaderMaterial" id="Part102"]
+shader = ExtResource("finish")
+shader_parameter/finish = 0
+shader_parameter/base = Color(0.5216,0.3882,0.2980,1)
+[sub_resource type="BoxMesh" id="Part103"]
+size = Vector3(2.54, 1.86, 0.1)
+material = SubResource("Part102")
+[sub_resource type="ShaderMaterial" id="Part104"]
+shader = ExtResource("finish")
+shader_parameter/finish = 0
+shader_parameter/base = Color(0.9608,0.9020,0.7843,1)
+[sub_resource type="BoxMesh" id="Part105"]
+size = Vector3(2.475, 1.8, 0.07)
+material = SubResource("Part104")
+[sub_resource type="ShaderMaterial" id="Part106"]
+shader = ExtResource("finish")
+shader_parameter/finish = 0
+shader_parameter/base = Color(1.0000,0.9608,0.8392,1)
+[sub_resource type="BoxMesh" id="Part107"]
+size = Vector3(1.0668, 1.62, 0.04)
+material = SubResource("Part106")
+[sub_resource type="ShaderMaterial" id="Part108"]
+shader = ExtResource("finish")
+shader_parameter/finish = 0
+shader_parameter/base = Color(0.9647,0.8902,0.7294,1)
+[sub_resource type="BoxMesh" id="Part109"]
+size = Vector3(1.0668, 0.36, 0.03)
+material = SubResource("Part108")
+[sub_resource type="ShaderMaterial" id="Part110"]
+shader = ExtResource("finish")
+shader_parameter/finish = 0
+shader_parameter/base = Color(0.8784,0.7765,0.5961,1)
+[sub_resource type="BoxMesh" id="Part111"]
+size = Vector3(1.0668, 0.07, 0.045)
+material = SubResource("Part110")
+[sub_resource type="ShaderMaterial" id="Part112"]
+shader = ExtResource("finish")
+shader_parameter/finish = 0
+shader_parameter/base = Color(0.9137,0.8667,0.7647,1)
+[sub_resource type="BoxMesh" id="Part113"]
+size = Vector3(0.084, 2.17, 0.064)
+material = SubResource("Part112")
+[sub_resource type="ShaderMaterial" id="Part114"]
+shader = ExtResource("finish")
+shader_parameter/finish = 0
+shader_parameter/base = Color(0.7922,0.7451,0.6627,1)
+[sub_resource type="BoxMesh" id="Part115"]
+size = Vector3(0.084, 2.205, 0.064)
+material = SubResource("Part114")
+[sub_resource type="ShaderMaterial" id="Part116"]
+shader = ExtResource("finish")
+shader_parameter/finish = 0
+shader_parameter/base = Color(0.9765,0.9294,0.8235,1)
+[sub_resource type="BoxMesh" id="Part117"]
+size = Vector3(0.084, 2.17, 0.064)
+material = SubResource("Part116")
+[sub_resource type="BoxMesh" id="Part118"]
+size = Vector3(0.084, 2.205, 0.064)
+material = SubResource("Part112")
+[sub_resource type="BoxMesh" id="Part119"]
+size = Vector3(0.084, 2.17, 0.064)
+material = SubResource("Part114")
+[sub_resource type="BoxMesh" id="Part120"]
+size = Vector3(0.084, 2.205, 0.064)
+material = SubResource("Part116")
+[sub_resource type="ShaderMaterial" id="Part121"]
+shader = ExtResource("finish")
+shader_parameter/finish = 0
+shader_parameter/base = Color(0.4510,0.3137,0.2078,1)
+[sub_resource type="BoxMesh" id="Part122"]
+size = Vector3(3.12, 0.055, 0.06)
+material = SubResource("Part121")
+[sub_resource type="ShaderMaterial" id="Part123"]
+shader = ExtResource("finish")
+shader_parameter/finish = 0
+shader_parameter/base = Color(0.9412,0.8863,0.7804,1)
+[sub_resource type="BoxMesh" id="Part124"]
+size = Vector3(2.72, 0.095, 0.38)
+material = SubResource("Part123")
+[sub_resource type="ShaderMaterial" id="Part125"]
+shader = ExtResource("finish")
+shader_parameter/finish = 0
+shader_parameter/base = Color(0.8314,0.7882,0.6784,1)
+[sub_resource type="BoxMesh" id="Part126"]
+size = Vector3(0.107, 0.56, 0.16)
+material = SubResource("Part125")
+[sub_resource type="BoxMesh" id="Part127"]
+size = Vector3(0.1, 1.86, 2.92)
+material = SubResource("Part102")
+[sub_resource type="BoxMesh" id="Part128"]
+size = Vector3(0.07, 1.8, 2.855)
+material = SubResource("Part104")
+[sub_resource type="BoxMesh" id="Part129"]
+size = Vector3(0.04, 1.62, 1.2264)
+material = SubResource("Part106")
+[sub_resource type="BoxMesh" id="Part130"]
+size = Vector3(0.03, 0.36, 1.2264)
+material = SubResource("Part108")
+[sub_resource type="BoxMesh" id="Part131"]
+size = Vector3(0.045, 0.07, 1.2264)
+material = SubResource("Part110")
+[sub_resource type="BoxMesh" id="Part132"]
+size = Vector3(0.064, 2.17, 0.084)
+material = SubResource("Part112")
+[sub_resource type="BoxMesh" id="Part133"]
+size = Vector3(0.064, 2.205, 0.084)
+material = SubResource("Part114")
+[sub_resource type="BoxMesh" id="Part134"]
+size = Vector3(0.064, 2.17, 0.084)
+material = SubResource("Part116")
+[sub_resource type="BoxMesh" id="Part135"]
+size = Vector3(0.064, 2.205, 0.084)
+material = SubResource("Part112")
+[sub_resource type="BoxMesh" id="Part136"]
+size = Vector3(0.064, 2.17, 0.084)
+material = SubResource("Part114")
+[sub_resource type="BoxMesh" id="Part137"]
+size = Vector3(0.064, 2.205, 0.084)
+material = SubResource("Part116")
+[sub_resource type="BoxMesh" id="Part138"]
+size = Vector3(0.06, 0.055, 3.5)
+material = SubResource("Part121")
+[sub_resource type="BoxMesh" id="Part139"]
+size = Vector3(0.38, 0.095, 3.1)
+material = SubResource("Part123")
+[sub_resource type="BoxMesh" id="Part140"]
+size = Vector3(0.16, 0.56, 0.107)
+material = SubResource("Part125")
+[sub_resource type="BoxMesh" id="Part141"]
+size = Vector3(2.05, 1.86, 0.1)
+material = SubResource("Part102")
+[sub_resource type="BoxMesh" id="Part142"]
+size = Vector3(1.985, 1.8, 0.07)
+material = SubResource("Part104")
+[sub_resource type="BoxMesh" id="Part143"]
+size = Vector3(0.861, 1.62, 0.04)
+material = SubResource("Part106")
+[sub_resource type="BoxMesh" id="Part144"]
+size = Vector3(0.861, 0.36, 0.03)
+material = SubResource("Part108")
+[sub_resource type="BoxMesh" id="Part145"]
+size = Vector3(0.861, 0.07, 0.045)
+material = SubResource("Part110")
+[sub_resource type="BoxMesh" id="Part146"]
+size = Vector3(2.63, 0.055, 0.06)
+material = SubResource("Part121")
+[sub_resource type="BoxMesh" id="Part147"]
+size = Vector3(2.23, 0.095, 0.38)
+material = SubResource("Part123")
+[sub_resource type="ShaderMaterial" id="Part148"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("hall")
+shader_parameter/region = Vector4(164, 397, 125, 319)
+shader_parameter/skew = 0.19
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part149"]
+material = SubResource("Part148")
+size = Vector2(1.25, 2.27)
+[sub_resource type="ShaderMaterial" id="Part150"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("hall")
+shader_parameter/region = Vector4(470, 431, 154, 255)
+shader_parameter/skew = 0.23
+shader_parameter/mirror = true
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part151"]
+material = SubResource("Part150")
+size = Vector2(1.31, 1.17)
+[sub_resource type="ShaderMaterial" id="Part152"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("bath")
+shader_parameter/region = Vector4(748, 447, 145, 230)
+shader_parameter/skew = 0.19
+shader_parameter/mirror = true
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part153"]
+material = SubResource("Part152")
+size = Vector2(0.77, 1.06)
+[sub_resource type="ShaderMaterial" id="Part154"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("hall")
+shader_parameter/region = Vector4(1030, 484, 195, 170)
+shader_parameter/skew = 0
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part155"]
+material = SubResource("Part154")
+size = Vector2(1.04, 1.04696)
+[sub_resource type="ShaderMaterial" id="Part156"]
+shader = ExtResource("finish")
+shader_parameter/finish = 0
+shader_parameter/base = Color(0.3569,0.2824,0.2510,1)
+[sub_resource type="BoxMesh" id="Part157"]
+size = Vector3(0.76, 0.026, 1.16)
+material = SubResource("Part156")
+[sub_resource type="ShaderMaterial" id="Part158"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("living")
+shader_parameter/region = Vector4(870, 114, 450, 228)
+shader_parameter/skew = 0
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0.55, 0.57)
+[sub_resource type="PlaneMesh" id="Part159"]
+material = SubResource("Part158")
+size = Vector2(3.55, 2.55)
+[sub_resource type="ShaderMaterial" id="Part160"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("living")
+shader_parameter/region = Vector4(65, 34, 348, 390)
+shader_parameter/skew = 0.405
+shader_parameter/mirror = true
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part161"]
+material = SubResource("Part160")
+size = Vector2(2.76, 2.41)
+[sub_resource type="BoxShape3D" id="Part162"]
+size = Vector3(2.72, 2.35, 0.56)
+[sub_resource type="ShaderMaterial" id="Part163"]
+shader = ExtResource("finish")
+shader_parameter/finish = 0
+shader_parameter/base = Color(0.4431,0.3216,0.2275,1)
+[sub_resource type="BoxMesh" id="Part164"]
+size = Vector3(2.72, 0.02, 0.56)
+material = SubResource("Part163")
+[sub_resource type="ShaderMaterial" id="Part165"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("living")
+shader_parameter/region = Vector4(514, 88, 319, 270)
+shader_parameter/skew = 0
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part166"]
+material = SubResource("Part165")
+size = Vector2(2.68, 2.61933)
+[sub_resource type="BoxShape3D" id="Part167"]
+size = Vector3(1.1, 1.04, 2.7)
+[sub_resource type="BoxMesh" id="Part168"]
+size = Vector3(1.1, 0.02, 2.7)
+material = SubResource("Part163")
+[sub_resource type="ShaderMaterial" id="Part169"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("living")
+shader_parameter/region = Vector4(126, 482, 235, 197)
+shader_parameter/skew = 0
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part170"]
+material = SubResource("Part169")
+size = Vector2(1.74, 1.68434)
+[sub_resource type="BoxShape3D" id="Part171"]
+size = Vector3(1.49, 0.59, 0.79)
+[sub_resource type="BoxMesh" id="Part172"]
+size = Vector3(1.49, 0.02, 0.79)
+material = SubResource("Part163")
+[sub_resource type="ShaderMaterial" id="Part173"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("living")
+shader_parameter/region = Vector4(571, 430, 206, 283)
+shader_parameter/skew = 0
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part174"]
+material = SubResource("Part173")
+size = Vector2(1.27, 2.01468)
+[sub_resource type="BoxShape3D" id="Part175"]
+size = Vector3(0.74, 1.32, 0.85)
+[sub_resource type="BoxMesh" id="Part176"]
+size = Vector3(0.74, 0.02, 0.85)
+material = SubResource("Part163")
+[sub_resource type="ShaderMaterial" id="Part177"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("living")
+shader_parameter/region = Vector4(1006, 452, 185, 247)
+shader_parameter/skew = 0
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part178"]
+material = SubResource("Part177")
+size = Vector2(0.81, 1.2488)
+[sub_resource type="ShaderMaterial" id="Part179"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("bedroom")
+shader_parameter/region = Vector4(521, 37, 303, 401)
+shader_parameter/skew = 0.37
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part180"]
+material = SubResource("Part179")
+size = Vector2(3.42, 2.05)
+[sub_resource type="ShaderMaterial" id="Part181"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("bedroom")
+shader_parameter/region = Vector4(857, 481, 452, 228)
+shader_parameter/skew = 0
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0.42, 0.42)
+[sub_resource type="PlaneMesh" id="Part182"]
+material = SubResource("Part181")
+size = Vector2(2.1, 2.88)
+[sub_resource type="ShaderMaterial" id="Part183"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("bedroom")
+shader_parameter/region = Vector4(66, 119, 355, 271)
+shader_parameter/skew = 0
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part184"]
+material = SubResource("Part183")
+size = Vector2(2.84, 2.50346)
+[sub_resource type="BoxShape3D" id="Part185"]
+size = Vector3(1.49, 1, 2.49)
+[sub_resource type="BoxMesh" id="Part186"]
+size = Vector3(1.49, 0.02, 2.49)
+material = SubResource("Part163")
+[sub_resource type="ShaderMaterial" id="Part187"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("bedroom")
+shader_parameter/region = Vector4(171, 482, 147, 211)
+shader_parameter/skew = 0
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part188"]
+material = SubResource("Part187")
+size = Vector2(1.06, 1.75692)
+[sub_resource type="BoxShape3D" id="Part189"]
+size = Vector3(0.78, 1.12, 0.72)
+[sub_resource type="BoxMesh" id="Part190"]
+size = Vector3(0.78, 0.02, 0.72)
+material = SubResource("Part163")
+[sub_resource type="ShaderMaterial" id="Part191"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("bedroom")
+shader_parameter/region = Vector4(608, 479, 131, 212)
+shader_parameter/skew = 0
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part192"]
+material = SubResource("Part191")
+size = Vector2(0.94, 1.75661)
+[sub_resource type="BoxShape3D" id="Part193"]
+size = Vector3(0.57, 1.02, 0.62)
+[sub_resource type="BoxMesh" id="Part194"]
+size = Vector3(0.57, 0.02, 0.62)
+material = SubResource("Part163")
+[sub_resource type="ShaderMaterial" id="Part195"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("bedroom")
+shader_parameter/region = Vector4(1013, 128, 170, 254)
+shader_parameter/skew = 0
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part196"]
+material = SubResource("Part195")
+size = Vector2(1.05, 1.81157)
+[sub_resource type="BoxShape3D" id="Part197"]
+size = Vector3(0.78, 1.35, 0.51)
+[sub_resource type="BoxMesh" id="Part198"]
+size = Vector3(0.78, 0.02, 0.51)
+material = SubResource("Part163")
+[sub_resource type="ShaderMaterial" id="Part199"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("kitchen")
+shader_parameter/region = Vector4(110, 93, 166, 270)
+shader_parameter/skew = 0
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part200"]
+material = SubResource("Part199")
+size = Vector2(1.58, 2.96753)
+[sub_resource type="BoxShape3D" id="Part201"]
+size = Vector3(0.91, 1.95, 1.03)
+[sub_resource type="BoxMesh" id="Part202"]
+size = Vector3(0.91, 0.02, 1.03)
+material = SubResource("Part163")
+[sub_resource type="ShaderMaterial" id="Part203"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("kitchen")
+shader_parameter/region = Vector4(749, 71, 170, 303)
+shader_parameter/skew = 0
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part204"]
+material = SubResource("Part203")
+size = Vector2(1.13, 2.3257)
+[sub_resource type="BoxShape3D" id="Part205"]
+size = Vector3(0.82, 1.04, 0.87)
+[sub_resource type="BoxMesh" id="Part206"]
+size = Vector3(0.82, 0.02, 0.87)
+material = SubResource("Part163")
+[sub_resource type="ShaderMaterial" id="Part207"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("kitchen")
+shader_parameter/region = Vector4(381, 96, 265, 273)
+shader_parameter/skew = 0
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part208"]
+material = SubResource("Part207")
+size = Vector2(1.88, 2.23644)
+[sub_resource type="BoxShape3D" id="Part209"]
+size = Vector3(0.8, 1.03, 1.94)
+[sub_resource type="BoxMesh" id="Part210"]
+size = Vector3(0.8, 0.02, 1.94)
+material = SubResource("Part163")
+[sub_resource type="ShaderMaterial" id="Part211"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("kitchen")
+shader_parameter/region = Vector4(1031, 105, 242, 242)
+shader_parameter/skew = 0.405
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part212"]
+material = SubResource("Part211")
+size = Vector2(3.11, 1.56)
+[sub_resource type="ShaderMaterial" id="Part213"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("kitchen")
+shader_parameter/region = Vector4(1097, 490, 113, 160)
+shader_parameter/skew = 0
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part214"]
+material = SubResource("Part213")
+size = Vector2(0.63, 1.03006)
+[sub_resource type="ShaderMaterial" id="Part215"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("kitchen")
+shader_parameter/region = Vector4(57, 451, 272, 239)
+shader_parameter/skew = 0
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part216"]
+material = SubResource("Part215")
+size = Vector2(1.86, 1.88723)
+[sub_resource type="BoxShape3D" id="Part217"]
+size = Vector3(1.14, 0.85, 1.47)
+[sub_resource type="BoxMesh" id="Part218"]
+size = Vector3(1.14, 0.02, 1.47)
+material = SubResource("Part163")
+[sub_resource type="ShaderMaterial" id="Part219"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("kitchen")
+shader_parameter/region = Vector4(420, 522, 88, 109)
+shader_parameter/skew = 0
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part220"]
+material = SubResource("Part219")
+size = Vector2(0.59, 0.843875)
+[sub_resource type="BoxShape3D" id="Part221"]
+size = Vector3(0.43, 0.42, 0.45)
+[sub_resource type="BoxMesh" id="Part222"]
+size = Vector3(0.43, 0.02, 0.45)
+material = SubResource("Part163")
+[sub_resource type="ShaderMaterial" id="Part223"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("kitchen-side")
+shader_parameter/region = Vector4(517, 510, 90, 117)
+shader_parameter/skew = 0
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part224"]
+material = SubResource("Part223")
+size = Vector2(0.62, 0.930716)
+[sub_resource type="BoxShape3D" id="Part225"]
+size = Vector3(0.45, 0.46, 0.45)
+[sub_resource type="BoxMesh" id="Part226"]
+size = Vector3(0.45, 0.02, 0.45)
+material = SubResource("Part163")
+[sub_resource type="ShaderMaterial" id="Part227"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("bath")
+shader_parameter/region = Vector4(71, 75, 313, 285)
+shader_parameter/skew = 0
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part228"]
+material = SubResource("Part227")
+size = Vector2(2.37, 2.4919)
+[sub_resource type="BoxShape3D" id="Part229"]
+size = Vector3(0.94, 0.91, 2.22)
+[sub_resource type="BoxMesh" id="Part230"]
+size = Vector3(0.94, 0.02, 2.22)
+material = SubResource("Part163")
+[sub_resource type="ShaderMaterial" id="Part231"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("hall")
+shader_parameter/region = Vector4(475, 111, 149, 201)
+shader_parameter/skew = 0
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part232"]
+material = SubResource("Part231")
+size = Vector2(1.02, 1.58888)
+[sub_resource type="BoxShape3D" id="Part233"]
+size = Vector3(0.79, 0.95, 0.91)
+[sub_resource type="BoxMesh" id="Part234"]
+size = Vector3(0.79, 0.02, 0.91)
+material = SubResource("Part163")
+[sub_resource type="ShaderMaterial" id="Part235"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("hall")
+shader_parameter/region = Vector4(768, 64, 142, 304)
+shader_parameter/skew = 0
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part236"]
+material = SubResource("Part235")
+size = Vector2(1.01, 2.49683)
+[sub_resource type="BoxShape3D" id="Part237"]
+size = Vector3(0.74, 1.08, 0.86)
+[sub_resource type="BoxMesh" id="Part238"]
+size = Vector3(0.74, 0.02, 0.86)
+material = SubResource("Part163")
+[sub_resource type="ShaderMaterial" id="Part239"]
+shader = ExtResource("art")
+shader_parameter/atlas = ExtResource("bath")
+shader_parameter/region = Vector4(1080, 43, 132, 327)
+shader_parameter/skew = 0.18
+shader_parameter/mirror = false
+shader_parameter/rug = Vector2(0, 0)
+[sub_resource type="QuadMesh" id="Part240"]
+material = SubResource("Part239")
+size = Vector2(0.93, 2.58)
+[node name="Apartment" type="NavigationRegion3D"]
+navigation_mesh = ExtResource("map")
+script = ExtResource("interior")
+[node name="Floor" type="StaticBody3D" parent="."]
+collision_layer = 1
+[node name="Shell" type="StaticBody3D" parent="."]
+collision_layer = 2
+[node name="Furnishings" type="StaticBody3D" parent="."]
+collision_layer = 2
+[node name="MirrorStart" type="Marker3D" parent="."]
+position = Vector3(3.88, 0, -0.73)
+[node name="Entrance" type="Marker3D" parent="."]
+position = Vector3(-0.78, 0, 0.28)
+[node name="Hall" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, -0.09, 0)
+cast_shadow = 0
+mesh = SubResource("Part1")
+[node name="HallShape" type="CollisionShape3D" parent="Floor"]
+position = Vector3(0, -0.09, 0)
+shape = SubResource("Part2")
+[node name="HallBase" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, -0.21, 0)
+cast_shadow = 0
+mesh = SubResource("Part4")
+[node name="Bedroom" type="MeshInstance3D" parent="Floor"]
+position = Vector3(-5, -0.09, 0)
+cast_shadow = 0
+mesh = SubResource("Part6")
+[node name="BedroomShape" type="CollisionShape3D" parent="Floor"]
+position = Vector3(-5, -0.09, 0)
+shape = SubResource("Part7")
+[node name="BedroomBase" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5, -0.21, 0)
+cast_shadow = 0
+mesh = SubResource("Part8")
+[node name="Kitchen" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, -0.09, -5.1)
+cast_shadow = 0
+mesh = SubResource("Part10")
+[node name="KitchenShape" type="CollisionShape3D" parent="Floor"]
+position = Vector3(0, -0.09, -5.1)
+shape = SubResource("Part11")
+[node name="KitchenBase" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, -0.21, -5.1)
+cast_shadow = 0
+mesh = SubResource("Part12")
+[node name="Lounge" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0.6, -0.09, 5.1)
+cast_shadow = 0
+mesh = SubResource("Part14")
+[node name="LoungeShape" type="CollisionShape3D" parent="Floor"]
+position = Vector3(0.6, -0.09, 5.1)
+shape = SubResource("Part15")
+[node name="LoungeBase" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.6, -0.21, 5.1)
+cast_shadow = 0
+mesh = SubResource("Part16")
+[node name="Bathroom" type="MeshInstance3D" parent="Floor"]
+position = Vector3(4.65, -0.09, 0)
+cast_shadow = 0
+mesh = SubResource("Part18")
+[node name="BathroomShape" type="CollisionShape3D" parent="Floor"]
+position = Vector3(4.65, -0.09, 0)
+shape = SubResource("Part19")
+[node name="BathroomBase" type="MeshInstance3D" parent="Shell"]
+position = Vector3(4.65, -0.21, 0)
+cast_shadow = 0
+mesh = SubResource("Part20")
+[node name="Backdrop" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, -0.33, 0)
+cast_shadow = 0
+mesh = SubResource("Part22")
+[node name="BedWest" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-7.6, 1.45, 0)
+cast_shadow = 0
+mesh = SubResource("Part24")
+[node name="BedWestShape" type="CollisionShape3D" parent="Shell"]
+position = Vector3(-7.6, 1.425, 0)
+shape = SubResource("Part25")
+[node name="BedWestCrown" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-7.6, 2.905, 0)
+cast_shadow = 0
+mesh = SubResource("Part27")
+[node name="BedWestTrim" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-7.6, 0.074, 0)
+cast_shadow = 0
+mesh = SubResource("Part29")
+[node name="BedBack" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5, 1.45, -2.4)
+cast_shadow = 0
+mesh = SubResource("Part30")
+[node name="BedBackShape" type="CollisionShape3D" parent="Shell"]
+position = Vector3(-5, 1.425, -2.4)
+shape = SubResource("Part31")
+[node name="BedBackCrown" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5, 2.905, -2.4)
+cast_shadow = 0
+mesh = SubResource("Part32")
+[node name="BedBackTrim" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5, 0.074, -2.4)
+cast_shadow = 0
+mesh = SubResource("Part33")
+[node name="Cooking" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.4, 1.45, -5.1)
+cast_shadow = 0
+mesh = SubResource("Part35")
+[node name="CookingShape" type="CollisionShape3D" parent="Shell"]
+position = Vector3(-2.4, 1.425, -5.1)
+shape = SubResource("Part36")
+[node name="CookingCrown" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.4, 2.905, -5.1)
+cast_shadow = 0
+mesh = SubResource("Part37")
+[node name="CookingTrim" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.4, 0.074, -5.1)
+cast_shadow = 0
+mesh = SubResource("Part38")
+[node name="KitchenWindow" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 1.45, -7.8)
+cast_shadow = 0
+mesh = SubResource("Part40")
+[node name="KitchenWindowShape" type="CollisionShape3D" parent="Shell"]
+position = Vector3(0, 1.425, -7.8)
+shape = SubResource("Part41")
+[node name="KitchenWindowCrown" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 2.905, -7.8)
+cast_shadow = 0
+mesh = SubResource("Part42")
+[node name="KitchenWindowTrim" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 0.074, -7.8)
+cast_shadow = 0
+mesh = SubResource("Part43")
+[node name="KitchenFront" type="MeshInstance3D" parent="Shell"]
+position = Vector3(2.4, 0.047, -5.1)
+cast_shadow = 0
+mesh = SubResource("Part45")
+[node name="KitchenFrontShape" type="CollisionShape3D" parent="Shell"]
+position = Vector3(2.4, 1.425, -5.1)
+shape = SubResource("Part46")
+[node name="FoyerWest" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.4, 1.45, 1.025)
+cast_shadow = 0
+mesh = SubResource("Part47")
+[node name="FoyerWestShape" type="CollisionShape3D" parent="Shell"]
+position = Vector3(-2.4, 1.425, 1.025)
+shape = SubResource("Part48")
+[node name="FoyerWestCrown" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.4, 2.905, 1.025)
+cast_shadow = 0
+mesh = SubResource("Part49")
+[node name="FoyerWestTrim" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.4, 0.074, 1.025)
+cast_shadow = 0
+mesh = SubResource("Part50")
+[node name="FoyerSide" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.4, 1.45, -2.19)
+cast_shadow = 0
+mesh = SubResource("Part51")
+[node name="FoyerSideShape" type="CollisionShape3D" parent="Shell"]
+position = Vector3(-2.4, 1.425, -2.19)
+shape = SubResource("Part52")
+[node name="FoyerSideCrown" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.4, 2.905, -2.19)
+cast_shadow = 0
+mesh = SubResource("Part53")
+[node name="FoyerSideTrim" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.4, 0.074, -2.19)
+cast_shadow = 0
+mesh = SubResource("Part54")
+[node name="FoyerBack" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-1.14, 0.7, -2.4)
+cast_shadow = 0
+mesh = SubResource("Part55")
+[node name="FoyerBackShape" type="CollisionShape3D" parent="Shell"]
+position = Vector3(-1.14, 1.425, -2.4)
+shape = SubResource("Part56")
+[node name="FoyerBackCrown" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-1.14, 1.405, -2.4)
+cast_shadow = 0
+mesh = SubResource("Part57")
+[node name="FoyerBackTrim" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-1.14, 0.074, -2.4)
+cast_shadow = 0
+mesh = SubResource("Part58")
+[node name="FoyerCorner" type="MeshInstance3D" parent="Shell"]
+position = Vector3(2.125, 0.7, -2.4)
+cast_shadow = 0
+mesh = SubResource("Part59")
+[node name="FoyerCornerShape" type="CollisionShape3D" parent="Shell"]
+position = Vector3(2.125, 1.425, -2.4)
+shape = SubResource("Part60")
+[node name="FoyerCornerCrown" type="MeshInstance3D" parent="Shell"]
+position = Vector3(2.125, 1.405, -2.4)
+cast_shadow = 0
+mesh = SubResource("Part61")
+[node name="FoyerCornerTrim" type="MeshInstance3D" parent="Shell"]
+position = Vector3(2.125, 0.074, -2.4)
+cast_shadow = 0
+mesh = SubResource("Part62")
+[node name="BathWall" type="MeshInstance3D" parent="Shell"]
+position = Vector3(2.4, 1.225, -1.13)
+cast_shadow = 0
+mesh = SubResource("Part64")
+[node name="BathWallShape" type="CollisionShape3D" parent="Shell"]
+position = Vector3(2.4, 1.425, -1.13)
+shape = SubResource("Part65")
+[node name="BathWallCrown" type="MeshInstance3D" parent="Shell"]
+position = Vector3(2.4, 2.455, -1.13)
+cast_shadow = 0
+mesh = SubResource("Part66")
+[node name="BathWallTrim" type="MeshInstance3D" parent="Shell"]
+position = Vector3(2.4, 0.074, -1.13)
+cast_shadow = 0
+mesh = SubResource("Part67")
+[node name="BathFrame" type="MeshInstance3D" parent="Shell"]
+position = Vector3(2.4, 0.675, 2.11)
+cast_shadow = 0
+mesh = SubResource("Part68")
+[node name="BathFrameShape" type="CollisionShape3D" parent="Shell"]
+position = Vector3(2.4, 1.425, 2.11)
+shape = SubResource("Part69")
+[node name="BathFrameCrown" type="MeshInstance3D" parent="Shell"]
+position = Vector3(2.4, 1.355, 2.11)
+cast_shadow = 0
+mesh = SubResource("Part70")
+[node name="BathFrameTrim" type="MeshInstance3D" parent="Shell"]
+position = Vector3(2.4, 0.074, 2.11)
+cast_shadow = 0
+mesh = SubResource("Part71")
+[node name="BathBack" type="MeshInstance3D" parent="Shell"]
+position = Vector3(4.65, 1.45, -2.4)
+cast_shadow = 0
+mesh = SubResource("Part72")
+[node name="BathBackShape" type="CollisionShape3D" parent="Shell"]
+position = Vector3(4.65, 1.425, -2.4)
+shape = SubResource("Part73")
+[node name="BathBackCrown" type="MeshInstance3D" parent="Shell"]
+position = Vector3(4.65, 2.905, -2.4)
+cast_shadow = 0
+mesh = SubResource("Part74")
+[node name="BathBackTrim" type="MeshInstance3D" parent="Shell"]
+position = Vector3(4.65, 0.074, -2.4)
+cast_shadow = 0
+mesh = SubResource("Part75")
+[node name="BathEdge" type="MeshInstance3D" parent="Shell"]
+position = Vector3(6.9, 0.047, 0)
+cast_shadow = 0
+mesh = SubResource("Part76")
+[node name="BathEdgeShape" type="CollisionShape3D" parent="Shell"]
+position = Vector3(6.9, 1.425, 0)
+shape = SubResource("Part77")
+[node name="BathLip" type="MeshInstance3D" parent="Shell"]
+position = Vector3(5.25, 0.047, 2.4)
+cast_shadow = 0
+mesh = SubResource("Part78")
+[node name="BathLipShape" type="CollisionShape3D" parent="Shell"]
+position = Vector3(5.25, 1.425, 2.4)
+shape = SubResource("Part79")
+[node name="BedLip" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5, 0.047, 2.4)
+cast_shadow = 0
+mesh = SubResource("Part80")
+[node name="BedLipShape" type="CollisionShape3D" parent="Shell"]
+position = Vector3(-5, 1.425, 2.4)
+shape = SubResource("Part81")
+[node name="LoungeBack" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-0.96, 1.45, 2.4)
+cast_shadow = 0
+mesh = SubResource("Part82")
+[node name="LoungeBackShape" type="CollisionShape3D" parent="Shell"]
+position = Vector3(-0.96, 1.425, 2.4)
+shape = SubResource("Part83")
+[node name="LoungeBackCrown" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-0.96, 2.905, 2.4)
+cast_shadow = 0
+mesh = SubResource("Part84")
+[node name="LoungeBackTrim" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-0.96, 0.074, 2.4)
+cast_shadow = 0
+mesh = SubResource("Part85")
+[node name="LoungeFrame" type="MeshInstance3D" parent="Shell"]
+position = Vector3(2.875, 0.675, 2.4)
+cast_shadow = 0
+mesh = SubResource("Part86")
+[node name="LoungeFrameShape" type="CollisionShape3D" parent="Shell"]
+position = Vector3(2.875, 1.425, 2.4)
+shape = SubResource("Part87")
+[node name="LoungeFrameCrown" type="MeshInstance3D" parent="Shell"]
+position = Vector3(2.875, 1.355, 2.4)
+cast_shadow = 0
+mesh = SubResource("Part88")
+[node name="LoungeFrameTrim" type="MeshInstance3D" parent="Shell"]
+position = Vector3(2.875, 0.074, 2.4)
+cast_shadow = 0
+mesh = SubResource("Part89")
+[node name="LoungeWindow" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.4, 1.45, 5.1)
+cast_shadow = 0
+mesh = SubResource("Part90")
+[node name="LoungeWindowShape" type="CollisionShape3D" parent="Shell"]
+position = Vector3(-2.4, 1.425, 5.1)
+shape = SubResource("Part36")
+[node name="LoungeWindowCrown" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.4, 2.905, 5.1)
+cast_shadow = 0
+mesh = SubResource("Part37")
+[node name="LoungeWindowTrim" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.4, 0.074, 5.1)
+cast_shadow = 0
+mesh = SubResource("Part38")
+[node name="LoungeEdge" type="MeshInstance3D" parent="Shell"]
+position = Vector3(3.6, 0.047, 5.1)
+cast_shadow = 0
+mesh = SubResource("Part45")
+[node name="LoungeEdgeShape" type="CollisionShape3D" parent="Shell"]
+position = Vector3(3.6, 1.425, 5.1)
+shape = SubResource("Part46")
+[node name="LoungeLip" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.6, 0.047, 7.8)
+cast_shadow = 0
+mesh = SubResource("Part91")
+[node name="LoungeLipShape" type="CollisionShape3D" parent="Shell"]
+position = Vector3(0.6, 1.425, 7.8)
+shape = SubResource("Part92")
+[node name="BedroomJamb0" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.4, 1.15, -1.98)
+cast_shadow = 0
+mesh = SubResource("Part94")
+[node name="BedroomJamb1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.4, 1.15, -0.35)
+cast_shadow = 0
+mesh = SubResource("Part94")
+[node name="BedroomJamb2" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.4, 2.32, -1.165)
+cast_shadow = 0
+mesh = SubResource("Part95")
+[node name="BedroomTransom" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.4, 2.65, -1.165)
+cast_shadow = 0
+mesh = SubResource("Part97")
+[node name="BedroomSill" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.4, 0.012, -1.165)
+cast_shadow = 0
+mesh = SubResource("Part99")
+[node name="KitchenJamb0" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.12, 0.69, -2.4)
+cast_shadow = 0
+mesh = SubResource("Part100")
+[node name="KitchenJamb1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(1.85, 0.69, -2.4)
+cast_shadow = 0
+mesh = SubResource("Part100")
+[node name="BathroomJamb0" type="MeshInstance3D" parent="Shell"]
+position = Vector3(2.4, 1.15, 0.14)
+cast_shadow = 0
+mesh = SubResource("Part94")
+[node name="BathroomJamb1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(2.4, 1.15, 1.82)
+cast_shadow = 0
+mesh = SubResource("Part94")
+[node name="LivingJamb0" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.48, 1.15, 2.4)
+cast_shadow = 0
+mesh = SubResource("Part101")
+[node name="LivingJamb1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(2.15, 1.15, 2.4)
+cast_shadow = 0
+mesh = SubResource("Part101")
+[node name="BedroomOuter" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-4.65, 1.76, -2.301)
+cast_shadow = 0
+mesh = SubResource("Part103")
+[node name="BedroomCasing" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-4.65, 1.76, -2.253)
+cast_shadow = 0
+mesh = SubResource("Part105")
+[node name="BedroomGlass-1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5.23928, 1.75, -2.21)
+cast_shadow = 0
+mesh = SubResource("Part107")
+[node name="BedroomUpper-1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5.23928, 2.36, -2.184)
+cast_shadow = 0
+mesh = SubResource("Part109")
+[node name="BedroomBar-1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5.23928, 2.15, -2.172)
+cast_shadow = 0
+mesh = SubResource("Part111")
+[node name="BedroomLace-10" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-6.01, 1.64, -2.155)
+cast_shadow = 0
+mesh = SubResource("Part113")
+[node name="BedroomLace-11" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5.932, 1.64, -2.118)
+cast_shadow = 0
+mesh = SubResource("Part115")
+[node name="BedroomLace-12" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5.854, 1.64, -2.155)
+cast_shadow = 0
+mesh = SubResource("Part117")
+[node name="BedroomLace-13" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5.776, 1.64, -2.118)
+cast_shadow = 0
+mesh = SubResource("Part118")
+[node name="BedroomLace-14" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5.698, 1.64, -2.155)
+cast_shadow = 0
+mesh = SubResource("Part119")
+[node name="BedroomLace-15" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5.62, 1.64, -2.118)
+cast_shadow = 0
+mesh = SubResource("Part120")
+[node name="BedroomGlass1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-4.06072, 1.75, -2.21)
+cast_shadow = 0
+mesh = SubResource("Part107")
+[node name="BedroomUpper1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-4.06072, 2.36, -2.184)
+cast_shadow = 0
+mesh = SubResource("Part109")
+[node name="BedroomBar1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-4.06072, 2.15, -2.172)
+cast_shadow = 0
+mesh = SubResource("Part111")
+[node name="BedroomLace10" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-3.29, 1.64, -2.155)
+cast_shadow = 0
+mesh = SubResource("Part113")
+[node name="BedroomLace11" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-3.368, 1.64, -2.118)
+cast_shadow = 0
+mesh = SubResource("Part115")
+[node name="BedroomLace12" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-3.446, 1.64, -2.155)
+cast_shadow = 0
+mesh = SubResource("Part117")
+[node name="BedroomLace13" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-3.524, 1.64, -2.118)
+cast_shadow = 0
+mesh = SubResource("Part118")
+[node name="BedroomLace14" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-3.602, 1.64, -2.155)
+cast_shadow = 0
+mesh = SubResource("Part119")
+[node name="BedroomLace15" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-3.68, 1.64, -2.118)
+cast_shadow = 0
+mesh = SubResource("Part120")
+[node name="BedroomRod" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-4.65, 2.763, -2.1)
+cast_shadow = 0
+mesh = SubResource("Part122")
+[node name="BedroomWindowSill" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-4.65, 0.844, -2.217)
+cast_shadow = 0
+mesh = SubResource("Part124")
+[node name="BedroomRadiator0" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5.3375, 0.425, -2.23)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="BedroomRadiator1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5.2125, 0.425, -2.23)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="BedroomRadiator2" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-5.0875, 0.425, -2.23)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="BedroomRadiator3" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-4.9625, 0.425, -2.23)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="BedroomRadiator4" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-4.8375, 0.425, -2.23)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="BedroomRadiator5" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-4.7125, 0.425, -2.23)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="BedroomRadiator6" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-4.5875, 0.425, -2.23)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="BedroomRadiator7" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-4.4625, 0.425, -2.23)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="BedroomRadiator8" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-4.3375, 0.425, -2.23)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="BedroomRadiator9" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-4.2125, 0.425, -2.23)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="BedroomRadiator10" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-4.0875, 0.425, -2.23)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="BedroomRadiator11" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-3.9625, 0.425, -2.23)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="LoungeOuter" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.301, 1.76, 5.45)
+cast_shadow = 0
+mesh = SubResource("Part127")
+[node name="LoungeCasing" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.253, 1.76, 5.45)
+cast_shadow = 0
+mesh = SubResource("Part128")
+[node name="LoungeGlass-1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.21, 1.75, 4.77256)
+cast_shadow = 0
+mesh = SubResource("Part129")
+[node name="LoungeUpper-1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.184, 2.36, 4.77256)
+cast_shadow = 0
+mesh = SubResource("Part130")
+[node name="LoungeBar-1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.172, 2.15, 4.77256)
+cast_shadow = 0
+mesh = SubResource("Part131")
+[node name="LoungeLace-10" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.155, 1.64, 3.9)
+cast_shadow = 0
+mesh = SubResource("Part132")
+[node name="LoungeLace-11" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.118, 1.64, 3.978)
+cast_shadow = 0
+mesh = SubResource("Part133")
+[node name="LoungeLace-12" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.155, 1.64, 4.056)
+cast_shadow = 0
+mesh = SubResource("Part134")
+[node name="LoungeLace-13" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.118, 1.64, 4.134)
+cast_shadow = 0
+mesh = SubResource("Part135")
+[node name="LoungeLace-14" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.155, 1.64, 4.212)
+cast_shadow = 0
+mesh = SubResource("Part136")
+[node name="LoungeLace-15" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.118, 1.64, 4.29)
+cast_shadow = 0
+mesh = SubResource("Part137")
+[node name="LoungeGlass1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.21, 1.75, 6.12744)
+cast_shadow = 0
+mesh = SubResource("Part129")
+[node name="LoungeUpper1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.184, 2.36, 6.12744)
+cast_shadow = 0
+mesh = SubResource("Part130")
+[node name="LoungeBar1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.172, 2.15, 6.12744)
+cast_shadow = 0
+mesh = SubResource("Part131")
+[node name="LoungeLace10" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.155, 1.64, 7)
+cast_shadow = 0
+mesh = SubResource("Part132")
+[node name="LoungeLace11" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.118, 1.64, 6.922)
+cast_shadow = 0
+mesh = SubResource("Part133")
+[node name="LoungeLace12" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.155, 1.64, 6.844)
+cast_shadow = 0
+mesh = SubResource("Part134")
+[node name="LoungeLace13" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.118, 1.64, 6.766)
+cast_shadow = 0
+mesh = SubResource("Part135")
+[node name="LoungeLace14" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.155, 1.64, 6.688)
+cast_shadow = 0
+mesh = SubResource("Part136")
+[node name="LoungeLace15" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.118, 1.64, 6.61)
+cast_shadow = 0
+mesh = SubResource("Part137")
+[node name="LoungeRod" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.1, 2.763, 5.45)
+cast_shadow = 0
+mesh = SubResource("Part138")
+[node name="LoungeWindowSill" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.217, 0.844, 5.45)
+cast_shadow = 0
+mesh = SubResource("Part139")
+[node name="LoungeRadiator0" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.23, 0.425, 4.7625)
+cast_shadow = 0
+mesh = SubResource("Part140")
+[node name="LoungeRadiator1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.23, 0.425, 4.8875)
+cast_shadow = 0
+mesh = SubResource("Part140")
+[node name="LoungeRadiator2" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.23, 0.425, 5.0125)
+cast_shadow = 0
+mesh = SubResource("Part140")
+[node name="LoungeRadiator3" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.23, 0.425, 5.1375)
+cast_shadow = 0
+mesh = SubResource("Part140")
+[node name="LoungeRadiator4" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.23, 0.425, 5.2625)
+cast_shadow = 0
+mesh = SubResource("Part140")
+[node name="LoungeRadiator5" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.23, 0.425, 5.3875)
+cast_shadow = 0
+mesh = SubResource("Part140")
+[node name="LoungeRadiator6" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.23, 0.425, 5.5125)
+cast_shadow = 0
+mesh = SubResource("Part140")
+[node name="LoungeRadiator7" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.23, 0.425, 5.6375)
+cast_shadow = 0
+mesh = SubResource("Part140")
+[node name="LoungeRadiator8" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.23, 0.425, 5.7625)
+cast_shadow = 0
+mesh = SubResource("Part140")
+[node name="LoungeRadiator9" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.23, 0.425, 5.8875)
+cast_shadow = 0
+mesh = SubResource("Part140")
+[node name="LoungeRadiator10" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.23, 0.425, 6.0125)
+cast_shadow = 0
+mesh = SubResource("Part140")
+[node name="LoungeRadiator11" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-2.23, 0.425, 6.1375)
+cast_shadow = 0
+mesh = SubResource("Part140")
+[node name="KitchenOuter" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.65, 1.76, -7.701)
+cast_shadow = 0
+mesh = SubResource("Part141")
+[node name="KitchenCasing" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.65, 1.76, -7.653)
+cast_shadow = 0
+mesh = SubResource("Part142")
+[node name="KitchenGlass-1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.1744, 1.75, -7.61)
+cast_shadow = 0
+mesh = SubResource("Part143")
+[node name="KitchenUpper-1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.1744, 2.36, -7.584)
+cast_shadow = 0
+mesh = SubResource("Part144")
+[node name="KitchenBar-1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.1744, 2.15, -7.572)
+cast_shadow = 0
+mesh = SubResource("Part145")
+[node name="KitchenLace-10" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-0.465, 1.64, -7.555)
+cast_shadow = 0
+mesh = SubResource("Part113")
+[node name="KitchenLace-11" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-0.387, 1.64, -7.518)
+cast_shadow = 0
+mesh = SubResource("Part115")
+[node name="KitchenLace-12" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-0.309, 1.64, -7.555)
+cast_shadow = 0
+mesh = SubResource("Part117")
+[node name="KitchenLace-13" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-0.231, 1.64, -7.518)
+cast_shadow = 0
+mesh = SubResource("Part118")
+[node name="KitchenLace-14" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-0.153, 1.64, -7.555)
+cast_shadow = 0
+mesh = SubResource("Part119")
+[node name="KitchenLace-15" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-0.075, 1.64, -7.518)
+cast_shadow = 0
+mesh = SubResource("Part120")
+[node name="KitchenGlass1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(1.1256, 1.75, -7.61)
+cast_shadow = 0
+mesh = SubResource("Part143")
+[node name="KitchenUpper1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(1.1256, 2.36, -7.584)
+cast_shadow = 0
+mesh = SubResource("Part144")
+[node name="KitchenBar1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(1.1256, 2.15, -7.572)
+cast_shadow = 0
+mesh = SubResource("Part145")
+[node name="KitchenLace10" type="MeshInstance3D" parent="Shell"]
+position = Vector3(1.765, 1.64, -7.555)
+cast_shadow = 0
+mesh = SubResource("Part113")
+[node name="KitchenLace11" type="MeshInstance3D" parent="Shell"]
+position = Vector3(1.687, 1.64, -7.518)
+cast_shadow = 0
+mesh = SubResource("Part115")
+[node name="KitchenLace12" type="MeshInstance3D" parent="Shell"]
+position = Vector3(1.609, 1.64, -7.555)
+cast_shadow = 0
+mesh = SubResource("Part117")
+[node name="KitchenLace13" type="MeshInstance3D" parent="Shell"]
+position = Vector3(1.531, 1.64, -7.518)
+cast_shadow = 0
+mesh = SubResource("Part118")
+[node name="KitchenLace14" type="MeshInstance3D" parent="Shell"]
+position = Vector3(1.453, 1.64, -7.555)
+cast_shadow = 0
+mesh = SubResource("Part119")
+[node name="KitchenLace15" type="MeshInstance3D" parent="Shell"]
+position = Vector3(1.375, 1.64, -7.518)
+cast_shadow = 0
+mesh = SubResource("Part120")
+[node name="KitchenRod" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.65, 2.763, -7.5)
+cast_shadow = 0
+mesh = SubResource("Part146")
+[node name="KitchenWindowSill" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.65, 0.844, -7.617)
+cast_shadow = 0
+mesh = SubResource("Part147")
+[node name="KitchenRadiator0" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-0.0375, 0.425, -7.63)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="KitchenRadiator1" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.0875, 0.425, -7.63)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="KitchenRadiator2" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.2125, 0.425, -7.63)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="KitchenRadiator3" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.3375, 0.425, -7.63)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="KitchenRadiator4" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.4625, 0.425, -7.63)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="KitchenRadiator5" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.5875, 0.425, -7.63)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="KitchenRadiator6" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.7125, 0.425, -7.63)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="KitchenRadiator7" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.8375, 0.425, -7.63)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="KitchenRadiator8" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0.9625, 0.425, -7.63)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="KitchenRadiator9" type="MeshInstance3D" parent="Shell"]
+position = Vector3(1.0875, 0.425, -7.63)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="KitchenRadiator10" type="MeshInstance3D" parent="Shell"]
+position = Vector3(1.2125, 0.425, -7.63)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="KitchenRadiator11" type="MeshInstance3D" parent="Shell"]
+position = Vector3(1.3375, 0.425, -7.63)
+cast_shadow = 0
+mesh = SubResource("Part126")
+[node name="Door" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-2.296, 1.135, 0.88)
+rotation_degrees = Vector3(0, 90, 0)
+cast_shadow = 0
+mesh = SubResource("Part149")
+[node name="Coats" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-1.35, 0.755, -2.22)
+cast_shadow = 0
+mesh = SubResource("Part151")
+[node name="Mirror" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-0.32, 0.8, -2.23)
+cast_shadow = 0
+mesh = SubResource("Part153")
+[node name="Boots" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-1.06, 0.52348, -1.8)
+rotation_degrees = Vector3(0, 45, 0)
+cast_shadow = 0
+mesh = SubResource("Part155")
+[node name="DoorMat" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-1.87, 0.014, 0.875)
+cast_shadow = 0
+mesh = SubResource("Part157")
+[node name="LoungeRug" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(0.68, 0.027, 5.61)
+cast_shadow = 0
+mesh = SubResource("Part159")
+[node name="WallUnit" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-0.89, 1.205, 2.99)
+cast_shadow = 0
+mesh = SubResource("Part161")
+[node name="WallUnitShape" type="CollisionShape3D" parent="Furnishings"]
+position = Vector3(-0.9, 1.175, 2.72)
+shape = SubResource("Part162")
+[node name="WallUnitShade" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-0.9, 0.015, 2.72)
+cast_shadow = 0
+mesh = SubResource("Part164")
+[node name="Sofa" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-1.03, 1.30966, 6.32)
+rotation_degrees = Vector3(0, 45, 0)
+cast_shadow = 0
+mesh = SubResource("Part166")
+[node name="SofaShape" type="CollisionShape3D" parent="Furnishings"]
+position = Vector3(-1.69, 0.52, 5.66)
+shape = SubResource("Part167")
+[node name="SofaShade" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-1.69, 0.015, 5.66)
+cast_shadow = 0
+mesh = SubResource("Part168")
+[node name="CoffeeTable" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(1.68, 0.84217, 7.15)
+rotation_degrees = Vector3(0, 45, 0)
+cast_shadow = 0
+mesh = SubResource("Part170")
+[node name="CoffeeTableShape" type="CollisionShape3D" parent="Furnishings"]
+position = Vector3(1.2, 0.295, 6.67)
+shape = SubResource("Part171")
+[node name="CoffeeTableShade" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(1.2, 0.015, 6.67)
+cast_shadow = 0
+mesh = SubResource("Part172")
+[node name="Plants" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(3.25, 1.00734, 7.09)
+rotation_degrees = Vector3(0, 45, 0)
+cast_shadow = 0
+mesh = SubResource("Part174")
+[node name="PlantsShape" type="CollisionShape3D" parent="Furnishings"]
+position = Vector3(2.96, 0.66, 6.8)
+shape = SubResource("Part175")
+[node name="PlantsShade" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(2.96, 0.015, 6.8)
+cast_shadow = 0
+mesh = SubResource("Part176")
+[node name="Chandelier" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-0.88, 2.8044, 4.6)
+rotation_degrees = Vector3(0, 45, 0)
+cast_shadow = 0
+mesh = SubResource("Part178")
+[node name="Tapestry" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-7.49, 1.595, 0.18)
+rotation_degrees = Vector3(0, 90, 0)
+cast_shadow = 0
+mesh = SubResource("Part180")
+[node name="BedRug" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-4.85, 0.027, 0.79)
+cast_shadow = 0
+mesh = SubResource("Part182")
+[node name="Bed" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-5.81, 1.25173, 0.94)
+rotation_degrees = Vector3(0, 45, 0)
+cast_shadow = 0
+mesh = SubResource("Part184")
+[node name="BedShape" type="CollisionShape3D" parent="Furnishings"]
+position = Vector3(-6.6, 0.5, 0.15)
+shape = SubResource("Part185")
+[node name="BedShade" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-6.6, 0.015, 0.15)
+cast_shadow = 0
+mesh = SubResource("Part186")
+[node name="NightStand" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-6.43, 0.878462, -1.5)
+rotation_degrees = Vector3(0, 45, 0)
+cast_shadow = 0
+mesh = SubResource("Part188")
+[node name="NightStandShape" type="CollisionShape3D" parent="Furnishings"]
+position = Vector3(-6.75, 0.56, -1.82)
+shape = SubResource("Part189")
+[node name="NightStandShade" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-6.75, 0.015, -1.82)
+cast_shadow = 0
+mesh = SubResource("Part190")
+[node name="Chair" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-5.29, 0.878303, -1.54)
+rotation_degrees = Vector3(0, 45, 0)
+cast_shadow = 0
+mesh = SubResource("Part192")
+[node name="ChairShape" type="CollisionShape3D" parent="Furnishings"]
+position = Vector3(-5.56, 0.51, -1.81)
+shape = SubResource("Part193")
+[node name="ChairShade" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-5.56, 0.015, -1.81)
+cast_shadow = 0
+mesh = SubResource("Part194")
+[node name="Television" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-3.38, 0.905787, -1.63)
+rotation_degrees = Vector3(0, 45, 0)
+cast_shadow = 0
+mesh = SubResource("Part196")
+[node name="TelevisionShape" type="CollisionShape3D" parent="Furnishings"]
+position = Vector3(-3.62, 0.675, -1.87)
+shape = SubResource("Part197")
+[node name="TelevisionShade" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-3.62, 0.015, -1.87)
+cast_shadow = 0
+mesh = SubResource("Part198")
+[node name="Fridge" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-1.45, 1.48376, -2.94)
+rotation_degrees = Vector3(0, 45, 0)
+cast_shadow = 0
+mesh = SubResource("Part200")
+[node name="FridgeShape" type="CollisionShape3D" parent="Furnishings"]
+position = Vector3(-1.81, 0.975, -3.3)
+shape = SubResource("Part201")
+[node name="FridgeShade" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-1.81, 0.015, -3.3)
+cast_shadow = 0
+mesh = SubResource("Part202")
+[node name="Cooker" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-1.52, 1.16285, -4.18)
+rotation_degrees = Vector3(0, 45, 0)
+cast_shadow = 0
+mesh = SubResource("Part204")
+[node name="CookerShape" type="CollisionShape3D" parent="Furnishings"]
+position = Vector3(-1.89, 0.52, -4.55)
+shape = SubResource("Part205")
+[node name="CookerShade" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-1.89, 0.015, -4.55)
+cast_shadow = 0
+mesh = SubResource("Part206")
+[node name="Sink" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-1.39, 1.11822, -5.54)
+rotation_degrees = Vector3(0, 45, 0)
+cast_shadow = 0
+mesh = SubResource("Part208")
+[node name="SinkShape" type="CollisionShape3D" parent="Furnishings"]
+position = Vector3(-1.9, 0.515, -6.05)
+shape = SubResource("Part209")
+[node name="SinkShade" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-1.9, 0.015, -6.05)
+cast_shadow = 0
+mesh = SubResource("Part210")
+[node name="Upper" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(-1.83, 2.12, -5.58)
+rotation_degrees = Vector3(0, 90, 0)
+cast_shadow = 0
+mesh = SubResource("Part212")
+[node name="Geranium" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(0.57, 1.39503, -7.38)
+rotation_degrees = Vector3(0, 45, 0)
+cast_shadow = 0
+mesh = SubResource("Part214")
+[node name="Table" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(1.58, 0.943613, -5.64)
+rotation_degrees = Vector3(0, 45, 0)
+cast_shadow = 0
+mesh = SubResource("Part216")
+[node name="TableShape" type="CollisionShape3D" parent="Furnishings"]
+position = Vector3(1.05, 0.425, -6.17)
+shape = SubResource("Part217")
+[node name="TableShade" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(1.05, 0.015, -6.17)
+cast_shadow = 0
+mesh = SubResource("Part218")
+[node name="Stool" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(1.32, 0.421937, -4.72)
+rotation_degrees = Vector3(0, 45, 0)
+cast_shadow = 0
+mesh = SubResource("Part220")
+[node name="StoolShape" type="CollisionShape3D" parent="Furnishings"]
+position = Vector3(1.14, 0.21, -4.9)
+shape = SubResource("Part221")
+[node name="StoolShade" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(1.14, 0.015, -4.9)
+cast_shadow = 0
+mesh = SubResource("Part222")
+[node name="StoolTwo" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(0.22, 0.465358, -5.97)
+rotation_degrees = Vector3(0, 45, 0)
+cast_shadow = 0
+mesh = SubResource("Part224")
+[node name="StoolTwoShape" type="CollisionShape3D" parent="Furnishings"]
+position = Vector3(0.04, 0.23, -6.15)
+shape = SubResource("Part225")
+[node name="StoolTwoShade" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(0.04, 0.015, -6.15)
+cast_shadow = 0
+mesh = SubResource("Part226")
+[node name="Bathtub" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(6.77, 1.24595, 1.04)
+rotation_degrees = Vector3(0, 45, 0)
+cast_shadow = 0
+mesh = SubResource("Part228")
+[node name="BathtubShape" type="CollisionShape3D" parent="Furnishings"]
+position = Vector3(6.18, 0.455, 0.45)
+shape = SubResource("Part229")
+[node name="BathtubShade" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(6.18, 0.015, 0.45)
+cast_shadow = 0
+mesh = SubResource("Part230")
+[node name="Toilet" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(4.82, 0.794442, -1.31)
+rotation_degrees = Vector3(0, 45, 0)
+cast_shadow = 0
+mesh = SubResource("Part232")
+[node name="ToiletShape" type="CollisionShape3D" parent="Furnishings"]
+position = Vector3(4.48, 0.475, -1.65)
+shape = SubResource("Part233")
+[node name="ToiletShade" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(4.48, 0.015, -1.65)
+cast_shadow = 0
+mesh = SubResource("Part234")
+[node name="Washbasin" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(3.25, 1.24841, -0.85)
+rotation_degrees = Vector3(0, 45, 0)
+cast_shadow = 0
+mesh = SubResource("Part236")
+[node name="WashbasinShape" type="CollisionShape3D" parent="Furnishings"]
+position = Vector3(2.95, 0.54, -1.15)
+shape = SubResource("Part237")
+[node name="WashbasinShade" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(2.95, 0.015, -1.15)
+cast_shadow = 0
+mesh = SubResource("Part238")
+[node name="Pipes" type="MeshInstance3D" parent="Furnishings"]
+position = Vector3(3.31, 1.32, -2.22)
+cast_shadow = 0
+mesh = SubResource("Part240")

@@ -1,7 +1,7 @@
 config_version=5
 [application]
 config/name="ДВОР"
-run/main_scene="res://scenes/main/main.tscn"
+run/main_scene="res://scenes/main/opening.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 [display]
 window/size/viewport_width=1920
@@ -23,6 +23,14 @@ theme/custom_font="res://assets/fonts/press.ttf"
 3d_physics/layer_2="Scenery"
 3d_physics/layer_3="Player"
 [input]
+toggle_music={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":78)]
+}
+use_door={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":69)]
+}
 switch_hero={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"physical_keycode":4194306)]

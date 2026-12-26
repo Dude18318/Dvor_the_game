@@ -1,9 +1,11 @@
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://assets/materials/breeze.gdshaderinc"
 uniform sampler2D leaves : source_color, filter_nearest, repeat_disable;
 varying flat vec2 seed;
 void vertex() {
 	seed = MODEL_MATRIX[3].xz;
+	VERTEX.x += 0.078 * (1.0-UV.y) * breeze(seed,TIME);
 }
 float random_cell(vec2 p) {
 	vec3 q = fract(p.xyx * vec3(.1031, .103, .0973));

@@ -1,14 +1,14 @@
 [gd_scene format=3]
-[ext_resource type="Shader" path="res://assets/materials/yard_props.gdshader" id="key"]
-[ext_resource type="Texture2D" path="res://assets/textures/play-atlas.png" id="sheet"]
+[ext_resource type="Shader" path="res://assets/materials/foliage.gdshader" id="key"]
+[ext_resource type="Texture2D" path="res://assets/textures/poplar-wind.jpeg" id="sheet"]
 [sub_resource type="ShaderMaterial" id="Item0"]
 shader = ExtResource("key")
 shader_parameter/atlas = ExtResource("sheet")
-shader_parameter/region = Vector4(50, 12, 130, 352)
-shader_parameter/magenta = true
+shader_parameter/laundry = false
 shader_parameter/tint = 0.87
 [sub_resource type="QuadMesh" id="Item1"]
 size = Vector2(3.25, 10.3768)
+subdivide_depth = 14
 material = SubResource("Item0")
 [sub_resource type="BoxShape3D" id="Item2"]
 size = Vector3(0.56, 7, 0.56)

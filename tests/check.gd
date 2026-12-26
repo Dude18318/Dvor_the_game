@@ -210,6 +210,22 @@ func run() -> void:
 	root.push_input(tab.duplicate(), true)
 	root.push_input(tab_up.duplicate(), true)
 	check(player.hero.stamina == 61 and game.hud.get_node("Slots/Row").get_child_count() == 4, "stats retained and slots stable")
+	var swings := game.get_node("Yard/playground_64")
+	var pivot := swings.get_node("Left") as Node3D
+	var board := pivot.get_node("Seat") as Node3D
+	var other := swings.get_node("Right") as Node3D
+	var anchor := pivot.global_position
+	var seat_start := board.global_position
+	var length := anchor.distance_to(seat_start)
+	for i in range(24):
+		await physics_frame
+	check(anchor.is_equal_approx(pivot.global_position), "swing anchor fixed")
+	check(board.global_position.distance_to(seat_start) > 0.001, "swing moves")
+	check(is_equal_approx(length, anchor.distance_to(board.global_position)), "constant suspension length")
+	check(not is_equal_approx(pivot.rotation.z, other.rotation.z), "independent seats")
+	var laundry_mesh := game.get_node("Yard/Laundry/Artwork") as MeshInstance3D
+	check(laundry_mesh.mesh.subdivide_width > 1 and laundry_mesh.mesh.subdivide_depth > 1, "fabric mesh")
+	await check_apartment(game)
 	game.set_mode(1)
 	check(not player.exploring,"mode")
 	game.queue_free()
@@ -219,3 +235,50 @@ func run() -> void:
 		OS.delay_msec(30)
 		await process_frame
 	quit(failures)
+
+func check_apartment(game: Node3D) -> void:
+	var hero: CharacterBody3D = game.player
+	var use := InputEventKey.new()
+	use.physical_keycode = KEY_E
+	use.pressed = true
+	hero.position = Vector3.ZERO
+	root.push_input(use.duplicate(), true)
+	check(not game.indoors, "E ignored outside entrance")
+	check(game.entrances.size() == 5, "five active entrances")
+	var original: Resource = hero.hero
+	for marker: Node3D in game.entrances:
+		hero.global_position = marker.to_global(Vector3(0,0,0.95))
+		await physics_frame
+		await physics_frame
+		var doorstep := hero.global_position
+		check(game.at_door() and game.hud.get_node("DoorPrompt").visible, "entrance hint")
+		root.push_input(use.duplicate(), true)
+		await physics_frame
+		check(game.indoors and game.apartment.visible and hero.hero == original, "enter flat")
+		if marker == game.entrances[0]:
+			hero.switch_hero()
+			var active: Resource = hero.hero
+			for goal: Vector3 in [Vector3(-4.75,0,0.65),Vector3(0.3,0,-4.6),Vector3(4.24,0,1),Vector3(0.45,0,4.92),Vector3(-0.78,0,0.28)]:
+				var point: Vector3 = game.apartment.to_global(goal)
+				var mouse := InputEventMouseButton.new()
+				mouse.position = game.rig.camera.unproject_position(point)
+				mouse.button_index = MOUSE_BUTTON_LEFT
+				mouse.pressed = true
+				if is_equal_approx(goal.z, 0.28):
+					check(game.hud.get_node("Exit").visible, "exit marker")
+					game.hud.get_node("Exit").pressed.emit()
+				else:
+					game._unhandled_input(mouse)
+				for i in range(360):
+					await physics_frame
+					if i > 3 and not hero.routing:
+						break
+				print("Apartment ",goal," reached ",game.apartment.to_local(hero.global_position))
+				check(hero.global_position.distance_to(point) < 0.48, "apartment route")
+				if goal.x < -4.0:
+					root.push_input(use.duplicate(), true)
+					check(game.indoors, "no exit in bedroom")
+			check(hero.hero == active,"indoor hero")
+			hero.switch_hero()
+		root.push_input(use.duplicate(), true)
+		check(not game.indoors and hero.global_position.distance_to(doorstep) < 0.05, "same doorstep")

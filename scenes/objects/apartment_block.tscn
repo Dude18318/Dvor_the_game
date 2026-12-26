@@ -394,6 +394,9 @@ collision_layer = 2
 position = Vector3(0, 13.5, -0.4)
 shape = SubResource("part1")
 
+[node name="ThresholdMarker" type="Marker3D" parent="." groups=["entrances"]]
+position = Vector3(0,0,5.32)
+
 [node name="EntryCollider" type="CollisionShape3D" parent="."]
 position = Vector3(0, 1.6, 4.25)
 shape = SubResource("part2")

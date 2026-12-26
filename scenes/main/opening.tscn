@@ -1,0 +1,78 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/core/opening.gd" id="opening"]
+[ext_resource type="AudioStream" path="res://assets/audio/evening.mp3" id="music"]
+[sub_resource type="Gradient" id="gradient"]
+colors = PackedColorArray(0.035,0.025,0.03,0, 0.035,0.025,0.03,0.95)
+[sub_resource type="GradientTexture2D" id="shade"]
+gradient = SubResource("gradient")
+fill_to = Vector2(0,1)
+[sub_resource type="StyleBoxFlat" id="button"]
+bg_color = Color(0.07,0.065,0.08,0.85)
+content_margin_left = 14
+content_margin_top = 12
+content_margin_right = 14
+content_margin_bottom = 12
+border_width_bottom = 2
+border_color = Color(0.74,0.59,0.41,0.85)
+[node name="Opening" type="Node"]
+script = ExtResource("opening")
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("music")
+volume_db = -12.0
+[node name="Overlay" type="CanvasLayer" parent="."]
+layer = 10
+[node name="Film" type="ColorRect" parent="Overlay"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03,0.025,0.03,1)
+[node name="Picture" type="TextureRect" parent="Overlay/Film"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 1
+[node name="Shade" type="TextureRect" parent="Overlay/Film"]
+anchor_top = 0.73
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = SubResource("shade")
+expand_mode = 1
+[node name="Caption" type="Label" parent="Overlay/Film"]
+anchor_top = 0.825
+anchor_right = 1.0
+anchor_bottom = 0.975
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1,0.92,0.73,1)
+theme_override_colors/font_outline_color = Color(0.08,0.05,0.06,1)
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 32
+[node name="Skip" type="Label" parent="Overlay/Film"]
+offset_left = 24
+offset_top = 24
+theme_override_styles/normal = SubResource("button")
+theme_override_font_sizes/font_size = 15
+text = "[ESC] ПРОПУСТИТЬ"
+[node name="Curtain" type="ColorRect" parent="Overlay"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0,0,0,0)
+[node name="MusicToggle" type="Button" parent="Overlay"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -285
+offset_right = -24
+offset_top = 24
+offset_bottom = 65
+focus_mode = 0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_pressed = true
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("button")
+theme_override_styles/hover = SubResource("button")
+theme_override_styles/hover_pressed = SubResource("button")
+theme_override_styles/pressed = SubResource("button")
+theme_override_colors/font_pressed_color = Color(1,0.88,0.63,1)
+theme_override_colors/font_hover_color = Color(1,0.88,0.63,1)

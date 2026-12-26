@@ -1,23 +1,252 @@
 [gd_scene format=3]
-[ext_resource type="Shader" path="res://assets/materials/yard_props.gdshader" id="key"]
-[ext_resource type="Texture2D" path="res://assets/textures/play-atlas.png" id="sheet"]
-[sub_resource type="ShaderMaterial" id="Item0"]
-shader = ExtResource("key")
-shader_parameter/atlas = ExtResource("sheet")
-shader_parameter/region = Vector4(1056, 59, 240, 270)
-shader_parameter/magenta = true
-shader_parameter/tint = 0.84
-[sub_resource type="QuadMesh" id="Item1"]
-size = Vector2(4.15, 5.50529)
-material = SubResource("Item0")
-[sub_resource type="BoxShape3D" id="Item2"]
+[ext_resource type="Script" path="res://scripts/world/swings.gd" id="motion"]
+[sub_resource type="BoxShape3D" id="Footprint"]
 size = Vector3(1.7, 2.75, 3.65)
+[sub_resource type="StandardMaterial3D" id="Paint"]
+albedo_color = Color(0.62,0.205,0.14,1)
+roughness = 0.77
+[sub_resource type="StandardMaterial3D" id="Iron"]
+albedo_color = Color(0.23,0.22,0.24,1)
+roughness = 0.77
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color = Color(0.65,0.41,0.245,1)
+roughness = 0.77
+[sub_resource type="StandardMaterial3D" id="Edge"]
+albedo_color = Color(0.345,0.205,0.14,1)
+roughness = 0.77
+[sub_resource type="StandardMaterial3D" id="Bolt"]
+albedo_color = Color(0.62,0.61,0.55,1)
+roughness = 0.77
+[sub_resource type="CylinderMesh" id="Post"]
+material = SubResource("Paint")
+top_radius = 0.083
+bottom_radius = 0.083
+height = 2.89
+radial_segments = 8
+rings = 0
+[sub_resource type="CylinderMesh" id="Beam"]
+material = SubResource("Paint")
+top_radius = 0.094
+bottom_radius = 0.094
+height = 3.71
+radial_segments = 8
+rings = 0
+[sub_resource type="CylinderMesh" id="Hub"]
+material = SubResource("Iron")
+top_radius = 0.116
+bottom_radius = 0.116
+height = 0.115
+radial_segments = 8
+rings = 0
+[sub_resource type="CylinderMesh" id="Cable"]
+material = SubResource("Iron")
+top_radius = 0.021
+bottom_radius = 0.021
+height = 1.81
+radial_segments = 8
+rings = 0
+[sub_resource type="CylinderMesh" id="Fork"]
+material = SubResource("Iron")
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.32
+radial_segments = 8
+rings = 0
+[sub_resource type="CylinderMesh" id="Pin"]
+material = SubResource("Bolt")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.024
+radial_segments = 8
+rings = 0
+[sub_resource type="BoxMesh" id="Board"]
+material = SubResource("Wood")
+size = Vector3(0.18,0.086,0.91)
+[sub_resource type="BoxMesh" id="Base"]
+material = SubResource("Edge")
+size = Vector3(0.4,0.058,0.92)
 [node name="Swings" type="StaticBody3D"]
 collision_layer = 2
-[node name="Artwork" type="MeshInstance3D" parent="."]
-position = Vector3(0.83, 2.76464, 0.83)
-rotation_degrees = Vector3(0, 45, 0)
-mesh = SubResource("Item1")
+script = ExtResource("motion")
 [node name="Footprint0" type="CollisionShape3D" parent="."]
-position = Vector3(0, 1.375, 0)
-shape = SubResource("Item2")
+position = Vector3(0,1.375,0)
+shape = SubResource("Footprint")
+[node name="Crossbar" type="MeshInstance3D" parent="."]
+position = Vector3(0,2.76,0)
+rotation_degrees = Vector3(90,0,0)
+scale = Vector3(1,1,1)
+mesh = SubResource("Beam")
+[node name="RightBack" type="MeshInstance3D" parent="."]
+position = Vector3(-0.412,1.38,-1.757)
+rotation_degrees = Vector3(0,0,-16.63)
+scale = Vector3(1,1,1)
+mesh = SubResource("Post")
+[node name="RightHingeB" type="MeshInstance3D" parent="."]
+position = Vector3(0,2.76,-1.21)
+rotation_degrees = Vector3(90,0,0)
+scale = Vector3(1,1,1)
+mesh = SubResource("Hub")
+[node name="RightFront" type="MeshInstance3D" parent="."]
+position = Vector3(0.412,1.38,-1.757)
+rotation_degrees = Vector3(0,0,16.63)
+scale = Vector3(1,1,1)
+mesh = SubResource("Post")
+[node name="RightHingeA" type="MeshInstance3D" parent="."]
+position = Vector3(0,2.76,-0.47)
+rotation_degrees = Vector3(90,0,0)
+scale = Vector3(1,1,1)
+mesh = SubResource("Hub")
+[node name="Right" type="Node3D" parent="."]
+position = Vector3(0,2.76,-0.84)
+[node name="Seat" type="MeshInstance3D" parent="Right"]
+position = Vector3(0,-2.16,0)
+rotation_degrees = Vector3(0,0,0)
+scale = Vector3(1,1,1)
+mesh = SubResource("Base")
+[node name="SlatB" type="MeshInstance3D" parent="Right"]
+position = Vector3(-0.096,-2.097,0)
+rotation_degrees = Vector3(0,0,0)
+scale = Vector3(1,1,1)
+mesh = SubResource("Board")
+[node name="ChainB" type="MeshInstance3D" parent="Right"]
+position = Vector3(0,-0.9,-0.37)
+rotation_degrees = Vector3(0,0,0)
+scale = Vector3(1,0.99448,1)
+mesh = SubResource("Cable")
+[node name="ForkBR" type="MeshInstance3D" parent="Right"]
+position = Vector3(-0.073,-1.935,-0.37)
+rotation_degrees = Vector3(0,0,-28)
+scale = Vector3(1,1,1)
+mesh = SubResource("Fork")
+[node name="RivetBR" type="MeshInstance3D" parent="Right"]
+position = Vector3(-0.14,-2.05,-0.37)
+rotation_degrees = Vector3(0,0,0)
+scale = Vector3(1,1,1)
+mesh = SubResource("Pin")
+[node name="ForkBL" type="MeshInstance3D" parent="Right"]
+position = Vector3(0.073,-1.935,-0.37)
+rotation_degrees = Vector3(0,0,28)
+scale = Vector3(1,1,1)
+mesh = SubResource("Fork")
+[node name="RivetBL" type="MeshInstance3D" parent="Right"]
+position = Vector3(0.14,-2.05,-0.37)
+rotation_degrees = Vector3(0,0,0)
+scale = Vector3(1,1,1)
+mesh = SubResource("Pin")
+[node name="SlatA" type="MeshInstance3D" parent="Right"]
+position = Vector3(0.096,-2.097,0)
+rotation_degrees = Vector3(0,0,0)
+scale = Vector3(1,1,1)
+mesh = SubResource("Board")
+[node name="ChainA" type="MeshInstance3D" parent="Right"]
+position = Vector3(0,-0.9,0.37)
+rotation_degrees = Vector3(0,0,0)
+scale = Vector3(1,0.99448,1)
+mesh = SubResource("Cable")
+[node name="ForkAR" type="MeshInstance3D" parent="Right"]
+position = Vector3(-0.073,-1.935,0.37)
+rotation_degrees = Vector3(0,0,-28)
+scale = Vector3(1,1,1)
+mesh = SubResource("Fork")
+[node name="RivetAR" type="MeshInstance3D" parent="Right"]
+position = Vector3(-0.14,-2.05,0.37)
+rotation_degrees = Vector3(0,0,0)
+scale = Vector3(1,1,1)
+mesh = SubResource("Pin")
+[node name="ForkAL" type="MeshInstance3D" parent="Right"]
+position = Vector3(0.073,-1.935,0.37)
+rotation_degrees = Vector3(0,0,28)
+scale = Vector3(1,1,1)
+mesh = SubResource("Fork")
+[node name="RivetAL" type="MeshInstance3D" parent="Right"]
+position = Vector3(0.14,-2.05,0.37)
+rotation_degrees = Vector3(0,0,0)
+scale = Vector3(1,1,1)
+mesh = SubResource("Pin")
+[node name="LeftBack" type="MeshInstance3D" parent="."]
+position = Vector3(-0.412,1.38,1.757)
+rotation_degrees = Vector3(0,0,-16.63)
+scale = Vector3(1,1,1)
+mesh = SubResource("Post")
+[node name="LeftHingeB" type="MeshInstance3D" parent="."]
+position = Vector3(0,2.76,0.47)
+rotation_degrees = Vector3(90,0,0)
+scale = Vector3(1,1,1)
+mesh = SubResource("Hub")
+[node name="LeftFront" type="MeshInstance3D" parent="."]
+position = Vector3(0.412,1.38,1.757)
+rotation_degrees = Vector3(0,0,16.63)
+scale = Vector3(1,1,1)
+mesh = SubResource("Post")
+[node name="LeftHingeA" type="MeshInstance3D" parent="."]
+position = Vector3(0,2.76,1.21)
+rotation_degrees = Vector3(90,0,0)
+scale = Vector3(1,1,1)
+mesh = SubResource("Hub")
+[node name="Left" type="Node3D" parent="."]
+position = Vector3(0,2.76,0.84)
+[node name="Seat" type="MeshInstance3D" parent="Left"]
+position = Vector3(0,-2.22,0)
+rotation_degrees = Vector3(0,0,0)
+scale = Vector3(1,1,1)
+mesh = SubResource("Base")
+[node name="SlatB" type="MeshInstance3D" parent="Left"]
+position = Vector3(-0.096,-2.157,0)
+rotation_degrees = Vector3(0,0,0)
+scale = Vector3(1,1,1)
+mesh = SubResource("Board")
+[node name="ChainB" type="MeshInstance3D" parent="Left"]
+position = Vector3(0,-0.93,-0.37)
+rotation_degrees = Vector3(0,0,0)
+scale = Vector3(1,1.02762,1)
+mesh = SubResource("Cable")
+[node name="ForkBR" type="MeshInstance3D" parent="Left"]
+position = Vector3(-0.073,-1.995,-0.37)
+rotation_degrees = Vector3(0,0,-28)
+scale = Vector3(1,1,1)
+mesh = SubResource("Fork")
+[node name="RivetBR" type="MeshInstance3D" parent="Left"]
+position = Vector3(-0.14,-2.11,-0.37)
+rotation_degrees = Vector3(0,0,0)
+scale = Vector3(1,1,1)
+mesh = SubResource("Pin")
+[node name="ForkBL" type="MeshInstance3D" parent="Left"]
+position = Vector3(0.073,-1.995,-0.37)
+rotation_degrees = Vector3(0,0,28)
+scale = Vector3(1,1,1)
+mesh = SubResource("Fork")
+[node name="RivetBL" type="MeshInstance3D" parent="Left"]
+position = Vector3(0.14,-2.11,-0.37)
+rotation_degrees = Vector3(0,0,0)
+scale = Vector3(1,1,1)
+mesh = SubResource("Pin")
+[node name="SlatA" type="MeshInstance3D" parent="Left"]
+position = Vector3(0.096,-2.157,0)
+rotation_degrees = Vector3(0,0,0)
+scale = Vector3(1,1,1)
+mesh = SubResource("Board")
+[node name="ChainA" type="MeshInstance3D" parent="Left"]
+position = Vector3(0,-0.93,0.37)
+rotation_degrees = Vector3(0,0,0)
+scale = Vector3(1,1.02762,1)
+mesh = SubResource("Cable")
+[node name="ForkAR" type="MeshInstance3D" parent="Left"]
+position = Vector3(-0.073,-1.995,0.37)
+rotation_degrees = Vector3(0,0,-28)
+scale = Vector3(1,1,1)
+mesh = SubResource("Fork")
+[node name="RivetAR" type="MeshInstance3D" parent="Left"]
+position = Vector3(-0.14,-2.11,0.37)
+rotation_degrees = Vector3(0,0,0)
+scale = Vector3(1,1,1)
+mesh = SubResource("Pin")
+[node name="ForkAL" type="MeshInstance3D" parent="Left"]
+position = Vector3(0.073,-1.995,0.37)
+rotation_degrees = Vector3(0,0,28)
+scale = Vector3(1,1,1)
+mesh = SubResource("Fork")
+[node name="RivetAL" type="MeshInstance3D" parent="Left"]
+position = Vector3(0.14,-2.11,0.37)
+rotation_degrees = Vector3(0,0,0)
+scale = Vector3(1,1,1)
+mesh = SubResource("Pin")

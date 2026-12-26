@@ -1,6 +1,17 @@
 extends CanvasLayer
 @onready var debug: Label = $Debug
 
+func set_location(indoors: bool) -> void:
+	$Place/Title.text = "КВАРТИРА" if indoors else "ДВОР"
+	$Slots.visible = not indoors
+	$DoorPrompt/Action.text = "[E] Выйти во двор" if indoors else "[E] Войти в квартиру"
+	$Exit.visible = false
+	$DoorPrompt.reset_size()
+	$DoorPrompt.position = Vector2(
+		(get_viewport().get_visible_rect().size.x - $DoorPrompt.size.x) * 0.5,
+		get_viewport().get_visible_rect().size.y - $DoorPrompt.size.y - (24.0 if indoors else 142.0)
+	)
+
 func display_hero(player: CharacterBody3D) -> void:
 	var hero: Resource = player.hero
 	$Stats/Row/Portrait.texture = hero.portrait

@@ -26,6 +26,7 @@ const STEPS := {
 @onready var steps: AudioStreamPlayer = $Steps
 var patches: Array[MeshInstance3D] = []
 var previous: Vector3
+var indoors := false
 var stride := 0.0
 var variant := 0
 var rng := RandomNumberGenerator.new()
@@ -38,7 +39,21 @@ func _ready() -> void:
 		if patch.is_in_group("grass") or patch.is_in_group("dirt"):
 			patches.append(patch)
 	_schedule($"../Yard/Dovecote/Pigeons", 1.6, 10, 22)
-	_schedule($"../Yard/playground_64/Creak", 6.5, 15, 34)
+	$"../Yard/playground_64".crest.connect(_on_swing_crest)
+
+func set_interior(value: bool) -> void:
+	indoors = value
+	previous = hero.global_position
+	global_position = previous + Vector3.UP * 1.45
+	steps.stop()
+	stride = 0.0
+	$Ambience.volume_db = -39.0 if indoors else -16.0
+
+func _on_swing_crest() -> void:
+	var source: AudioStreamPlayer3D = $"../Yard/playground_64/Creak"
+	if global_position.distance_to(source.global_position) < source.max_distance:
+		source.pitch_scale = rng.randf_range(0.94, 1.05)
+		source.play()
 
 func _schedule(source: AudioStreamPlayer3D, delay: float, low: float, high: float) -> void:
 	var timer := Timer.new()
@@ -83,8 +98,12 @@ func _physics_process(delta: float) -> void:
 		steps.stream = STEPS[surface][variant]
 		steps.volume_db = -14 if surface == "grass" or (surface == "dirt" and variant >= 2) else -8
 		steps.pitch_scale = rng.randf_range(0.95, 1.05)
+		if indoors:
+			steps.pitch_scale *= 0.87
+			steps.volume_db -= 6.0
 		steps.play()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_sound"):
-		AudioServer.set_bus_mute(0, not AudioServer.is_bus_mute(0))
+		var effects := AudioServer.get_bus_index("Effects")
+		AudioServer.set_bus_mute(effects, not AudioServer.is_bus_mute(effects))

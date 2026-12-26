@@ -9,12 +9,19 @@ var mode := Mode.EXPLORATION
 var pending: bool = false
 var pointer: Vector2
 var elapsed: float = 0.0
+var indoors := false
+var return_point: Vector3
+var entrances: Array[Node]
+@onready var apartment: NavigationRegion3D = $Apartment
 var cutaway := preload("res://scripts/world/cutaway.gd").new()
 
 
 func _ready() -> void:
 	rig.target = player
 	hud.setup(player)
+	hud.set_location(false)
+	hud.get_node("Exit").pressed.connect(_approach_exit)
+	entrances = get_tree().get_nodes_in_group("entrances")
 	var lines := ImmediateMesh.new()
 	var material := StandardMaterial3D.new()
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -46,7 +53,56 @@ func _input(event: InputEvent) -> void:
 		player.switch_hero()
 		get_viewport().set_input_as_handled()
 
+func at_door() -> bool:
+	if mode != Mode.EXPLORATION:
+		return false
+	if indoors:
+		var p := apartment.to_local(player.global_position)
+		return p.x > -2.4 and p.x < -0.32 and absf(p.z - 0.85) < 1.05
+	for marker: Node3D in entrances:
+		var p := marker.to_local(player.global_position)
+		if absf(p.x) <= 1.98 and p.z >= -0.35 and p.z <= 2.05:
+			return true
+	return false
+
+func use_door() -> void:
+	if not at_door():
+		return
+	if not indoors:
+		return_point = player.global_position
+	_relocate(not indoors, $Apartment/Entrance.global_position if not indoors else return_point)
+
+func start_at_mirror() -> void:
+	return_point = $Yard/ArchBlock/ThresholdMarker.to_global(Vector3(0,0,1.0))
+	_relocate(true, $Apartment/MirrorStart.global_position)
+	player.animate(Vector2(-1,-1), "idle")
+	rig.interior_zoom = 1.0
+	rig.global_position = player.global_position + Vector3.UP
+	apartment.reveal_player(player.global_position)
+
+func _relocate(inside: bool, destination: Vector3) -> void:
+	indoors = inside
+	pending = false
+	elapsed = 0.0
+	$Target.visible = false
+	$Yard.visible = not indoors
+	apartment.visible = indoors
+	$Grid.position = apartment.position if indoors else Vector3.ZERO
+	player.routing = false
+	player.velocity = Vector3.ZERO
+	player.global_position = destination
+	player.agent.target_position = player.global_position
+	player.animate(Vector2(1,1) if indoors else Vector2(-1,-1), "idle")
+	cutaway.update(null, player.global_position)
+	rig.set_interior(indoors, apartment.global_position)
+	hud.set_location(indoors)
+	$YardAudio.set_interior(indoors)
+
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("use_door", false, true):
+		use_door()
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("toggle_filter"):
 		$SummerEvening.visible = not $SummerEvening.visible
 	if event.is_action_pressed("grid"):
@@ -57,7 +113,25 @@ func _unhandled_input(event: InputEvent) -> void:
 		pointer = event.position if event is InputEventMouseButton else get_viewport().get_mouse_position()
 		pending = true
 
+func _approach_exit() -> void:
+	if indoors and mode == Mode.EXPLORATION:
+		pending = false
+		player.navigate($Apartment/Entrance.global_position)
+
+func _process(_delta: float) -> void:
+	var near := at_door()
+	hud.get_node("DoorPrompt").visible = near
+	var exit_button := hud.get_node("Exit") as Button
+	exit_button.visible = indoors and not near and mode == Mode.EXPLORATION
+	if exit_button.visible:
+		var door: Vector3 = $Apartment/Furnishings/Door.global_position
+		var screen: Vector2 = rig.camera.unproject_position(door + Vector3.UP * 1.5)
+		exit_button.position = (screen - exit_button.size * 0.5).round().clamp(
+			Vector2(12, 160 if screen.x < 470 else 12), get_viewport().get_visible_rect().size - exit_button.size - Vector2(12, 12))
+
 func _physics_process(delta: float) -> void:
+	if indoors:
+		apartment.reveal_player(player.global_position)
 	var camera: Camera3D = rig.camera
 	var space := get_world_3d().direct_space_state
 	if pending:
@@ -78,7 +152,7 @@ func _physics_process(delta: float) -> void:
 	var blocker: StaticBody3D = obstacle.get("collider")
 	var house := blocker != null and blocker.has_node("CoreCollider")
 	cutaway.update(blocker if house else null, focus)
-	var covered := blocker != null and not house
+	var covered := indoors or (blocker != null and not house)
 	var sprite: AnimatedSprite3D = player.sprite
 	if sprite.no_depth_test != covered:
 		sprite.no_depth_test = covered

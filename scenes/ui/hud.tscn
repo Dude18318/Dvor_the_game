@@ -97,6 +97,33 @@ grow_vertical = 0
 theme_override_styles/panel = SubResource("panel")
 [node name="Row" type="HBoxContainer" parent="Slots"]
 theme_override_constants/separation = 10
+[node name="Exit" type="Button" parent="."]
+visible = false
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1,0.87,0.59,1)
+theme_override_styles/normal = SubResource("panel")
+theme_override_styles/hover = SubResource("panel")
+theme_override_styles/pressed = SubResource("panel")
+mouse_default_cursor_shape = 2
+text = "ВЫХОД"
+tooltip_text = "Подойти к двери"
+[node name="DoorPrompt" type="PanelContainer" parent="."]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -142.0
+offset_bottom = -142.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("panel")
+[node name="Action" type="Label" parent="DoorPrompt"]
+theme_override_colors/font_color = Color(1,0.87,0.59,1)
+theme_override_font_sizes/font_size = 16
+mouse_filter = 2
 [node name="Debug" type="Label" parent="."]
 visible = false
 offset_left = 24.0

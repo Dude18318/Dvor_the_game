@@ -1133,6 +1133,7 @@ mesh = SubResource("Item49")
 [node name="Neighbours" instance=ExtResource("people") parent="."]
 position = Vector3(0, 0, 0)
 [node name="Hum" type="AudioStreamPlayer3D" parent="Substation"]
+bus = &"Effects"
 position = Vector3(0,1.6,0)
 stream = ExtResource("s_Hum")
 volume_db = -17
@@ -1141,6 +1142,7 @@ max_distance = 13
 autoplay = false
 
 [node name="Pigeons" type="AudioStreamPlayer3D" parent="Dovecote"]
+bus = &"Effects"
 position = Vector3(0,3.7,0)
 stream = ExtResource("s_Pigeons")
 volume_db = -9
@@ -1149,6 +1151,7 @@ max_distance = 18
 autoplay = false
 
 [node name="Creak" type="AudioStreamPlayer3D" parent="playground_64"]
+bus = &"Effects"
 position = Vector3(0,2.6,0)
 stream = ExtResource("s_Creak")
 volume_db = -9
