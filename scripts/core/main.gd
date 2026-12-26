@@ -41,7 +41,14 @@ func set_mode(value: Mode) -> void:
 	player.routing = false
 	pending = false
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("switch_hero", false, true):
+		player.switch_hero()
+		get_viewport().set_input_as_handled()
+
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("toggle_filter"):
+		$SummerEvening.visible = not $SummerEvening.visible
 	if event.is_action_pressed("grid"):
 		$Grid.visible = not $Grid.visible
 	if event.is_action_pressed("debug_info"):
@@ -56,7 +63,7 @@ func _physics_process(delta: float) -> void:
 	if pending:
 		pending = false
 		var origin := camera.project_ray_origin(pointer)
-		var ray := PhysicsRayQueryParameters3D.create(origin,origin+camera.project_ray_normal(pointer)*110,1)
+		var ray := PhysicsRayQueryParameters3D.create(origin,origin+camera.project_ray_normal(pointer)*180,1)
 		var hit := space.intersect_ray(ray)
 		if hit and hit.normal.y > 0.9:
 			var point: Vector3 = NavigationServer3D.map_get_closest_point(get_world_3d().navigation_map,hit.position)

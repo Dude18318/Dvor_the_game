@@ -5,6 +5,11 @@
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5"]
 [ext_resource type="Shader" path="res://assets/materials/ring.gdshader" id="6"]
+[ext_resource type="Shader" path="res://assets/materials/summer_evening.gdshader" id="grade"]
+[ext_resource type="Script" path="res://scripts/world/yard_audio.gd" id="audio"]
+[ext_resource type="AudioStream" path="res://assets/audio/yard.wav" id="yard"]
+[sub_resource type="ShaderMaterial" id="evening"]
+shader = ExtResource("grade")
 [sub_resource type="ShaderMaterial" id="marker"]
 shader = ExtResource("6")
 shader_parameter/tint = Color(1,0.75,0.35,0.15)
@@ -16,6 +21,11 @@ script = ExtResource("1")
 [node name="Yard" parent="." instance=ExtResource("2")]
 [node name="Obrygan" parent="." instance=ExtResource("3")]
 [node name="CameraRig" parent="." instance=ExtResource("4")]
+[node name="SummerEvening" type="ColorRect" parent="."]
+material = SubResource("evening")
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
 [node name="HUD" parent="." instance=ExtResource("5")]
 [node name="Grid" type="MeshInstance3D" parent="."]
 visible = false
@@ -24,3 +34,11 @@ cast_shadow = 0
 visible = false
 cast_shadow = 0
 mesh = SubResource("circle")
+
+[node name="YardAudio" type="AudioListener3D" parent="."]
+script = ExtResource("audio")
+[node name="Ambience" type="AudioStreamPlayer" parent="YardAudio"]
+stream = ExtResource("yard")
+autoplay = true
+volume_db = -16.0
+[node name="Steps" type="AudioStreamPlayer" parent="YardAudio"]

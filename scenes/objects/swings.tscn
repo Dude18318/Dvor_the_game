@@ -1,0 +1,23 @@
+[gd_scene format=3]
+[ext_resource type="Shader" path="res://assets/materials/yard_props.gdshader" id="key"]
+[ext_resource type="Texture2D" path="res://assets/textures/play-atlas.png" id="sheet"]
+[sub_resource type="ShaderMaterial" id="Item0"]
+shader = ExtResource("key")
+shader_parameter/atlas = ExtResource("sheet")
+shader_parameter/region = Vector4(1056, 59, 240, 270)
+shader_parameter/magenta = true
+shader_parameter/tint = 0.84
+[sub_resource type="QuadMesh" id="Item1"]
+size = Vector2(4.15, 5.50529)
+material = SubResource("Item0")
+[sub_resource type="BoxShape3D" id="Item2"]
+size = Vector3(1.7, 2.75, 3.65)
+[node name="Swings" type="StaticBody3D"]
+collision_layer = 2
+[node name="Artwork" type="MeshInstance3D" parent="."]
+position = Vector3(0.83, 2.76464, 0.83)
+rotation_degrees = Vector3(0, 45, 0)
+mesh = SubResource("Item1")
+[node name="Footprint0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.375, 0)
+shape = SubResource("Item2")

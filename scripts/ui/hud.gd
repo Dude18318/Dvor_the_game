@@ -1,10 +1,19 @@
 extends CanvasLayer
 @onready var debug: Label = $Debug
 
-func setup(hero: CharacterBody3D) -> void:
+func display_hero(player: CharacterBody3D) -> void:
+	var hero: Resource = player.hero
+	$Stats/Row/Portrait.texture = hero.portrait
+	var next: Resource = player.roster[(player.active_index + 1) % player.roster.size()]
+	$Stats/Row/Portrait/Switch.tooltip_text = "Tab — " + next.display_name
 	$Stats/Row/Values/Hero.text = "%s  УР.%d" % [hero.display_name.to_upper(),hero.level]
 	bar($Stats/Row/Values/HP,hero.health,Color("bc3938"))
 	bar($Stats/Row/Values/Stamina,hero.stamina,Color("498a52"))
+
+func setup(player: CharacterBody3D) -> void:
+	display_hero(player)
+	player.hero_changed.connect(display_hero.bind(player))
+	$Stats/Row/Portrait/Switch.pressed.connect(player.switch_hero)
 	for i in range(4):
 		var panel := PanelContainer.new()
 		var style := StyleBoxFlat.new()

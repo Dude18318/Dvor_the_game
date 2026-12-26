@@ -1,0 +1,28 @@
+[gd_scene format=3]
+[ext_resource type="Shader" path="res://assets/materials/hedge.gdshader" id="hedge"]
+[ext_resource type="Texture2D" path="res://assets/textures/play-atlas.png" id="atlas"]
+[sub_resource type="ShaderMaterial" id="Foliage"]
+shader = ExtResource("hedge")
+shader_parameter/leaves = ExtResource("atlas")
+[sub_resource type="QuadMesh" id="Branch"]
+size = Vector2(1.72, 1.39)
+material = SubResource("Foliage")
+[sub_resource type="BoxShape3D" id="Footprint"]
+size = Vector3(1.2, 0.94, 1.2)
+[node name="FlowerBed" type="StaticBody3D"]
+collision_layer = 2
+[node name="Roots" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.47, 0)
+shape = SubResource("Footprint")
+[node name="West" type="MeshInstance3D" parent="."]
+position = Vector3(-0.31,0.69,0)
+rotation_degrees = Vector3(0,45,0)
+mesh = SubResource("Branch")
+[node name="East" type="MeshInstance3D" parent="."]
+position = Vector3(0.34,0.61,0.1)
+rotation_degrees = Vector3(0,45,0)
+mesh = SubResource("Branch")
+[node name="Crown" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.88,-0.21)
+rotation_degrees = Vector3(0,45,0)
+mesh = SubResource("Branch")

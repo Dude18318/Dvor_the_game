@@ -1,16 +1,38 @@
 extends CharacterBody3D
 
-@export var display_name: String = "Обрыган"
-@export var speed: float = 3.5
-@export var health: int = 100
-@export var stamina: int = 100
-@export var level: int = 1
+const HeroProfile = preload("res://scripts/characters/hero_profile.gd")
+
+signal hero_changed
+
+@export var roster: Array[HeroProfile]
+var active_index := 0
+var hero: HeroProfile:
+	get: return roster[active_index]
 @onready var sprite: AnimatedSprite3D = $Sprite
 @onready var agent: NavigationAgent3D = $Agent
 const DIRECTIONS := ["e","se","s","sw","w","nw","n","ne"]
 var facing: int = 1
 var routing: bool = false
 var exploring: bool = true
+
+func _ready() -> void:
+	_apply_hero()
+
+func switch_hero() -> void:
+	active_index = (active_index + 1) % roster.size()
+	_apply_hero()
+	hero_changed.emit()
+
+func _apply_hero() -> void:
+	var walking := sprite.animation.begins_with("walk_")
+	var frame := sprite.frame
+	var progress := sprite.frame_progress
+	sprite.sprite_frames = hero.frames
+	sprite.pixel_size = hero.pixel_size
+	sprite.offset.y = hero.foot_offset
+	animate(Vector2.ZERO, "walk" if walking else "idle")
+	if walking:
+		sprite.set_frame_and_progress(frame % hero.frames.get_frame_count(sprite.animation), progress)
 
 func navigate(point: Vector3) -> void:
 	agent.target_position = point
@@ -46,7 +68,7 @@ func _physics_process(delta: float) -> void:
 			var next := agent.get_next_path_position()
 			next.y = global_position.y
 			motion = global_position.direction_to(next)
-	velocity = motion*speed
+	velocity = motion*hero.speed
 	velocity.y = -9.8*delta
 	move_and_slide()
 	var actual := get_real_velocity()

@@ -238,6 +238,17 @@ material = SubResource("Trim")
 size = Vector3(11.2,0.51,0.22)
 material = SubResource("Trim")
 
+[sub_resource type="StandardMaterial3D" id="GasPaint"]
+albedo_color = Color(0.757,0.573,0.212,1)
+
+[sub_resource type="BoxMesh" id="Riser"]
+size = Vector3(0.09,1.59,0.09)
+material = SubResource("GasPaint")
+
+[sub_resource type="BoxMesh" id="Bend"]
+size = Vector3(0.09,0.09,1.35)
+material = SubResource("GasPaint")
+
 [node name="ArchBlock" instance=ExtResource("block")]
 
 [node name="CoreCollider" parent="."]
@@ -436,3 +447,23 @@ mesh = SubResource("RearEdge")
 [node name="EastFrontRim" parent="."]
 position = Vector3(9,26.745,3.89)
 mesh = SubResource("FrontEdge")
+
+[node name="GasLine1" parent="."]
+position = Vector3(9,4.9,4.71)
+scale = Vector3(2,1,1)
+
+[node name="PipeElbow1" parent="."]
+position = Vector3(3.43,3.36,4.04)
+mesh = SubResource("Bend")
+
+[node name="Riser" type="MeshInstance3D" parent="."]
+position = Vector3(3.43,4.13,4.71)
+mesh = SubResource("Riser")
+
+[node name="ReturnRiser" type="MeshInstance3D" parent="."]
+position = Vector3(14.56,4.13,4.71)
+mesh = SubResource("Riser")
+
+[node name="ReturnBend" type="MeshInstance3D" parent="."]
+position = Vector3(14.56,3.36,4.04)
+mesh = SubResource("Bend")

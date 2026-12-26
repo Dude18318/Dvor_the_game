@@ -1,0 +1,68 @@
+[gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/textures/sister.svg" id="Sister"]
+[ext_resource type="Texture2D" path="res://assets/textures/friend.svg" id="Friend"]
+[ext_resource type="Texture2D" path="res://assets/textures/boy.svg" id="Boy"]
+[ext_resource type="Texture2D" path="res://assets/textures/girl.svg" id="Girl"]
+[ext_resource type="Texture2D" path="res://assets/textures/ginger.svg" id="Ginger"]
+[ext_resource type="Texture2D" path="res://assets/textures/murka.svg" id="Murka"]
+[ext_resource type="Script" path="res://scripts/world/neighbours.gd" id="script"]
+[sub_resource type="StandardMaterial3D" id="Item0"]
+albedo_color = Color(0.745, 0.318, 0.176,1)
+roughness = 0.92
+[sub_resource type="SphereMesh" id="Item1"]
+radius = 0.15
+height = 0.3
+material = SubResource("Item0")
+[node name="Neighbours" type="Node3D"]
+script = ExtResource("script")
+[node name="Sister" type="Sprite3D" parent="."]
+position = Vector3(-6.5, 0.79, -13.15)
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("Sister")
+pixel_size = 0.02507936507936508
+flip_h = false
+[node name="Friend" type="Sprite3D" parent="."]
+position = Vector3(-5.27, 0.76, -13.05)
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("Friend")
+pixel_size = 0.02412698412698413
+flip_h = true
+[node name="Boy" type="Sprite3D" parent="."]
+position = Vector3(-6.5, 0.565, 5.65)
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("Boy")
+pixel_size = 0.020925925925925924
+flip_h = false
+[node name="Girl" type="Sprite3D" parent="."]
+position = Vector3(-3.6, 0.535, 4.75)
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("Girl")
+pixel_size = 0.019814814814814816
+flip_h = true
+[node name="Ginger" type="Sprite3D" parent="."]
+position = Vector3(-18.5, 0.275, 8.8)
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("Ginger")
+pixel_size = 0.018333333333333333
+flip_h = false
+[node name="Murka" type="Sprite3D" parent="."]
+position = Vector3(12.65, 0.24, 6.25)
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("Murka")
+pixel_size = 0.016
+flip_h = true
+[node name="Ball" type="MeshInstance3D" parent="."]
+position = Vector3(-6, 0.15, 5.6)
+mesh = SubResource("Item1")

@@ -1,0 +1,81 @@
+[gd_scene format=3]
+[sub_resource type="StandardMaterial3D" id="Item0"]
+albedo_color = Color(0.596, 0.282, 0.180,1)
+roughness = 0.92
+[sub_resource type="BoxMesh" id="Item1"]
+size = Vector3(0.1, 2.15, 0.1)
+material = SubResource("Item0")
+[sub_resource type="StandardMaterial3D" id="Item2"]
+albedo_color = Color(0.678, 0.333, 0.200,1)
+roughness = 0.92
+[sub_resource type="BoxMesh" id="Item3"]
+size = Vector3(0.085, 0.085, 2.6)
+material = SubResource("Item2")
+[sub_resource type="StandardMaterial3D" id="Item4"]
+albedo_color = Color(0.529, 0.220, 0.141,1)
+roughness = 0.92
+[sub_resource type="BoxMesh" id="Item5"]
+size = Vector3(0.12, 0.12, 2.7)
+material = SubResource("Item4")
+[sub_resource type="BoxShape3D" id="Item6"]
+size = Vector3(2, 2, 2.6)
+[node name="Climber" type="StaticBody3D"]
+collision_layer = 2
+[node name="Leg-1-1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.75, 1, -1.28)
+rotation_degrees = Vector3(0, 0, -20)
+mesh = SubResource("Item1")
+[node name="Leg-11" type="MeshInstance3D" parent="."]
+position = Vector3(-0.75, 1, 1.28)
+rotation_degrees = Vector3(0, 0, -20)
+mesh = SubResource("Item1")
+[node name="Rung-10" type="MeshInstance3D" parent="."]
+position = Vector3(-1.06, 0.18, 0)
+mesh = SubResource("Item3")
+[node name="Rung-11" type="MeshInstance3D" parent="."]
+position = Vector3(-0.934, 0.52, 0)
+mesh = SubResource("Item3")
+[node name="Rung-12" type="MeshInstance3D" parent="."]
+position = Vector3(-0.808, 0.86, 0)
+mesh = SubResource("Item3")
+[node name="Rung-13" type="MeshInstance3D" parent="."]
+position = Vector3(-0.682, 1.2, 0)
+mesh = SubResource("Item3")
+[node name="Rung-14" type="MeshInstance3D" parent="."]
+position = Vector3(-0.556, 1.54, 0)
+mesh = SubResource("Item3")
+[node name="Rung-15" type="MeshInstance3D" parent="."]
+position = Vector3(-0.43, 1.88, 0)
+mesh = SubResource("Item3")
+[node name="Leg1-1" type="MeshInstance3D" parent="."]
+position = Vector3(0.75, 1, -1.28)
+rotation_degrees = Vector3(0, 0, 20)
+mesh = SubResource("Item1")
+[node name="Leg11" type="MeshInstance3D" parent="."]
+position = Vector3(0.75, 1, 1.28)
+rotation_degrees = Vector3(0, 0, 20)
+mesh = SubResource("Item1")
+[node name="Rung10" type="MeshInstance3D" parent="."]
+position = Vector3(1.06, 0.18, 0)
+mesh = SubResource("Item3")
+[node name="Rung11" type="MeshInstance3D" parent="."]
+position = Vector3(0.934, 0.52, 0)
+mesh = SubResource("Item3")
+[node name="Rung12" type="MeshInstance3D" parent="."]
+position = Vector3(0.808, 0.86, 0)
+mesh = SubResource("Item3")
+[node name="Rung13" type="MeshInstance3D" parent="."]
+position = Vector3(0.682, 1.2, 0)
+mesh = SubResource("Item3")
+[node name="Rung14" type="MeshInstance3D" parent="."]
+position = Vector3(0.556, 1.54, 0)
+mesh = SubResource("Item3")
+[node name="Rung15" type="MeshInstance3D" parent="."]
+position = Vector3(0.43, 1.88, 0)
+mesh = SubResource("Item3")
+[node name="Top" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.02, 0)
+mesh = SubResource("Item5")
+[node name="Frame" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1, 0)
+shape = SubResource("Item6")

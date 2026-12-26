@@ -1,4 +1,8 @@
 [gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/objects/neighbours.tscn" id="people"]
+[ext_resource type="AudioStream" path="res://assets/audio/swing.wav" id="s_Creak"]
+[ext_resource type="AudioStream" path="res://assets/audio/loft.wav" id="s_Pigeons"]
+[ext_resource type="AudioStream" path="res://assets/audio/hum.wav" id="s_Hum"]
 [ext_resource type="PackedScene" path="res://scenes/objects/dovecote.tscn" id="loft"]
 [ext_resource type="PackedScene" path="res://scenes/objects/substation.tscn" id="substation"]
 [ext_resource type="PackedScene" path="res://scenes/objects/arch_block.tscn" id="arch"]
@@ -9,23 +13,28 @@
 [ext_resource type="Texture2D" path="res://assets/textures/grass.png" id="grass"]
 [ext_resource type="Texture2D" path="res://assets/textures/dirt.png" id="dirt"]
 [ext_resource type="PackedScene" path="res://scenes/objects/apartment_block.tscn" id="apartment_block"]
-[ext_resource type="PackedScene" path="res://scenes/objects/tree.tscn" id="tree"]
-[ext_resource type="PackedScene" path="res://scenes/objects/bush.tscn" id="bush"]
+[ext_resource type="PackedScene" path="res://scenes/objects/flower_bed.tscn" id="bush"]
 [ext_resource type="PackedScene" path="res://scenes/objects/bench.tscn" id="bench"]
 [ext_resource type="PackedScene" path="res://scenes/objects/bin.tscn" id="bin"]
 [ext_resource type="PackedScene" path="res://scenes/objects/car.tscn" id="car"]
-[ext_resource type="PackedScene" path="res://scenes/objects/sedan.tscn" id="sedan"]
-[ext_resource type="PackedScene" path="res://scenes/objects/taxi.tscn" id="taxi"]
 [ext_resource type="PackedScene" path="res://scenes/objects/streetlight.tscn" id="streetlight"]
-[ext_resource type="PackedScene" path="res://scenes/objects/playground.tscn" id="playground"]
+[ext_resource type="PackedScene" path="res://scenes/objects/swings.tscn" id="playground"]
 [ext_resource type="PackedScene" path="res://scenes/objects/bars.tscn" id="bars"]
-[ext_resource type="PackedScene" path="res://scenes/objects/dumpster.tscn" id="dumpster"]
+[ext_resource type="PackedScene" path="res://scenes/objects/poplar.tscn" id="poplar"]
+[ext_resource type="PackedScene" path="res://scenes/objects/laundry.tscn" id="laundry"]
+[ext_resource type="PackedScene" path="res://scenes/objects/sandbox.tscn" id="sandbox"]
+[ext_resource type="PackedScene" path="res://scenes/objects/tyres.tscn" id="tyres"]
+[ext_resource type="PackedScene" path="res://scenes/objects/refuse.tscn" id="refuse"]
+[ext_resource type="PackedScene" path="res://scenes/objects/sapling.tscn" id="sapling"]
+[ext_resource type="PackedScene" path="res://scenes/objects/climber.tscn" id="climber"]
+[ext_resource type="Shader" path="res://assets/materials/lawn.gdshader" id="lawn"]
+[ext_resource type="Shader" path="res://assets/materials/railings.gdshader" id="rails"]
 [sub_resource type="StandardMaterial3D" id="r1"]
 roughness = 1.0
 texture_filter = 0
 albedo_texture = ExtResource("road")
 uv1_triplanar = true
-uv1_scale = Vector3(0.045,0.045,0.045)
+uv1_scale = Vector3(0.064,0.064,0.064)
 albedo_color = Color(0.77,0.77,0.77,1)
 [sub_resource type="BoxMesh" id="r2"]
 size = Vector3(60,0.3,60)
@@ -36,149 +45,175 @@ size = Vector3(60,0.3,60)
 size = Vector3(0.2,2,60)
 [sub_resource type="BoxShape3D" id="r8"]
 size = Vector3(60,2,0.2)
-[sub_resource type="StandardMaterial3D" id="r12"]
-roughness = 1.0
-texture_filter = 0
-albedo_texture = ExtResource("grass")
-uv1_triplanar = true
-uv1_scale = Vector3(0.06,0.06,0.06)
-albedo_color = Color(0.75,0.79,0.74,1)
-[sub_resource type="StandardMaterial3D" id="wornLawn"]
-roughness = 1.0
-texture_filter = 0
-albedo_texture = ExtResource("worn")
-uv1_triplanar = true
-uv1_scale = Vector3(0.06,0.06,0.06)
-albedo_color = Color(0.75,0.79,0.74,1)
-[sub_resource type="StandardMaterial3D" id="binLawn"]
-roughness = 1.0
-texture_filter = 0
-albedo_texture = ExtResource("worn")
-uv1_scale = Vector3(0.5,0.25,1)
-uv1_offset = Vector3(0.25,0,0)
-albedo_color = Color(0.75,0.79,0.74,1)
-[sub_resource type="BoxMesh" id="r13"]
-size = Vector3(9,0.06,5)
-material = SubResource("binLawn")
-[sub_resource type="StandardMaterial3D" id="r15"]
-roughness = 1.0
-texture_filter = 0
-albedo_color = Color(0.6902,0.6471,0.5725,1)
-[sub_resource type="BoxMesh" id="shortCurb"]
-size = Vector3(4,0.16,0.14)
-material = SubResource("r15")
-[sub_resource type="BoxMesh" id="r16"]
-size = Vector3(0.14,0.16,5)
-material = SubResource("r15")
-[sub_resource type="BoxMesh" id="r18"]
-size = Vector3(9,0.16,0.14)
-material = SubResource("r15")
-[sub_resource type="StandardMaterial3D" id="r22"]
-roughness = 1.0
-texture_filter = 0
-albedo_color = Color(0.3216,0.4000,0.2039,1)
-[sub_resource type="BoxMesh" id="r23"]
-size = Vector3(0.09,0.008,0.15)
-material = SubResource("r22")
-[sub_resource type="BoxMesh" id="r69"]
-size = Vector3(4,0.06,6)
-material = SubResource("r12")
-[sub_resource type="BoxMesh" id="r71"]
-size = Vector3(0.14,0.16,6)
-material = SubResource("r15")
-[sub_resource type="BoxMesh" id="r73"]
-size = Vector3(10,0.16,0.14)
-material = SubResource("r15")
-[sub_resource type="StandardMaterial3D" id="r122"]
-roughness = 1.0
-texture_filter = 0
-albedo_texture = ExtResource("dirt")
-uv1_triplanar = true
-uv1_scale = Vector3(0.2,0.2,0.2)
-[sub_resource type="BoxMesh" id="r123"]
-size = Vector3(10,0.06,7)
-material = SubResource("r122")
-[sub_resource type="BoxMesh" id="r125"]
-size = Vector3(0.14,0.16,7)
-material = SubResource("r15")
-[sub_resource type="StandardMaterial3D" id="r130"]
-roughness = 1.0
-texture_filter = 0
-albedo_color = Color(0.5333,0.4235,0.2902,1)
-[sub_resource type="BoxMesh" id="r131"]
-size = Vector3(0.09,0.008,0.15)
-material = SubResource("r130")
-[sub_resource type="BoxMesh" id="r177"]
-size = Vector3(9,0.06,7)
-material = SubResource("wornLawn")
-[sub_resource type="BoxMesh" id="r228"]
-size = Vector3(25,0.06,6)
-material = SubResource("r12")
-[sub_resource type="BoxMesh" id="r231"]
-size = Vector3(25,0.16,0.14)
-material = SubResource("r15")
-[sub_resource type="BoxMesh" id="r280"]
-size = Vector3(5,0.06,26)
-material = SubResource("r12")
-[sub_resource type="BoxMesh" id="r282"]
-size = Vector3(0.14,0.16,26)
-material = SubResource("r15")
-[sub_resource type="BoxMesh" id="r284"]
-size = Vector3(5,0.16,0.14)
-material = SubResource("r15")
-[sub_resource type="BoxMesh" id="r333"]
-size = Vector3(4,0.06,25)
-material = SubResource("r12")
-[sub_resource type="BoxMesh" id="r335"]
-size = Vector3(0.14,0.16,25)
-material = SubResource("r15")
-[sub_resource type="BoxMesh" id="r337"]
-size = Vector3(4,0.16,0.14)
-material = SubResource("r15")
-[sub_resource type="BoxMesh" id="r386"]
-size = Vector3(27,0.06,5)
-material = SubResource("r12")
-[sub_resource type="BoxMesh" id="r389"]
-size = Vector3(27,0.16,0.14)
-material = SubResource("r15")
-[sub_resource type="StandardMaterial3D" id="r438"]
-roughness = 1.0
-texture_filter = 0
-albedo_color = Color(0.6941,0.6588,0.5765,1)
-[sub_resource type="BoxMesh" id="r439"]
-size = Vector3(0.1,0.01,0.18)
-material = SubResource("r438")
-[sub_resource type="StandardMaterial3D" id="r441"]
-roughness = 1.0
-texture_filter = 0
-albedo_color = Color(0.8902,0.7804,0.6000,1)
-[sub_resource type="BoxMesh" id="r442"]
-size = Vector3(0.1,0.01,0.18)
-material = SubResource("r441")
-[sub_resource type="StandardMaterial3D" id="r448"]
-roughness = 1.0
-texture_filter = 0
-albedo_color = Color(0.5020,0.3216,0.2275,1)
-[sub_resource type="BoxMesh" id="r449"]
-size = Vector3(0.1,0.01,0.18)
-material = SubResource("r448")
+[sub_resource type="ShaderMaterial" id="Item0"]
+shader = ExtResource("lawn")
+shader_parameter/grass = ExtResource("grass")
+shader_parameter/worn = ExtResource("worn")
+shader_parameter/dirt = ExtResource("dirt")
 
+[sub_resource type="ShaderMaterial" id="Item1"]
+shader = ExtResource("lawn")
+shader_parameter/grass = ExtResource("grass")
+shader_parameter/worn = ExtResource("worn")
+shader_parameter/dirt = ExtResource("dirt")
+shader_parameter/path = true
+[sub_resource type="ShaderMaterial" id="Item2"]
+shader = ExtResource("rails")
+[sub_resource type="BoxMesh" id="Item3"]
+size = Vector3(1.68, 0.01, 14.3427)
+material = SubResource("Item1")
+[sub_resource type="BoxMesh" id="Item4"]
+size = Vector3(1.68, 0.01, 16.2545)
+material = SubResource("Item1")
+[sub_resource type="BoxMesh" id="Item5"]
+size = Vector3(1.68, 0.01, 17.1006)
+material = SubResource("Item1")
+[sub_resource type="BoxMesh" id="Item6"]
+size = Vector3(1.68, 0.01, 14.2721)
+material = SubResource("Item1")
+[sub_resource type="BoxMesh" id="Item7"]
+size = Vector3(1.68, 0.01, 12.4993)
+material = SubResource("Item1")
+[sub_resource type="BoxMesh" id="Item8"]
+size = Vector3(1.68, 0.01, 11.3103)
+material = SubResource("Item1")
+[sub_resource type="BoxMesh" id="Item9"]
+size = Vector3(1.68, 0.01, 9.97886)
+material = SubResource("Item1")
+[sub_resource type="BoxMesh" id="Item10"]
+size = Vector3(24, 0.01, 24)
+material = SubResource("Item0")
+[sub_resource type="BoxMesh" id="Item11"]
+size = Vector3(60, 0.01, 8)
+material = SubResource("Item0")
+[sub_resource type="BoxMesh" id="Item12"]
+size = Vector3(12, 0.01, 42)
+material = SubResource("Item0")
+[sub_resource type="BoxMesh" id="Item13"]
+size = Vector3(60, 0.01, 4)
+material = SubResource("Item0")
+[sub_resource type="BoxMesh" id="Item14"]
+size = Vector3(9.2, 0.01, 4)
+material = SubResource("Item0")
+[sub_resource type="PlaneMesh" id="Item15"]
+size = Vector2(260,260)
+material = SubResource("Item0")
+[sub_resource type="BoxMesh" id="Item16"]
+size = Vector3(9, 0.01, 2.5)
+material = SubResource("Item0")
+[sub_resource type="BoxMesh" id="Item17"]
+size = Vector3(5, 0.01, 2.5)
+material = SubResource("Item0")
+[sub_resource type="BoxMesh" id="Item18"]
+size = Vector3(2.5, 0.01, 9.8)
+material = SubResource("Item0")
+[sub_resource type="BoxMesh" id="Item19"]
+size = Vector3(2.5, 0.01, 4.8)
+material = SubResource("Item0")
+[sub_resource type="BoxMesh" id="Item20"]
+size = Vector3(2.4, 0.01, 2)
+material = SubResource("Item0")
+[sub_resource type="BoxShape3D" id="Item21"]
+size = Vector3(4, 0.74, 0.11)
+[sub_resource type="QuadMesh" id="Item22"]
+size = Vector2(4, 0.75)
+material = SubResource("Item2")
+[sub_resource type="StandardMaterial3D" id="Item23"]
+albedo_color = Color(0.192, 0.345, 0.259,1)
+roughness = 0.92
+[sub_resource type="BoxMesh" id="Item24"]
+size = Vector3(0.09, 0.8, 0.09)
+material = SubResource("Item23")
+[sub_resource type="StandardMaterial3D" id="Item25"]
+albedo_color = Color(0.220, 0.388, 0.275,1)
+roughness = 0.92
+[sub_resource type="BoxMesh" id="Item26"]
+size = Vector3(4, 0.053, 0.08)
+material = SubResource("Item25")
+[sub_resource type="BoxShape3D" id="Item27"]
+size = Vector3(5, 0.74, 0.11)
+[sub_resource type="QuadMesh" id="Item28"]
+size = Vector2(5, 0.75)
+material = SubResource("Item2")
+[sub_resource type="BoxMesh" id="Item29"]
+size = Vector3(5, 0.053, 0.08)
+material = SubResource("Item25")
+[sub_resource type="BoxShape3D" id="Item30"]
+size = Vector3(7, 0.74, 0.11)
+[sub_resource type="QuadMesh" id="Item31"]
+size = Vector2(7, 0.75)
+material = SubResource("Item2")
+[sub_resource type="BoxMesh" id="Item32"]
+size = Vector3(7, 0.053, 0.08)
+material = SubResource("Item25")
+[sub_resource type="BoxShape3D" id="Item33"]
+size = Vector3(6, 0.74, 0.11)
+[sub_resource type="QuadMesh" id="Item34"]
+size = Vector2(6, 0.75)
+material = SubResource("Item2")
+[sub_resource type="BoxMesh" id="Item35"]
+size = Vector3(6, 0.053, 0.08)
+material = SubResource("Item25")
+[sub_resource type="BoxShape3D" id="Item36"]
+size = Vector3(9, 0.74, 0.11)
+[sub_resource type="QuadMesh" id="Item37"]
+size = Vector2(9, 0.75)
+material = SubResource("Item2")
+[sub_resource type="BoxMesh" id="Item38"]
+size = Vector3(9, 0.053, 0.08)
+material = SubResource("Item25")
+[sub_resource type="BoxShape3D" id="Item39"]
+size = Vector3(9.8, 0.74, 0.11)
+[sub_resource type="QuadMesh" id="Item40"]
+size = Vector2(9.8, 0.75)
+material = SubResource("Item2")
+[sub_resource type="BoxMesh" id="Item41"]
+size = Vector3(9.8, 0.053, 0.08)
+material = SubResource("Item25")
+[sub_resource type="BoxShape3D" id="Item42"]
+size = Vector3(4.8, 0.74, 0.11)
+[sub_resource type="QuadMesh" id="Item43"]
+size = Vector2(4.8, 0.75)
+material = SubResource("Item2")
+[sub_resource type="BoxMesh" id="Item44"]
+size = Vector3(4.8, 0.053, 0.08)
+material = SubResource("Item25")
+[sub_resource type="BoxShape3D" id="Item45"]
+size = Vector3(2.4, 0.74, 0.11)
+[sub_resource type="QuadMesh" id="Item46"]
+size = Vector2(2.4, 0.75)
+material = SubResource("Item2")
+[sub_resource type="BoxMesh" id="Item47"]
+size = Vector3(2.4, 0.053, 0.08)
+material = SubResource("Item25")
+[sub_resource type="StandardMaterial3D" id="Item48"]
+albedo_color = Color(0.286, 0.282, 0.271,1)
+roughness = 0.92
+[sub_resource type="BoxMesh" id="Item49"]
+size = Vector3(0.998, 0.12, 0.18)
+material = SubResource("Item48")
+[sub_resource type="StandardMaterial3D" id="Item50"]
+albedo_color = Color(0.871, 0.855, 0.812,1)
+roughness = 0.92
+[sub_resource type="BoxMesh" id="Item51"]
+size = Vector3(0.998, 0.12, 0.18)
+material = SubResource("Item50")
 [sub_resource type="Environment" id="sky"]
 background_mode = 1
 background_color = Color(0.38,0.43,0.5,1)
 ambient_light_source = 2
-ambient_light_color = Color(0.85,0.89,1,1)
-ambient_light_energy = 0.52
+ambient_light_color = Color(0.93,0.94,1,1)
+ambient_light_energy = 0.77
 [node name="Yard" type="NavigationRegion3D"]
 navigation_mesh = ExtResource("nav")
 [node name="Day" type="WorldEnvironment" parent="."]
 environment = SubResource("sky")
 [node name="Sun" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-54,-36,0)
+rotation_degrees = Vector3(-64,-36,0)
 light_color = Color(1,0.925,0.8,1)
-light_energy = 0.66
+light_energy = 0.44
 shadow_enabled = true
-directional_shadow_max_distance = 86.0
+directional_shadow_max_distance = 155.0
 [node name="Ground" type="StaticBody3D" parent="."]
 collision_mask = 4
 [node name="Part3" type="MeshInstance3D" parent="Ground"]
@@ -200,975 +235,923 @@ shape = SubResource("r6")
 [node name="Collider11" type="CollisionShape3D" parent="Ground"]
 position = Vector3(0,1,30)
 shape = SubResource("r8")
-[node name="Part14" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-9,-0.023,-4)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r13")
-[node name="Part17" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-13.5,0,-4)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r16")
-[node name="Part19" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-9,0,-6.5)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r18")
-[node name="Part20" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-4.5,0,-4)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r16")
-[node name="Part21" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-9,0,-1.5)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r18")
-[node name="Part70" type="MeshInstance3D" parent="Ground"]
-position = Vector3(14.2,-0.023,-5)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r69")
-[node name="Part72" type="MeshInstance3D" parent="Ground"]
-position = Vector3(12.2,0,-5)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r71")
-[node name="Part74" type="MeshInstance3D" parent="Ground"]
-position = Vector3(14.2,0,-8)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("shortCurb")
-[node name="Part75" type="MeshInstance3D" parent="Ground"]
-position = Vector3(16.2,0,-5)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r71")
-[node name="Part76" type="MeshInstance3D" parent="Ground"]
-position = Vector3(14.2,0,-2)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("shortCurb")
-[node name="Part124" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-9,-0.023,6)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r123")
-[node name="Part126" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-14,0,6)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r125")
-[node name="Part127" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-9,0,2.5)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r73")
-[node name="Part128" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-4,0,6)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r125")
-[node name="Part129" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-9,0,9.5)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r73")
-[node name="Part132" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-12.1,0.014,4.53)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part133" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-12.3,0.014,3.9)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part134" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-12.6,0.014,6.63)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part135" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-13.5,0.014,5.79)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part136" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-11.8,0.014,6.21)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part137" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-10.4,0.014,4.11)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part138" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-13.1,0.014,3.69)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part139" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-9.4,0.014,2.71)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part140" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-13.7,0.014,5.09)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part141" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-7.8,0.014,3.69)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part142" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-12.5,0.014,3.34)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part143" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-8.1,0.014,7.12)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part144" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-5.5,0.014,4.95)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part145" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-6.3,0.014,6.77)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part146" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-4.7,0.014,6.91)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part147" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-5.7,0.014,3.48)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part148" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-11,0.014,5.4399999999999995)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part149" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-8,0.014,9.29)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part150" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-11.2,0.014,4.6)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part151" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-6.8,0.014,5.51)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part152" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-8.8,0.014,8.45)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part153" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-8.9,0.014,7.33)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part154" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-12.6,0.014,3.13)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part155" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-7.8,0.014,6.28)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part156" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-5.4,0.014,9.08)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part157" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-5.5,0.014,6.63)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part158" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-4.3,0.014,4.46)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part159" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-13.2,0.014,4.46)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part160" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-10.8,0.014,6.07)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part161" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-6.2,0.014,8.03)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part162" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-12.7,0.014,3.69)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part163" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-8.2,0.014,5.4399999999999995)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part164" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-4.9,0.014,4.25)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part165" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-8.2,0.014,7.96)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part166" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-5.5,0.014,6)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part167" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-12.3,0.014,4.74)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part168" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-7.7,0.014,8.379999999999999)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part169" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-7.8,0.014,8.1)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part170" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-12.9,0.014,8.1)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part171" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-11.9,0.014,7.05)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part172" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-5.5,0.014,3.2)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part173" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-4.8,0.014,6.7)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part174" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-7.3,0.014,6.42)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part175" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-13.1,0.014,6.63)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part176" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-11.3,0.014,5.51)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r131")
-[node name="Part178" type="MeshInstance3D" parent="Ground"]
-position = Vector3(9,-0.023,7)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r177")
-[node name="Part179" type="MeshInstance3D" parent="Ground"]
-position = Vector3(4.5,0,7)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r125")
-[node name="Part180" type="MeshInstance3D" parent="Ground"]
-position = Vector3(9,0,3.5)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r18")
-[node name="Part181" type="MeshInstance3D" parent="Ground"]
-position = Vector3(13.5,0,7)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r125")
-[node name="Part182" type="MeshInstance3D" parent="Ground"]
-position = Vector3(9,0,10.5)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r18")
-[node name="Part229" type="MeshInstance3D" parent="Ground"]
-position = Vector3(0,-0.023,19)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r228")
-[node name="Part230" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-12.5,0,19)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r71")
-[node name="Part232" type="MeshInstance3D" parent="Ground"]
-position = Vector3(0,0,16)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r231")
-[node name="Part233" type="MeshInstance3D" parent="Ground"]
-position = Vector3(12.5,0,19)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r71")
-[node name="Part234" type="MeshInstance3D" parent="Ground"]
-position = Vector3(0,0,22)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r231")
-[node name="Part281" type="MeshInstance3D" parent="Ground"]
-position = Vector3(19,-0.023,0)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r280")
-[node name="Part283" type="MeshInstance3D" parent="Ground"]
-position = Vector3(16.5,0,0)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r282")
-[node name="Part285" type="MeshInstance3D" parent="Ground"]
-position = Vector3(19,0,-13)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r284")
-[node name="Part286" type="MeshInstance3D" parent="Ground"]
-position = Vector3(21.5,0,0)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r282")
-[node name="Part287" type="MeshInstance3D" parent="Ground"]
-position = Vector3(19,0,13)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r284")
-[node name="Part334" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-19,-0.023,0)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r333")
-[node name="Part336" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-21,0,0)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r335")
-[node name="Part338" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-19,0,-12.5)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r337")
-[node name="Part339" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-17,0,0)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r335")
-[node name="Part340" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-19,0,12.5)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r337")
-[node name="Part387" type="MeshInstance3D" parent="Ground"]
-position = Vector3(0,-0.023,-21)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r386")
-[node name="Part388" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-13.5,0,-21)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r16")
-[node name="Part390" type="MeshInstance3D" parent="Ground"]
-position = Vector3(0,0,-23.5)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r389")
-[node name="Part391" type="MeshInstance3D" parent="Ground"]
-position = Vector3(13.5,0,-21)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r16")
-[node name="Part392" type="MeshInstance3D" parent="Ground"]
-position = Vector3(0,0,-18.5)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r389")
-[node name="Part440" type="MeshInstance3D" parent="Ground"]
-position = Vector3(11,0.011,-14)
-rotation_degrees = Vector3(0,53,0)
-mesh = SubResource("r439")
-[node name="Part443" type="MeshInstance3D" parent="Ground"]
-position = Vector3(3,0.011,-1)
-rotation_degrees = Vector3(0,81,0)
-mesh = SubResource("r442")
-[node name="Part444" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-12,0.011,9)
-rotation_degrees = Vector3(0,28,0)
-mesh = SubResource("r442")
-[node name="Part445" type="MeshInstance3D" parent="Ground"]
-position = Vector3(2,0.011,4)
-rotation_degrees = Vector3(0,86,0)
-mesh = SubResource("r442")
-[node name="Part446" type="MeshInstance3D" parent="Ground"]
-position = Vector3(8,0.011,-16)
-rotation_degrees = Vector3(0,56,0)
-mesh = SubResource("r439")
-[node name="Part447" type="MeshInstance3D" parent="Ground"]
-position = Vector3(7,0.011,-12)
-rotation_degrees = Vector3(0,68,0)
-mesh = SubResource("r442")
-[node name="Part450" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-14,0.011,14)
-rotation_degrees = Vector3(0,2,0)
-mesh = SubResource("r449")
-[node name="Part451" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-22,0.011,6)
-rotation_degrees = Vector3(0,84,0)
-mesh = SubResource("r439")
-[node name="Part452" type="MeshInstance3D" parent="Ground"]
-position = Vector3(12,0.011,18)
-rotation_degrees = Vector3(0,59,0)
-mesh = SubResource("r449")
-[node name="Part453" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-22,0.011,9)
-rotation_degrees = Vector3(0,9,0)
-mesh = SubResource("r442")
-[node name="Part454" type="MeshInstance3D" parent="Ground"]
-position = Vector3(6,0.011,5)
-rotation_degrees = Vector3(0,72,0)
-mesh = SubResource("r449")
-[node name="Part455" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-20,0.011,16)
-rotation_degrees = Vector3(0,25,0)
-mesh = SubResource("r439")
-[node name="Part456" type="MeshInstance3D" parent="Ground"]
-position = Vector3(9,0.011,-2)
-rotation_degrees = Vector3(0,67,0)
-mesh = SubResource("r449")
-[node name="Part457" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-19,0.011,-13)
-rotation_degrees = Vector3(0,54,0)
-mesh = SubResource("r439")
-[node name="Part458" type="MeshInstance3D" parent="Ground"]
-position = Vector3(19,0.011,3)
-rotation_degrees = Vector3(0,76,0)
-mesh = SubResource("r439")
-[node name="Part459" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-2,0.011,-13)
-rotation_degrees = Vector3(0,35,0)
-mesh = SubResource("r442")
-[node name="Part460" type="MeshInstance3D" parent="Ground"]
-position = Vector3(20,0.011,2)
-rotation_degrees = Vector3(0,3,0)
-mesh = SubResource("r449")
-[node name="Part461" type="MeshInstance3D" parent="Ground"]
-position = Vector3(10,0.011,-8)
-rotation_degrees = Vector3(0,42,0)
-mesh = SubResource("r442")
-[node name="Part462" type="MeshInstance3D" parent="Ground"]
-position = Vector3(6,0.011,-14)
-rotation_degrees = Vector3(0,50,0)
-mesh = SubResource("r442")
-[node name="Part463" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-2,0.011,-4)
-rotation_degrees = Vector3(0,76,0)
-mesh = SubResource("r449")
-[node name="Part464" type="MeshInstance3D" parent="Ground"]
-position = Vector3(11,0.011,-21)
-rotation_degrees = Vector3(0,3,0)
-mesh = SubResource("r449")
-[node name="Part465" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-12,0.011,17)
-rotation_degrees = Vector3(0,65,0)
-mesh = SubResource("r442")
-[node name="Part466" type="MeshInstance3D" parent="Ground"]
-position = Vector3(8,0.011,10)
-rotation_degrees = Vector3(0,79,0)
-mesh = SubResource("r449")
-[node name="Part467" type="MeshInstance3D" parent="Ground"]
-position = Vector3(7,0.011,14)
-rotation_degrees = Vector3(0,65,0)
-mesh = SubResource("r449")
-[node name="Part468" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-14,0.011,-9)
-rotation_degrees = Vector3(0,85,0)
-mesh = SubResource("r439")
-[node name="Part469" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-4,0.011,11)
-rotation_degrees = Vector3(0,49,0)
-mesh = SubResource("r439")
-[node name="Part470" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-7,0.011,-21)
-rotation_degrees = Vector3(0,54,0)
-mesh = SubResource("r449")
-[node name="Part471" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-9,0.011,-10)
-rotation_degrees = Vector3(0,79,0)
-mesh = SubResource("r442")
-[node name="Part472" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-9,0.011,-8)
-rotation_degrees = Vector3(0,89,0)
-mesh = SubResource("r449")
-[node name="Part473" type="MeshInstance3D" parent="Ground"]
-position = Vector3(4,0.011,3)
-rotation_degrees = Vector3(0,52,0)
-mesh = SubResource("r439")
-[node name="Part474" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-5,0.011,-7)
-rotation_degrees = Vector3(0,62,0)
-mesh = SubResource("r442")
-[node name="Part475" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-15,0.011,9)
-rotation_degrees = Vector3(0,26,0)
-mesh = SubResource("r442")
-[node name="Part476" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-19,0.011,-6)
-rotation_degrees = Vector3(0,62,0)
-mesh = SubResource("r449")
-[node name="Part477" type="MeshInstance3D" parent="Ground"]
-position = Vector3(13,0.011,6)
-rotation_degrees = Vector3(0,20,0)
-mesh = SubResource("r449")
-[node name="Part478" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-18,0.011,-16)
-rotation_degrees = Vector3(0,52,0)
-mesh = SubResource("r439")
-[node name="Part479" type="MeshInstance3D" parent="Ground"]
-position = Vector3(6,0.011,-12)
-rotation_degrees = Vector3(0,34,0)
-mesh = SubResource("r439")
-[node name="Part480" type="MeshInstance3D" parent="Ground"]
-position = Vector3(4,0.011,13)
-rotation_degrees = Vector3(0,17,0)
-mesh = SubResource("r442")
-[node name="Part481" type="MeshInstance3D" parent="Ground"]
-position = Vector3(6,0.011,11)
-rotation_degrees = Vector3(0,88,0)
-mesh = SubResource("r449")
-[node name="Part482" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-8,0.011,17)
-rotation_degrees = Vector3(0,42,0)
-mesh = SubResource("r449")
-[node name="Part483" type="MeshInstance3D" parent="Ground"]
-position = Vector3(20,0.011,9)
-rotation_degrees = Vector3(0,25,0)
-mesh = SubResource("r439")
-[node name="Part484" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-22,0.011,19)
-rotation_degrees = Vector3(0,55,0)
-mesh = SubResource("r439")
-[node name="Part485" type="MeshInstance3D" parent="Ground"]
-position = Vector3(4,0.011,17)
-rotation_degrees = Vector3(0,64,0)
-mesh = SubResource("r442")
-[node name="Part486" type="MeshInstance3D" parent="Ground"]
-position = Vector3(2,0.011,20)
-rotation_degrees = Vector3(0,60,0)
-mesh = SubResource("r442")
-[node name="Part487" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-20,0.011,10)
-rotation_degrees = Vector3(0,19,0)
-mesh = SubResource("r449")
-[node name="Part488" type="MeshInstance3D" parent="Ground"]
-position = Vector3(6,0.011,14)
-rotation_degrees = Vector3(0,27,0)
-mesh = SubResource("r439")
-[node name="Part489" type="MeshInstance3D" parent="Ground"]
-position = Vector3(17,0.011,-14)
-rotation_degrees = Vector3(0,2,0)
-mesh = SubResource("r449")
-[node name="Part490" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-22,0.011,-7)
-rotation_degrees = Vector3(0,83,0)
-mesh = SubResource("r449")
-[node name="Part491" type="MeshInstance3D" parent="Ground"]
-position = Vector3(7,0.011,-4)
-rotation_degrees = Vector3(0,64,0)
-mesh = SubResource("r439")
-[node name="Part492" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-18,0.011,-16)
-rotation_degrees = Vector3(0,16,0)
-mesh = SubResource("r439")
-[node name="Part493" type="MeshInstance3D" parent="Ground"]
-position = Vector3(5,0.011,2)
-rotation_degrees = Vector3(0,48,0)
-mesh = SubResource("r449")
-[node name="Part494" type="MeshInstance3D" parent="Ground"]
-position = Vector3(5,0.011,-2)
-rotation_degrees = Vector3(0,60,0)
-mesh = SubResource("r442")
-[node name="Part495" type="MeshInstance3D" parent="Ground"]
-position = Vector3(2,0.011,-20)
-rotation_degrees = Vector3(0,4,0)
-mesh = SubResource("r439")
-[node name="Part496" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-12,0.011,12)
-rotation_degrees = Vector3(0,4,0)
-mesh = SubResource("r439")
-[node name="Part497" type="MeshInstance3D" parent="Ground"]
-position = Vector3(15,0.011,10)
-rotation_degrees = Vector3(0,16,0)
-mesh = SubResource("r449")
-[node name="Part498" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-13,0.011,-19)
-rotation_degrees = Vector3(0,36,0)
-mesh = SubResource("r449")
-[node name="Part499" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-6,0.011,-18)
-rotation_degrees = Vector3(0,39,0)
-mesh = SubResource("r439")
-[node name="Part500" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-9,0.011,-22)
-rotation_degrees = Vector3(0,82,0)
-mesh = SubResource("r442")
-[node name="Part501" type="MeshInstance3D" parent="Ground"]
-position = Vector3(5,0.011,16)
-rotation_degrees = Vector3(0,50,0)
-mesh = SubResource("r449")
-[node name="Part502" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-2,0.011,20)
-rotation_degrees = Vector3(0,84,0)
-mesh = SubResource("r449")
-[node name="Part503" type="MeshInstance3D" parent="Ground"]
-position = Vector3(13,0.011,19)
-rotation_degrees = Vector3(0,36,0)
-mesh = SubResource("r449")
-[node name="Part504" type="MeshInstance3D" parent="Ground"]
-position = Vector3(19,0.011,19)
-rotation_degrees = Vector3(0,23,0)
-mesh = SubResource("r449")
-[node name="Part505" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-20,0.011,2)
-rotation_degrees = Vector3(0,19,0)
-mesh = SubResource("r449")
-[node name="Part506" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-22,0.011,18)
-rotation_degrees = Vector3(0,70,0)
-mesh = SubResource("r449")
-[node name="Part507" type="MeshInstance3D" parent="Ground"]
-position = Vector3(6,0.011,10)
-rotation_degrees = Vector3(0,10,0)
-mesh = SubResource("r442")
-[node name="Part508" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-10,0.011,3)
-rotation_degrees = Vector3(0,37,0)
-mesh = SubResource("r439")
-[node name="Part509" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-6,0.011,-6)
-rotation_degrees = Vector3(0,88,0)
-mesh = SubResource("r442")
-[node name="Part510" type="MeshInstance3D" parent="Ground"]
-position = Vector3(1,0.011,-7)
-rotation_degrees = Vector3(0,35,0)
-mesh = SubResource("r449")
-[node name="Part511" type="MeshInstance3D" parent="Ground"]
-position = Vector3(15,0.011,-18)
-rotation_degrees = Vector3(0,55,0)
-mesh = SubResource("r439")
-[node name="Part512" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-21,0.011,2)
-rotation_degrees = Vector3(0,73,0)
-mesh = SubResource("r449")
-[node name="Part513" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-21,0.011,19)
-rotation_degrees = Vector3(0,21,0)
-mesh = SubResource("r439")
-[node name="Part514" type="MeshInstance3D" parent="Ground"]
-position = Vector3(9,0.011,-12)
-rotation_degrees = Vector3(0,48,0)
-mesh = SubResource("r449")
-[node name="Part515" type="MeshInstance3D" parent="Ground"]
-position = Vector3(5,0.011,-21)
-rotation_degrees = Vector3(0,21,0)
-mesh = SubResource("r442")
-[node name="Part516" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-2,0.011,15)
-rotation_degrees = Vector3(0,32,0)
-mesh = SubResource("r439")
-[node name="Part517" type="MeshInstance3D" parent="Ground"]
-position = Vector3(8,0.011,7)
-rotation_degrees = Vector3(0,28,0)
-mesh = SubResource("r449")
-[node name="Part518" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-1,0.011,15)
-rotation_degrees = Vector3(0,51,0)
-mesh = SubResource("r442")
-[node name="Part519" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-6,0.011,10)
-rotation_degrees = Vector3(0,76,0)
-mesh = SubResource("r442")
-[node name="Part520" type="MeshInstance3D" parent="Ground"]
-position = Vector3(4,0.011,14)
-rotation_degrees = Vector3(0,62,0)
-mesh = SubResource("r442")
-[node name="Part521" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-6,0.011,-2)
-rotation_degrees = Vector3(0,62,0)
-mesh = SubResource("r449")
-[node name="Part522" type="MeshInstance3D" parent="Ground"]
-position = Vector3(17,0.011,9)
-rotation_degrees = Vector3(0,66,0)
-mesh = SubResource("r439")
-[node name="Part523" type="MeshInstance3D" parent="Ground"]
-position = Vector3(18,0.011,-6)
-rotation_degrees = Vector3(0,14,0)
-mesh = SubResource("r442")
-[node name="Part524" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-18,0.011,11)
-rotation_degrees = Vector3(0,47,0)
-mesh = SubResource("r439")
-[node name="Part525" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-4,0.011,7)
-rotation_degrees = Vector3(0,37,0)
-mesh = SubResource("r442")
-[node name="Part526" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-9,0.011,-12)
-rotation_degrees = Vector3(0,48,0)
-mesh = SubResource("r449")
-[node name="Part527" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-2,0.011,16)
-rotation_degrees = Vector3(0,8,0)
-mesh = SubResource("r439")
-[node name="Part528" type="MeshInstance3D" parent="Ground"]
-position = Vector3(0,0.011,18)
-rotation_degrees = Vector3(0,85,0)
-mesh = SubResource("r439")
-[node name="Part529" type="MeshInstance3D" parent="Ground"]
-position = Vector3(6,0.011,14)
-rotation_degrees = Vector3(0,29,0)
-mesh = SubResource("r439")
-[node name="Part530" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-5,0.011,4)
-rotation_degrees = Vector3(0,0,0)
-mesh = SubResource("r439")
-[node name="Part531" type="MeshInstance3D" parent="Ground"]
-position = Vector3(8,0.011,14)
-rotation_degrees = Vector3(0,2,0)
-mesh = SubResource("r439")
-[node name="Part532" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-16,0.011,-14)
-rotation_degrees = Vector3(0,66,0)
-mesh = SubResource("r439")
-[node name="Part533" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-6,0.011,-2)
-rotation_degrees = Vector3(0,40,0)
-mesh = SubResource("r449")
-[node name="Part534" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-12,0.011,6)
-rotation_degrees = Vector3(0,89,0)
-mesh = SubResource("r449")
-[node name="Part535" type="MeshInstance3D" parent="Ground"]
-position = Vector3(13,0.011,-12)
-rotation_degrees = Vector3(0,14,0)
-mesh = SubResource("r449")
-[node name="Part536" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-8,0.011,19)
-rotation_degrees = Vector3(0,63,0)
-mesh = SubResource("r439")
-[node name="Part537" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-2,0.011,20)
-rotation_degrees = Vector3(0,21,0)
-mesh = SubResource("r442")
-[node name="Part538" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-7,0.011,2)
-rotation_degrees = Vector3(0,49,0)
-mesh = SubResource("r439")
-[node name="Part539" type="MeshInstance3D" parent="Ground"]
-position = Vector3(4,0.011,-12)
-rotation_degrees = Vector3(0,73,0)
-mesh = SubResource("r439")
-[node name="Part540" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-7,0.011,18)
-rotation_degrees = Vector3(0,83,0)
-mesh = SubResource("r442")
-[node name="Part541" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-4,0.011,-8)
-rotation_degrees = Vector3(0,83,0)
-mesh = SubResource("r449")
-[node name="Part542" type="MeshInstance3D" parent="Ground"]
-position = Vector3(11,0.011,10)
-rotation_degrees = Vector3(0,15,0)
-mesh = SubResource("r449")
-[node name="Part543" type="MeshInstance3D" parent="Ground"]
-position = Vector3(2,0.011,-15)
-rotation_degrees = Vector3(0,64,0)
-mesh = SubResource("r449")
-[node name="Part544" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-1,0.011,20)
-rotation_degrees = Vector3(0,13,0)
-mesh = SubResource("r442")
-[node name="Part545" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-4,0.011,-21)
-rotation_degrees = Vector3(0,76,0)
-mesh = SubResource("r449")
-[node name="Part546" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-18,0.011,8)
-rotation_degrees = Vector3(0,14,0)
-mesh = SubResource("r439")
-[node name="Part547" type="MeshInstance3D" parent="Ground"]
-position = Vector3(14,0.011,-19)
-rotation_degrees = Vector3(0,31,0)
-mesh = SubResource("r439")
-[node name="Part548" type="MeshInstance3D" parent="Ground"]
-position = Vector3(-14,0.011,13)
-rotation_degrees = Vector3(0,6,0)
-mesh = SubResource("r449")
-[node name="apartment_block_1" parent="." instance=ExtResource("apartment_block")]
-position = Vector3(-20.8,0,-13)
-rotation_degrees = Vector3(0,0,0)
-[node name="ArchBlock" parent="." instance=ExtResource("arch")]
-position = Vector3(-2.8,0,-13)
-rotation_degrees = Vector3(0,0,0)
-[node name="apartment_block_3" parent="." instance=ExtResource("apartment_block")]
-position = Vector3(20.8,0,-13)
-rotation_degrees = Vector3(0,0,0)
-[node name="apartment_block_4" parent="." instance=ExtResource("apartment_block")]
-position = Vector3(-25.8,0,0)
-rotation_degrees = Vector3(0,90,0)
-[node name="apartment_block_5" parent="." instance=ExtResource("apartment_block")]
-position = Vector3(-25.8,0,18)
-rotation_degrees = Vector3(0,90,0)
-[node name="tree_6" parent="." instance=ExtResource("tree")]
-position = Vector3(-15.9,0,-3.4)
-rotation_degrees = Vector3(0,0,0)
-[node name="bush_7" parent="." instance=ExtResource("bush")]
-position = Vector3(-12.8,0,-5.5)
-rotation_degrees = Vector3(0,0,0)
-[node name="tree_8" parent="." instance=ExtResource("tree")]
-position = Vector3(14.3,0,-2.65)
-rotation_degrees = Vector3(0,0,0)
-[node name="bush_9" parent="." instance=ExtResource("bush")]
-position = Vector3(13.1,0,-6.2)
-rotation_degrees = Vector3(0,0,0)
-[node name="tree_10" parent="." instance=ExtResource("tree")]
-position = Vector3(15.25,0,-6.9)
-rotation_degrees = Vector3(0,0,0)
-[node name="bush_11" parent="." instance=ExtResource("bush")]
-position = Vector3(15.3,0,-4.5)
-rotation_degrees = Vector3(0,0,0)
-[node name="tree_12" parent="." instance=ExtResource("tree")]
-position = Vector3(-12,0,9)
-rotation_degrees = Vector3(0,0,0)
-[node name="bush_13" parent="." instance=ExtResource("bush")]
-position = Vector3(-10.85,0,8.2)
-rotation_degrees = Vector3(0,0,0)
-[node name="tree_14" parent="." instance=ExtResource("tree")]
-position = Vector3(7,0,8)
-rotation_degrees = Vector3(0,0,0)
-[node name="bush_15" parent="." instance=ExtResource("bush")]
-position = Vector3(8.15,0,7.2)
-rotation_degrees = Vector3(0,0,0)
-[node name="tree_16" parent="." instance=ExtResource("tree")]
-position = Vector3(12,0,7)
-rotation_degrees = Vector3(0,0,0)
-[node name="bush_17" parent="." instance=ExtResource("bush")]
-position = Vector3(13.15,0,6.2)
-rotation_degrees = Vector3(0,0,0)
-[node name="tree_18" parent="." instance=ExtResource("tree")]
-position = Vector3(-19,0,4)
-rotation_degrees = Vector3(0,0,0)
-[node name="bush_19" parent="." instance=ExtResource("bush")]
-position = Vector3(-17.85,0,3.2)
-rotation_degrees = Vector3(0,0,0)
-[node name="tree_20" parent="." instance=ExtResource("tree")]
-position = Vector3(-18,0,-7)
-rotation_degrees = Vector3(0,0,0)
-[node name="bush_21" parent="." instance=ExtResource("bush")]
-position = Vector3(-16.85,0,-7.8)
-rotation_degrees = Vector3(0,0,0)
-[node name="tree_22" parent="." instance=ExtResource("tree")]
-position = Vector3(18,0,-9)
-rotation_degrees = Vector3(0,0,0)
-[node name="bush_23" parent="." instance=ExtResource("bush")]
-position = Vector3(19.15,0,-9.8)
-rotation_degrees = Vector3(0,0,0)
-[node name="tree_24" parent="." instance=ExtResource("tree")]
-position = Vector3(19,0,6)
-rotation_degrees = Vector3(0,0,0)
-[node name="bush_25" parent="." instance=ExtResource("bush")]
-position = Vector3(20.15,0,5.2)
-rotation_degrees = Vector3(0,0,0)
-[node name="tree_26" parent="." instance=ExtResource("tree")]
-position = Vector3(-9,0,19)
-rotation_degrees = Vector3(0,0,0)
-[node name="bush_27" parent="." instance=ExtResource("bush")]
-position = Vector3(-7.85,0,18.2)
-rotation_degrees = Vector3(0,0,0)
-[node name="tree_28" parent="." instance=ExtResource("tree")]
-position = Vector3(1,0,19)
-rotation_degrees = Vector3(0,0,0)
-[node name="bush_29" parent="." instance=ExtResource("bush")]
-position = Vector3(2.15,0,18.2)
-rotation_degrees = Vector3(0,0,0)
-[node name="tree_30" parent="." instance=ExtResource("tree")]
-position = Vector3(9,0,19)
-rotation_degrees = Vector3(0,0,0)
-[node name="bush_31" parent="." instance=ExtResource("bush")]
-position = Vector3(10.15,0,18.2)
-rotation_degrees = Vector3(0,0,0)
-[node name="tree_32" parent="." instance=ExtResource("tree")]
-position = Vector3(18,0,18)
-rotation_degrees = Vector3(0,0,0)
-[node name="bush_33" parent="." instance=ExtResource("bush")]
-position = Vector3(19.15,0,17.2)
-rotation_degrees = Vector3(0,0,0)
-[node name="tree_34" parent="." instance=ExtResource("tree")]
-position = Vector3(-15,0,15)
-rotation_degrees = Vector3(0,0,0)
-[node name="bush_35" parent="." instance=ExtResource("bush")]
-position = Vector3(-13.85,0,14.2)
-rotation_degrees = Vector3(0,0,0)
-[node name="bench_36" parent="." instance=ExtResource("bench")]
-position = Vector3(-5.8,0,-1)
-rotation_degrees = Vector3(0,0,0)
-[node name="bin_37" parent="." instance=ExtResource("bin")]
-position = Vector3(-4.3,0,-1)
-rotation_degrees = Vector3(0,0,0)
-[node name="bench_38" parent="." instance=ExtResource("bench")]
-position = Vector3(14.1,0,-1.4)
-rotation_degrees = Vector3(0,0,0)
-[node name="bin_39" parent="." instance=ExtResource("bin")]
-position = Vector3(15.5,0,-1.4)
-rotation_degrees = Vector3(0,0,0)
-[node name="bench_40" parent="." instance=ExtResource("bench")]
-position = Vector3(4,0,6)
-rotation_degrees = Vector3(0,-90,0)
-[node name="bin_41" parent="." instance=ExtResource("bin")]
-position = Vector3(4,0,7.6)
-rotation_degrees = Vector3(0,0,0)
-[node name="bench_42" parent="." instance=ExtResource("bench")]
-position = Vector3(-3,0,6)
-rotation_degrees = Vector3(0,90,0)
-[node name="bin_43" parent="." instance=ExtResource("bin")]
-position = Vector3(-3,0,7.6)
-rotation_degrees = Vector3(0,0,0)
-[node name="bench_44" parent="." instance=ExtResource("bench")]
-position = Vector3(8,0,11)
-rotation_degrees = Vector3(0,180,0)
-[node name="bin_45" parent="." instance=ExtResource("bin")]
-position = Vector3(8,0,12.6)
-rotation_degrees = Vector3(0,0,0)
-[node name="bench_46" parent="." instance=ExtResource("bench")]
-position = Vector3(-8,0,11)
-rotation_degrees = Vector3(0,180,0)
-[node name="bin_47" parent="." instance=ExtResource("bin")]
-position = Vector3(-8,0,12.6)
-rotation_degrees = Vector3(0,0,0)
-[node name="bench_48" parent="." instance=ExtResource("bench")]
-position = Vector3(-13,0,0)
-rotation_degrees = Vector3(0,90,0)
-[node name="bin_49" parent="." instance=ExtResource("bin")]
-position = Vector3(-13,0,1.6)
-rotation_degrees = Vector3(0,0,0)
-[node name="car_50" parent="." instance=ExtResource("car")]
-position = Vector3(-6,0,1.05)
-rotation_degrees = Vector3(0,0,0)
-[node name="sedan_51" parent="." instance=ExtResource("sedan")]
-position = Vector3(-11,0,-7.8)
-rotation_degrees = Vector3(0,0,0)
-[node name="taxi_52" parent="." instance=ExtResource("taxi")]
-position = Vector3(14,0,2)
-rotation_degrees = Vector3(0,90,0)
-[node name="sedan_53" parent="." instance=ExtResource("sedan")]
-position = Vector3(1,0,13)
-rotation_degrees = Vector3(0,180,0)
-[node name="car_54" parent="." instance=ExtResource("car")]
+[node name="Footpath0" type="MeshInstance3D" parent="Ground" groups=["dirt"]]
+position = Vector3(-6.5, 0.016, -3.5)
+rotation_degrees = Vector3(0, 50.7106, 0)
+mesh = SubResource("Item3")
+cast_shadow = 0
+[node name="Footpath1" type="MeshInstance3D" parent="Ground" groups=["dirt"]]
+position = Vector3(4, 0.017, 9)
+rotation_degrees = Vector3(0, 29.7449, 0)
+mesh = SubResource("Item4")
+cast_shadow = 0
+[node name="Footpath2" type="MeshInstance3D" parent="Ground" groups=["dirt"]]
+position = Vector3(-7, 0.018, 8)
+rotation_degrees = Vector3(0, 135, 0)
+mesh = SubResource("Item5")
+cast_shadow = 0
+[node name="Footpath3" type="MeshInstance3D" parent="Ground" groups=["dirt"]]
+position = Vector3(5, 0.019, -3)
+rotation_degrees = Vector3(0, 135, 0)
+mesh = SubResource("Item6")
+cast_shadow = 0
+[node name="Footpath4" type="MeshInstance3D" parent="Ground" groups=["dirt"]]
+position = Vector3(-7, 0.02, 2.5)
+rotation_degrees = Vector3(0, 104.036, 0)
+mesh = SubResource("Item7")
+cast_shadow = 0
+[node name="Footpath5" type="MeshInstance3D" parent="Ground" groups=["dirt"]]
+position = Vector3(5.5, 0.021, 3)
+rotation_degrees = Vector3(0, 79.6952, 0)
+mesh = SubResource("Item8")
+cast_shadow = 0
+[node name="Footpath6" type="MeshInstance3D" parent="Ground" groups=["dirt"]]
+position = Vector3(-3, 0.022, -3.5)
+rotation_degrees = Vector3(0, 23.9625, 0)
+mesh = SubResource("Item9")
+cast_shadow = 0
+[node name="Common" type="MeshInstance3D" parent="Ground" groups=["grass"]]
+position = Vector3(-1, 0.006, 4)
+mesh = SubResource("Item10")
+cast_shadow = 0
+[node name="South" type="MeshInstance3D" parent="Ground" groups=["grass"]]
+position = Vector3(0, 0.006, 26)
+mesh = SubResource("Item11")
+cast_shadow = 0
+[node name="East" type="MeshInstance3D" parent="Ground" groups=["grass"]]
+position = Vector3(24, 0.006, 1)
+mesh = SubResource("Item12")
+cast_shadow = 0
+[node name="North" type="MeshInstance3D" parent="Ground" groups=["grass"]]
+position = Vector3(0, 0.006, -28)
+mesh = SubResource("Item13")
+cast_shadow = 0
+[node name="West" type="MeshInstance3D" parent="Ground" groups=["grass"]]
+position = Vector3(-25.4, 0.006, 21)
+mesh = SubResource("Item14")
+cast_shadow = 0
+[node name="Horizon" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.06, 0)
+mesh = SubResource("Item15")
+cast_shadow = 0
+[node name="apartment_block_1" instance=ExtResource("apartment_block") parent="."]
+position = Vector3(-20.8, 0, -21)
+[node name="ArchBlock" instance=ExtResource("arch") parent="."]
+position = Vector3(-2.8, 0, -21)
+[node name="apartment_block_3" instance=ExtResource("apartment_block") parent="."]
+position = Vector3(20.8, 0, -21)
+[node name="apartment_block_4" instance=ExtResource("apartment_block") parent="."]
+position = Vector3(-25.8, 0, -8)
+rotation_degrees = Vector3(0, 90, 0)
+[node name="apartment_block_5" instance=ExtResource("apartment_block") parent="."]
+position = Vector3(-25.8, 0, 10)
+rotation_degrees = Vector3(0, 90, 0)
+[node name="RugPothole" instance=ExtResource("rug") parent="."]
+position = Vector3(7.6, 0.009, -12)
+rotation_degrees = Vector3(0, 63, 0)
+[node name="Substation" instance=ExtResource("substation") parent="."]
+position = Vector3(8, 0, 6)
+[node name="Dovecote" instance=ExtResource("loft") parent="."]
+position = Vector3(18.8, 0, 5.5)
+[node name="playground_64" instance=ExtResource("playground") parent="."]
+position = Vector3(-7, 0, 1)
+[node name="Sandpit" instance=ExtResource("sandbox") parent="."]
+position = Vector3(-3.7, 0, 8)
+[node name="Climber" instance=ExtResource("climber") parent="."]
+position = Vector3(3, 0, 10.6)
+[node name="Bars" instance=ExtResource("bars") parent="."]
+position = Vector3(2, 0, -3.9)
+rotation_degrees = Vector3(0, 90, 0)
+[node name="Laundry" instance=ExtResource("laundry") parent="."]
+position = Vector3(-7, 0, 14.2)
+[node name="WasteStation" instance=ExtResource("refuse") parent="."]
+position = Vector3(-22, 0, 21.6)
+[node name="Tyres0" instance=ExtResource("tyres") parent="."]
+position = Vector3(-19.7, 0, 19)
+[node name="Tyres1" instance=ExtResource("tyres") parent="."]
+position = Vector3(21, 0, -7)
+[node name="Tyres2" instance=ExtResource("tyres") parent="."]
+position = Vector3(-15, 0, 24)
+[node name="Poplar0" instance=ExtResource("poplar") parent="."]
+position = Vector3(-2.4, 0, -4.1)
+[node name="Poplar1" instance=ExtResource("poplar") parent="."]
+position = Vector3(20, 0, -10)
+[node name="Poplar2" instance=ExtResource("poplar") parent="."]
+position = Vector3(25, 0, -1)
+[node name="Poplar3" instance=ExtResource("poplar") parent="."]
+position = Vector3(28, 0, 9)
+[node name="Poplar4" instance=ExtResource("poplar") parent="."]
+position = Vector3(-11, 0, 27.5)
+[node name="Poplar5" instance=ExtResource("poplar") parent="."]
+position = Vector3(10, 0, 25)
+[node name="Poplar6" instance=ExtResource("poplar") parent="."]
+position = Vector3(-7, 0, 26)
+[node name="Poplar7" instance=ExtResource("poplar") parent="."]
+position = Vector3(19, 0, -28)
+[node name="Poplar8" instance=ExtResource("poplar") parent="."]
+position = Vector3(-14, 0, -28)
+[node name="Poplar9" instance=ExtResource("poplar") parent="."]
+position = Vector3(-5, 0, -29)
+[node name="Poplar10" instance=ExtResource("poplar") parent="."]
+position = Vector3(29, 0, 0)
+[node name="Poplar11" instance=ExtResource("poplar") parent="."]
+position = Vector3(-29, 0, 23)
+[node name="Poplar12" instance=ExtResource("poplar") parent="."]
+position = Vector3(-27, 0, -29)
+[node name="Poplar13" instance=ExtResource("poplar") parent="."]
+position = Vector3(27, 0, -28)
+[node name="Poplar14" instance=ExtResource("poplar") parent="."]
+position = Vector3(23, 0, 26)
+[node name="Bench0" instance=ExtResource("bench") parent="."]
+position = Vector3(-19, 0, -12.4)
+rotation_degrees = Vector3(0, 90, 0)
+[node name="Bin0" instance=ExtResource("bin") parent="."]
+position = Vector3(-19, 0, -10.85)
+[node name="Bench1" instance=ExtResource("bench") parent="."]
+position = Vector3(-19, 0, 6.6)
+rotation_degrees = Vector3(0, 90, 0)
+[node name="Bin1" instance=ExtResource("bin") parent="."]
+position = Vector3(-19, 0, 8.15)
+[node name="Bench2" instance=ExtResource("bench") parent="."]
+position = Vector3(-6.1, 0, -14.7)
+[node name="Bin2" instance=ExtResource("bin") parent="."]
+position = Vector3(-4.55, 0, -14.7)
+[node name="Bench3" instance=ExtResource("bench") parent="."]
+position = Vector3(17.5, 0, -14.7)
+[node name="Bin3" instance=ExtResource("bin") parent="."]
+position = Vector3(19.05, 0, -14.7)
+[node name="Bench4" instance=ExtResource("bench") parent="."]
+position = Vector3(-2.1, 0, 13.7)
+rotation_degrees = Vector3(0, 180, 0)
+[node name="Bench5" instance=ExtResource("bench") parent="."]
+position = Vector3(4.9, 0, 14.6)
+rotation_degrees = Vector3(0, 180, 0)
+[node name="Car0" instance=ExtResource("car") parent="."]
+position = Vector3(-15.5, 0, -4)
+rotation_degrees = Vector3(0, -90, 0)
 paint = 1
-position = Vector3(-15,0,5)
-rotation_degrees = Vector3(0,90,0)
-[node name="taxi_55" parent="." instance=ExtResource("taxi")]
-position = Vector3(-7,0,23)
-rotation_degrees = Vector3(0,0,0)
-[node name="sedan_56" parent="." instance=ExtResource("sedan")]
-position = Vector3(12,0,-20)
-rotation_degrees = Vector3(0,0,0)
-[node name="streetlight_57" parent="." instance=ExtResource("streetlight")]
-position = Vector3(-1.05,0,-5.9)
-rotation_degrees = Vector3(0,0,0)
-[node name="streetlight_58" parent="." instance=ExtResource("streetlight")]
-position = Vector3(12.55,0,-2.2)
-rotation_degrees = Vector3(0,0,0)
-[node name="streetlight_59" parent="." instance=ExtResource("streetlight")]
-position = Vector3(-4,0,10)
-rotation_degrees = Vector3(0,0,0)
-[node name="streetlight_60" parent="." instance=ExtResource("streetlight")]
-position = Vector3(14,0,11)
-rotation_degrees = Vector3(0,0,0)
-[node name="streetlight_61" parent="." instance=ExtResource("streetlight")]
-position = Vector3(-18,0,12)
-rotation_degrees = Vector3(0,0,0)
-[node name="streetlight_62" parent="." instance=ExtResource("streetlight")]
-position = Vector3(17,0,-10)
-rotation_degrees = Vector3(0,0,0)
-[node name="streetlight_63" parent="." instance=ExtResource("streetlight")]
-position = Vector3(3,0,18)
-rotation_degrees = Vector3(0,0,0)
-[node name="playground_64" parent="." instance=ExtResource("playground")]
-position = Vector3(-8,0,5)
-rotation_degrees = Vector3(0,0,0)
-[node name="bars_65" parent="." instance=ExtResource("bars")]
-position = Vector3(-8,0,8)
-rotation_degrees = Vector3(0,0,0)
-[node name="dumpster_66" parent="." instance=ExtResource("dumpster")]
-position = Vector3(-5.8,0,-7.25)
-rotation_degrees = Vector3(0,0,0)
-[node name="dumpster_67" parent="." instance=ExtResource("dumpster")]
-position = Vector3(-7.5,0,-7.25)
-rotation_degrees = Vector3(0,0,0)
+[node name="Car1" instance=ExtResource("car") parent="."]
+position = Vector3(-15.5, 0, 2)
+rotation_degrees = Vector3(0, -90, 0)
+paint = 0
+[node name="Car2" instance=ExtResource("car") parent="."]
+position = Vector3(14, 0, -3)
+rotation_degrees = Vector3(0, -90, 0)
+paint = 0
+[node name="Car3" instance=ExtResource("car") parent="."]
+position = Vector3(19, 0, 19)
+paint = 1
+[node name="Light0" instance=ExtResource("streetlight") parent="."]
+position = Vector3(4.6, 0, 8.9)
+[node name="Light1" instance=ExtResource("streetlight") parent="."]
+position = Vector3(-12.5, 0, 6.8)
+[node name="Light2" instance=ExtResource("streetlight") parent="."]
+position = Vector3(-12, 0, -12.5)
+[node name="Light3" instance=ExtResource("streetlight") parent="."]
+position = Vector3(17.5, 0, -8.6)
+[node name="Light4" instance=ExtResource("streetlight") parent="."]
+position = Vector3(11, 0, 20)
+[node name="Garden0" type="MeshInstance3D" parent="Ground" groups=["grass"]]
+position = Vector3(-13, 0.006, -15.55)
+mesh = SubResource("Item16")
+cast_shadow = 0
+[node name="Plant0_0" instance=ExtResource("bush") parent="."]
+position = Vector3(-16.7, 0, -15.55)
+[node name="Plant0_1" instance=ExtResource("sapling") parent="."]
+position = Vector3(-15.1, 0, -15.55)
+[node name="Plant0_2" instance=ExtResource("bush") parent="."]
+position = Vector3(-13.5, 0, -15.55)
+[node name="Plant0_3" instance=ExtResource("bush") parent="."]
+position = Vector3(-11.9, 0, -15.55)
+[node name="Plant0_4" instance=ExtResource("bush") parent="."]
+position = Vector3(-10.3, 0, -15.55)
+[node name="Garden1" type="MeshInstance3D" parent="Ground" groups=["grass"]]
+position = Vector3(14.45, 0.006, -15.55)
+mesh = SubResource("Item17")
+cast_shadow = 0
+[node name="Plant1_0" instance=ExtResource("bush") parent="."]
+position = Vector3(12.75, 0, -15.55)
+[node name="Plant1_1" instance=ExtResource("sapling") parent="."]
+position = Vector3(14.35, 0, -15.55)
+[node name="Plant1_2" instance=ExtResource("bush") parent="."]
+position = Vector3(15.95, 0, -15.55)
+[node name="Garden2" type="MeshInstance3D" parent="Ground" groups=["grass"]]
+position = Vector3(25.8, 0.006, -15.55)
+mesh = SubResource("Item17")
+cast_shadow = 0
+[node name="Plant2_0" instance=ExtResource("bush") parent="."]
+position = Vector3(24.1, 0, -15.55)
+[node name="Plant2_1" instance=ExtResource("sapling") parent="."]
+position = Vector3(25.7, 0, -15.55)
+[node name="Plant2_2" instance=ExtResource("bush") parent="."]
+position = Vector3(27.3, 0, -15.55)
+[node name="Garden3" type="MeshInstance3D" parent="Ground" groups=["grass"]]
+position = Vector3(-20.62, 0.006, 0.2)
+mesh = SubResource("Item18")
+cast_shadow = 0
+[node name="Plant3_0" instance=ExtResource("bush") parent="."]
+position = Vector3(-20.62, 0, -3.9)
+[node name="Plant3_1" instance=ExtResource("sapling") parent="."]
+position = Vector3(-20.62, 0, -2.3)
+[node name="Plant3_2" instance=ExtResource("bush") parent="."]
+position = Vector3(-20.62, 0, -0.7)
+[node name="Plant3_3" instance=ExtResource("bush") parent="."]
+position = Vector3(-20.62, 0, 0.9)
+[node name="Plant3_4" instance=ExtResource("bush") parent="."]
+position = Vector3(-20.62, 0, 2.5)
+[node name="Plant3_5" instance=ExtResource("bush") parent="."]
+position = Vector3(-20.62, 0, 4.1)
+[node name="Garden4" type="MeshInstance3D" parent="Ground" groups=["grass"]]
+position = Vector3(-20.62, 0.006, 14.6)
+mesh = SubResource("Item19")
+cast_shadow = 0
+[node name="Plant4_0" instance=ExtResource("bush") parent="."]
+position = Vector3(-20.62, 0, 13)
+[node name="Plant4_1" instance=ExtResource("sapling") parent="."]
+position = Vector3(-20.62, 0, 14.6)
+[node name="Garden5" type="MeshInstance3D" parent="Ground" groups=["grass"]]
+position = Vector3(-17, 0.006, -11.7)
+mesh = SubResource("Item20")
+cast_shadow = 0
+[node name="Plant5_0" instance=ExtResource("bush") parent="."]
+position = Vector3(-17.4, 0, -11.7)
+[node name="Shrub0" instance=ExtResource("bush") parent="."]
+position = Vector3(7, 0, 3.6)
+[node name="Shrub1" instance=ExtResource("bush") parent="."]
+position = Vector3(8.7, 0, 3.6)
+[node name="Shrub2" instance=ExtResource("bush") parent="."]
+position = Vector3(10.4, 0, 3.6)
+[node name="Shrub3" instance=ExtResource("bush") parent="."]
+position = Vector3(19, 0, 3.5)
+[node name="Shrub4" instance=ExtResource("bush") parent="."]
+position = Vector3(21, 0, -11)
+[node name="Shrub5" instance=ExtResource("bush") parent="."]
+position = Vector3(21.7, 0, -10)
+[node name="Shrub6" instance=ExtResource("bush") parent="."]
+position = Vector3(22.5, 0, -9)
+[node name="Shrub7" instance=ExtResource("bush") parent="."]
+position = Vector3(-12, 0, 15)
+[node name="Shrub8" instance=ExtResource("bush") parent="."]
+position = Vector3(-11.2, 0, 15)
+[node name="Fence0" type="StaticBody3D" parent="."]
+position = Vector3(-8.4, 0, -8)
+collision_layer = 2
+[node name="Barrier" type="CollisionShape3D" parent="Fence0"]
+position = Vector3(0, 0.37, 0)
+shape = SubResource("Item21")
+[node name="Rails" type="MeshInstance3D" parent="Fence0"]
+position = Vector3(0, 0.39, 0)
+mesh = SubResource("Item22")
+[node name="Post-1" type="MeshInstance3D" parent="Fence0"]
+position = Vector3(-2, 0.4, 0)
+mesh = SubResource("Item24")
+[node name="Post1" type="MeshInstance3D" parent="Fence0"]
+position = Vector3(2, 0.4, 0)
+mesh = SubResource("Item24")
+[node name="Top" type="MeshInstance3D" parent="Fence0"]
+position = Vector3(0, 0.73, 0)
+mesh = SubResource("Item26")
+[node name="Fence1" type="StaticBody3D" parent="."]
+position = Vector3(-0.5, 0, -8)
+collision_layer = 2
+[node name="Barrier" type="CollisionShape3D" parent="Fence1"]
+position = Vector3(0, 0.37, 0)
+shape = SubResource("Item27")
+[node name="Rails" type="MeshInstance3D" parent="Fence1"]
+position = Vector3(0, 0.39, 0)
+mesh = SubResource("Item28")
+[node name="Post-1" type="MeshInstance3D" parent="Fence1"]
+position = Vector3(-2.5, 0.4, 0)
+mesh = SubResource("Item24")
+[node name="Post1" type="MeshInstance3D" parent="Fence1"]
+position = Vector3(2.5, 0.4, 0)
+mesh = SubResource("Item24")
+[node name="Top" type="MeshInstance3D" parent="Fence1"]
+position = Vector3(0, 0.73, 0)
+mesh = SubResource("Item29")
+[node name="Fence2" type="StaticBody3D" parent="."]
+position = Vector3(-13, 0, -2.5)
+rotation_degrees = Vector3(0, 90, 0)
+collision_layer = 2
+[node name="Barrier" type="CollisionShape3D" parent="Fence2"]
+position = Vector3(0, 0.37, 0)
+shape = SubResource("Item30")
+[node name="Rails" type="MeshInstance3D" parent="Fence2"]
+position = Vector3(0, 0.39, 0)
+mesh = SubResource("Item31")
+[node name="Post-1" type="MeshInstance3D" parent="Fence2"]
+position = Vector3(-3.5, 0.4, 0)
+mesh = SubResource("Item24")
+[node name="Post1" type="MeshInstance3D" parent="Fence2"]
+position = Vector3(3.5, 0.4, 0)
+mesh = SubResource("Item24")
+[node name="Top" type="MeshInstance3D" parent="Fence2"]
+position = Vector3(0, 0.73, 0)
+mesh = SubResource("Item32")
+[node name="Fence3" type="StaticBody3D" parent="."]
+position = Vector3(-13, 0, 8.5)
+rotation_degrees = Vector3(0, 90, 0)
+collision_layer = 2
+[node name="Barrier" type="CollisionShape3D" parent="Fence3"]
+position = Vector3(0, 0.37, 0)
+shape = SubResource("Item33")
+[node name="Rails" type="MeshInstance3D" parent="Fence3"]
+position = Vector3(0, 0.39, 0)
+mesh = SubResource("Item34")
+[node name="Post-1" type="MeshInstance3D" parent="Fence3"]
+position = Vector3(-3, 0.4, 0)
+mesh = SubResource("Item24")
+[node name="Post1" type="MeshInstance3D" parent="Fence3"]
+position = Vector3(3, 0.4, 0)
+mesh = SubResource("Item24")
+[node name="Top" type="MeshInstance3D" parent="Fence3"]
+position = Vector3(0, 0.73, 0)
+mesh = SubResource("Item35")
+[node name="Fence4" type="StaticBody3D" parent="."]
+position = Vector3(-13, 0, -14.25)
+collision_layer = 2
+[node name="Barrier" type="CollisionShape3D" parent="Fence4"]
+position = Vector3(0, 0.37, 0)
+shape = SubResource("Item36")
+[node name="Rails" type="MeshInstance3D" parent="Fence4"]
+position = Vector3(0, 0.39, 0)
+mesh = SubResource("Item37")
+[node name="Post-1" type="MeshInstance3D" parent="Fence4"]
+position = Vector3(-4.5, 0.4, 0)
+mesh = SubResource("Item24")
+[node name="Post1" type="MeshInstance3D" parent="Fence4"]
+position = Vector3(4.5, 0.4, 0)
+mesh = SubResource("Item24")
+[node name="Top" type="MeshInstance3D" parent="Fence4"]
+position = Vector3(0, 0.73, 0)
+mesh = SubResource("Item38")
+[node name="Fence5" type="StaticBody3D" parent="."]
+position = Vector3(14.45, 0, -14.25)
+collision_layer = 2
+[node name="Barrier" type="CollisionShape3D" parent="Fence5"]
+position = Vector3(0, 0.37, 0)
+shape = SubResource("Item27")
+[node name="Rails" type="MeshInstance3D" parent="Fence5"]
+position = Vector3(0, 0.39, 0)
+mesh = SubResource("Item28")
+[node name="Post-1" type="MeshInstance3D" parent="Fence5"]
+position = Vector3(-2.5, 0.4, 0)
+mesh = SubResource("Item24")
+[node name="Post1" type="MeshInstance3D" parent="Fence5"]
+position = Vector3(2.5, 0.4, 0)
+mesh = SubResource("Item24")
+[node name="Top" type="MeshInstance3D" parent="Fence5"]
+position = Vector3(0, 0.73, 0)
+mesh = SubResource("Item29")
+[node name="Fence6" type="StaticBody3D" parent="."]
+position = Vector3(25.8, 0, -14.25)
+collision_layer = 2
+[node name="Barrier" type="CollisionShape3D" parent="Fence6"]
+position = Vector3(0, 0.37, 0)
+shape = SubResource("Item27")
+[node name="Rails" type="MeshInstance3D" parent="Fence6"]
+position = Vector3(0, 0.39, 0)
+mesh = SubResource("Item28")
+[node name="Post-1" type="MeshInstance3D" parent="Fence6"]
+position = Vector3(-2.5, 0.4, 0)
+mesh = SubResource("Item24")
+[node name="Post1" type="MeshInstance3D" parent="Fence6"]
+position = Vector3(2.5, 0.4, 0)
+mesh = SubResource("Item24")
+[node name="Top" type="MeshInstance3D" parent="Fence6"]
+position = Vector3(0, 0.73, 0)
+mesh = SubResource("Item29")
+[node name="Fence7" type="StaticBody3D" parent="."]
+position = Vector3(-19.34, 0, 0.2)
+rotation_degrees = Vector3(0, 90, 0)
+collision_layer = 2
+[node name="Barrier" type="CollisionShape3D" parent="Fence7"]
+position = Vector3(0, 0.37, 0)
+shape = SubResource("Item39")
+[node name="Rails" type="MeshInstance3D" parent="Fence7"]
+position = Vector3(0, 0.39, 0)
+mesh = SubResource("Item40")
+[node name="Post-1" type="MeshInstance3D" parent="Fence7"]
+position = Vector3(-4.9, 0.4, 0)
+mesh = SubResource("Item24")
+[node name="Post1" type="MeshInstance3D" parent="Fence7"]
+position = Vector3(4.9, 0.4, 0)
+mesh = SubResource("Item24")
+[node name="Top" type="MeshInstance3D" parent="Fence7"]
+position = Vector3(0, 0.73, 0)
+mesh = SubResource("Item41")
+[node name="Fence8" type="StaticBody3D" parent="."]
+position = Vector3(-19.34, 0, 14.6)
+rotation_degrees = Vector3(0, 90, 0)
+collision_layer = 2
+[node name="Barrier" type="CollisionShape3D" parent="Fence8"]
+position = Vector3(0, 0.37, 0)
+shape = SubResource("Item42")
+[node name="Rails" type="MeshInstance3D" parent="Fence8"]
+position = Vector3(0, 0.39, 0)
+mesh = SubResource("Item43")
+[node name="Post-1" type="MeshInstance3D" parent="Fence8"]
+position = Vector3(-2.4, 0.4, 0)
+mesh = SubResource("Item24")
+[node name="Post1" type="MeshInstance3D" parent="Fence8"]
+position = Vector3(2.4, 0.4, 0)
+mesh = SubResource("Item24")
+[node name="Top" type="MeshInstance3D" parent="Fence8"]
+position = Vector3(0, 0.73, 0)
+mesh = SubResource("Item44")
+[node name="Fence9" type="StaticBody3D" parent="."]
+position = Vector3(-17, 0, -10.65)
+collision_layer = 2
+[node name="Barrier" type="CollisionShape3D" parent="Fence9"]
+position = Vector3(0, 0.37, 0)
+shape = SubResource("Item45")
+[node name="Rails" type="MeshInstance3D" parent="Fence9"]
+position = Vector3(0, 0.39, 0)
+mesh = SubResource("Item46")
+[node name="Post-1" type="MeshInstance3D" parent="Fence9"]
+position = Vector3(-1.2, 0.4, 0)
+mesh = SubResource("Item24")
+[node name="Post1" type="MeshInstance3D" parent="Fence9"]
+position = Vector3(1.2, 0.4, 0)
+mesh = SubResource("Item24")
+[node name="Top" type="MeshInstance3D" parent="Fence9"]
+position = Vector3(0, 0.73, 0)
+mesh = SubResource("Item47")
+[node name="Curb0_0" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-12.5, 0.06, -8)
+mesh = SubResource("Item49")
+[node name="Curb0_1" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-11.5, 0.06, -8)
+mesh = SubResource("Item51")
+[node name="Curb0_2" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-10.5, 0.06, -8)
+mesh = SubResource("Item49")
+[node name="Curb0_3" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-9.5, 0.06, -8)
+mesh = SubResource("Item51")
+[node name="Curb0_4" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-8.5, 0.06, -8)
+mesh = SubResource("Item49")
+[node name="Curb0_5" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-7.5, 0.06, -8)
+mesh = SubResource("Item51")
+[node name="Curb0_6" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-6.5, 0.06, -8)
+mesh = SubResource("Item49")
+[node name="Curb0_7" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-5.5, 0.06, -8)
+mesh = SubResource("Item51")
+[node name="Curb0_8" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-4.5, 0.06, -8)
+mesh = SubResource("Item49")
+[node name="Curb0_9" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-3.5, 0.06, -8)
+mesh = SubResource("Item51")
+[node name="Curb0_10" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-2.5, 0.06, -8)
+mesh = SubResource("Item49")
+[node name="Curb0_11" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-1.5, 0.06, -8)
+mesh = SubResource("Item51")
+[node name="Curb0_12" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-0.5, 0.06, -8)
+mesh = SubResource("Item49")
+[node name="Curb0_13" type="MeshInstance3D" parent="Ground"]
+position = Vector3(0.5, 0.06, -8)
+mesh = SubResource("Item51")
+[node name="Curb0_14" type="MeshInstance3D" parent="Ground"]
+position = Vector3(1.5, 0.06, -8)
+mesh = SubResource("Item49")
+[node name="Curb0_15" type="MeshInstance3D" parent="Ground"]
+position = Vector3(2.5, 0.06, -8)
+mesh = SubResource("Item51")
+[node name="Curb0_16" type="MeshInstance3D" parent="Ground"]
+position = Vector3(3.5, 0.06, -8)
+mesh = SubResource("Item49")
+[node name="Curb0_17" type="MeshInstance3D" parent="Ground"]
+position = Vector3(4.5, 0.06, -8)
+mesh = SubResource("Item51")
+[node name="Curb0_18" type="MeshInstance3D" parent="Ground"]
+position = Vector3(5.5, 0.06, -8)
+mesh = SubResource("Item49")
+[node name="Curb0_19" type="MeshInstance3D" parent="Ground"]
+position = Vector3(6.5, 0.06, -8)
+mesh = SubResource("Item51")
+[node name="Curb0_20" type="MeshInstance3D" parent="Ground"]
+position = Vector3(7.5, 0.06, -8)
+mesh = SubResource("Item49")
+[node name="Curb0_21" type="MeshInstance3D" parent="Ground"]
+position = Vector3(8.5, 0.06, -8)
+mesh = SubResource("Item51")
+[node name="Curb0_22" type="MeshInstance3D" parent="Ground"]
+position = Vector3(9.5, 0.06, -8)
+mesh = SubResource("Item49")
+[node name="Curb0_23" type="MeshInstance3D" parent="Ground"]
+position = Vector3(10.5, 0.06, -8)
+mesh = SubResource("Item51")
+[node name="Curb1_0" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, -7.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb1_1" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, -6.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb1_2" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, -5.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb1_3" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, -4.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb1_4" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, -3.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb1_5" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, -2.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb1_6" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, -1.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb1_7" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, -0.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb1_8" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, 0.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb1_9" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, 1.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb1_10" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, 2.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb1_11" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, 3.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb1_12" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, 4.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb1_13" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, 5.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb1_14" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, 6.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb1_15" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, 7.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb1_16" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, 8.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb1_17" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, 9.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb1_18" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, 10.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb1_19" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, 11.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb1_20" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, 12.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb1_21" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, 13.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb1_22" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, 14.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb1_23" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, 15.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb2_0" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-12.5, 0.06, 16)
+mesh = SubResource("Item49")
+[node name="Curb2_1" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-11.5, 0.06, 16)
+mesh = SubResource("Item51")
+[node name="Curb2_2" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-10.5, 0.06, 16)
+mesh = SubResource("Item49")
+[node name="Curb2_3" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-9.5, 0.06, 16)
+mesh = SubResource("Item51")
+[node name="Curb2_4" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-8.5, 0.06, 16)
+mesh = SubResource("Item49")
+[node name="Curb2_5" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-7.5, 0.06, 16)
+mesh = SubResource("Item51")
+[node name="Curb2_6" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-6.5, 0.06, 16)
+mesh = SubResource("Item49")
+[node name="Curb2_7" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-5.5, 0.06, 16)
+mesh = SubResource("Item51")
+[node name="Curb2_8" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-4.5, 0.06, 16)
+mesh = SubResource("Item49")
+[node name="Curb2_9" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-3.5, 0.06, 16)
+mesh = SubResource("Item51")
+[node name="Curb2_10" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-2.5, 0.06, 16)
+mesh = SubResource("Item49")
+[node name="Curb2_11" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-1.5, 0.06, 16)
+mesh = SubResource("Item51")
+[node name="Curb2_12" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-0.5, 0.06, 16)
+mesh = SubResource("Item49")
+[node name="Curb2_13" type="MeshInstance3D" parent="Ground"]
+position = Vector3(0.5, 0.06, 16)
+mesh = SubResource("Item51")
+[node name="Curb2_14" type="MeshInstance3D" parent="Ground"]
+position = Vector3(1.5, 0.06, 16)
+mesh = SubResource("Item49")
+[node name="Curb2_15" type="MeshInstance3D" parent="Ground"]
+position = Vector3(2.5, 0.06, 16)
+mesh = SubResource("Item51")
+[node name="Curb2_16" type="MeshInstance3D" parent="Ground"]
+position = Vector3(3.5, 0.06, 16)
+mesh = SubResource("Item49")
+[node name="Curb2_17" type="MeshInstance3D" parent="Ground"]
+position = Vector3(4.5, 0.06, 16)
+mesh = SubResource("Item51")
+[node name="Curb2_18" type="MeshInstance3D" parent="Ground"]
+position = Vector3(5.5, 0.06, 16)
+mesh = SubResource("Item49")
+[node name="Curb2_19" type="MeshInstance3D" parent="Ground"]
+position = Vector3(6.5, 0.06, 16)
+mesh = SubResource("Item51")
+[node name="Curb2_20" type="MeshInstance3D" parent="Ground"]
+position = Vector3(7.5, 0.06, 16)
+mesh = SubResource("Item49")
+[node name="Curb2_21" type="MeshInstance3D" parent="Ground"]
+position = Vector3(8.5, 0.06, 16)
+mesh = SubResource("Item51")
+[node name="Curb2_22" type="MeshInstance3D" parent="Ground"]
+position = Vector3(9.5, 0.06, 16)
+mesh = SubResource("Item49")
+[node name="Curb2_23" type="MeshInstance3D" parent="Ground"]
+position = Vector3(10.5, 0.06, 16)
+mesh = SubResource("Item51")
+[node name="Curb3_0" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, -7.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb3_1" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, -6.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb3_2" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, -5.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb3_3" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, -4.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb3_4" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, -3.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb3_5" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, -2.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb3_6" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, -1.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb3_7" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, -0.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb3_8" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, 0.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb3_9" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, 1.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb3_10" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, 2.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb3_11" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, 3.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb3_12" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, 4.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb3_13" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, 5.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb3_14" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, 6.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb3_15" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, 7.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb3_16" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, 8.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb3_17" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, 9.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb3_18" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, 10.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb3_19" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, 11.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb3_20" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, 12.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb3_21" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, 13.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb3_22" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, 14.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb3_23" type="MeshInstance3D" parent="Ground"]
+position = Vector3(11, 0.06, 15.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb4_0" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-17, 0.06, -14.1)
+mesh = SubResource("Item49")
+[node name="Curb4_1" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-16, 0.06, -14.1)
+mesh = SubResource("Item51")
+[node name="Curb4_2" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-15, 0.06, -14.1)
+mesh = SubResource("Item49")
+[node name="Curb4_3" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-14, 0.06, -14.1)
+mesh = SubResource("Item51")
+[node name="Curb4_4" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-13, 0.06, -14.1)
+mesh = SubResource("Item49")
+[node name="Curb4_5" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-12, 0.06, -14.1)
+mesh = SubResource("Item51")
+[node name="Curb4_6" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-11, 0.06, -14.1)
+mesh = SubResource("Item49")
+[node name="Curb4_7" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-10, 0.06, -14.1)
+mesh = SubResource("Item51")
+[node name="Curb4_8" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-9, 0.06, -14.1)
+mesh = SubResource("Item49")
+[node name="Curb5_0" type="MeshInstance3D" parent="Ground"]
+position = Vector3(12.5, 0.06, -14.1)
+mesh = SubResource("Item49")
+[node name="Curb5_1" type="MeshInstance3D" parent="Ground"]
+position = Vector3(13.5, 0.06, -14.1)
+mesh = SubResource("Item51")
+[node name="Curb5_2" type="MeshInstance3D" parent="Ground"]
+position = Vector3(14.5, 0.06, -14.1)
+mesh = SubResource("Item49")
+[node name="Curb5_3" type="MeshInstance3D" parent="Ground"]
+position = Vector3(15.5, 0.06, -14.1)
+mesh = SubResource("Item51")
+[node name="Curb5_4" type="MeshInstance3D" parent="Ground"]
+position = Vector3(16.5, 0.06, -14.1)
+mesh = SubResource("Item49")
+[node name="Curb6_0" type="MeshInstance3D" parent="Ground"]
+position = Vector3(23.8, 0.06, -14.1)
+mesh = SubResource("Item49")
+[node name="Curb6_1" type="MeshInstance3D" parent="Ground"]
+position = Vector3(24.8, 0.06, -14.1)
+mesh = SubResource("Item51")
+[node name="Curb6_2" type="MeshInstance3D" parent="Ground"]
+position = Vector3(25.8, 0.06, -14.1)
+mesh = SubResource("Item49")
+[node name="Curb6_3" type="MeshInstance3D" parent="Ground"]
+position = Vector3(26.8, 0.06, -14.1)
+mesh = SubResource("Item51")
+[node name="Curb6_4" type="MeshInstance3D" parent="Ground"]
+position = Vector3(27.8, 0.06, -14.1)
+mesh = SubResource("Item49")
+[node name="Curb7_0" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-19.2, 0.06, -4.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb7_1" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-19.2, 0.06, -3.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb7_2" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-19.2, 0.06, -2.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb7_3" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-19.2, 0.06, -1.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb7_4" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-19.2, 0.06, -0.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb7_5" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-19.2, 0.06, 0.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb7_6" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-19.2, 0.06, 1.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb7_7" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-19.2, 0.06, 2.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb7_8" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-19.2, 0.06, 3.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb7_9" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-19.2, 0.06, 4.5)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb8_0" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-19.2, 0.06, 12.6)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb8_1" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-19.2, 0.06, 13.6)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb8_2" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-19.2, 0.06, 14.6)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Curb8_3" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-19.2, 0.06, 15.6)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item51")
+[node name="Curb8_4" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-19.2, 0.06, 16.6)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Item49")
+[node name="Neighbours" instance=ExtResource("people") parent="."]
+position = Vector3(0, 0, 0)
+[node name="Hum" type="AudioStreamPlayer3D" parent="Substation"]
+position = Vector3(0,1.6,0)
+stream = ExtResource("s_Hum")
+volume_db = -17
+unit_size = 3.0
+max_distance = 13
+autoplay = false
 
-[node name="RugPothole" parent="." instance=ExtResource("rug")]
-position = Vector3(1.4,0.007,-2.9)
-rotation_degrees = Vector3(0,83,0)
+[node name="Pigeons" type="AudioStreamPlayer3D" parent="Dovecote"]
+position = Vector3(0,3.7,0)
+stream = ExtResource("s_Pigeons")
+volume_db = -9
+unit_size = 3.0
+max_distance = 18
+autoplay = false
 
-[node name="Substation" parent="." instance=ExtResource("substation")]
-position = Vector3(-9,0,-4.2)
-
-[node name="Dovecote" parent="." instance=ExtResource("loft")]
-position = Vector3(-4.15,0,-4.15)
+[node name="Creak" type="AudioStreamPlayer3D" parent="playground_64"]
+position = Vector3(0,2.6,0)
+stream = ExtResource("s_Creak")
+volume_db = -9
+unit_size = 3.0
+max_distance = 16
+autoplay = false
