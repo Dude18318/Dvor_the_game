@@ -79,3 +79,15 @@ references/cars.png содержит белый и синий седаны по 
 
 ## Сосед в окне
 В arch_block.tscn узел Smoker занимает правое окно второго этажа на панели WestWindows. Для пересборки атласа из references/smoker.png запустите Godot с параметрами `--headless --script tools/sprites/smoker.gd`. Скрипт выпрямляет 16 кадров, длительность каждого задаётся в scripts/world/smoker.gd.
+
+## Айтишник
+
+Исходники лежат в references/it_guy. Для пересборки assets/characters/it_guy/atlas.png выполните из корня проекта `godot --headless --script tools/sprites/it_guy.gd`, затем `godot --headless --import`. Портрет хранится отдельно. Строки атласа идут в порядке se, s, n, e, ne. Левые направления отражает контроллер. Размер ячейки 144 × 232, нижние две строки пикселей оставлены под привязку стоп.
+
+Первый столбец содержит позу покоя. В цикле se девять кадров, первые четыре по 100 мс, остальные по 80 мс. В других направлениях восемь кадров по 100 мс. Длительности заданы в resources/characters/it_guy.tres.
+
+### Ноутбук
+
+После 8 секунд покоя контроллер запускает необязательную анимацию `idle_action` из SpriteFrames героя. Для Айтишника она занимает 9 секунд. Направление героя сохраняется. Движение, смена героя и переход между локациями прерывают действие.
+
+Команда `godot --headless --script tools/sprites/laptop.gd` собирает 16 поз из references/it_guy/laptop.png в assets/characters/it_guy/laptop.png. Длительности и повторные нажатия заданы в resources/characters/it_guy.tres. После пересборки выполните импорт.

@@ -75,6 +75,7 @@ func run() -> void:
 			await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png("res://docs/krasavchik.png")
 		player.switch_hero()
+		player.switch_hero()
 		Input.action_press("up")
 		Input.action_press("right")
 		for i in range(14):
@@ -211,13 +212,39 @@ func run() -> void:
 	root.push_input(release, true)
 	await physics_frame
 	check(not player.routing, "portrait click does not move player")
-	check(player.hero.display_name == "Обрыган" and player.hero.health == 73 and portrait.texture == original, "portrait switches back")
+	check(player.hero.display_name == "Айтишник" and portrait.texture == player.hero.portrait, "portrait selects IT guy")
+	check(game.hud.get_node("Stats/Row/Values/Hero").text.begins_with("АЙТИШНИК"), "IT guy HUD")
+	for i in range(8):
+		var key: String = ["e","se","s","se","e","ne","n","ne"][i]
+		player.animate(Vector2.RIGHT.rotated(i * PI / 4), "walk")
+		check(player.sprite.animation == StringName("walk_" + key) and player.sprite.flip_h == (i in [3,4,5]), "IT walk " + str(i))
+		var cycle := 0.0
+		var frames: SpriteFrames = player.sprite.sprite_frames
+		for j in frames.get_frame_count(player.sprite.animation):
+			cycle += frames.get_frame_duration(player.sprite.animation, j) / frames.get_animation_speed(player.sprite.animation)
+		check(is_equal_approx(cycle, 0.8), "IT stride timing " + str(i))
+		player.animate(Vector2.ZERO, "idle")
+		check(player.sprite.animation == StringName("idle_" + key) and player.sprite.flip_h == (i in [3,4,5]), "IT idle " + str(i))
 	var tab_up := tab.duplicate() as InputEventKey
 	tab_up.pressed = false
 	root.push_input(tab_up.duplicate(), true)
 	root.push_input(tab.duplicate(), true)
+	check(player.hero.display_name == "Обрыган" and player.hero.health == 73 and portrait.texture == original, "Tab wraps to Obrygan")
+	root.push_input(tab_up.duplicate(), true)
+	root.push_input(tab.duplicate(), true)
 	root.push_input(tab_up.duplicate(), true)
 	check(player.hero.stamina == 61 and game.hud.get_node("Slots/Row").get_child_count() == 4, "stats retained and slots stable")
+	player.navigate(Vector3.ZERO)
+	await physics_frame
+	var target: Vector3 = player.agent.target_position
+	root.push_input(tab.duplicate(), true)
+	root.push_input(tab_up.duplicate(), true)
+	check(player.hero.display_name == "Айтишник" and player.routing and player.agent.target_position == target, "Tab selects IT guy on route")
+	for i in 70:
+		await physics_frame
+	check(player.position.distance_to(target) < 0.45, "IT guy finishes route")
+	await check_laptop(player)
+	player.switch_hero()
 	var swings := game.get_node("Yard/playground_64")
 	var pivot := swings.get_node("Left") as Node3D
 	var board := pivot.get_node("Seat") as Node3D
@@ -233,6 +260,7 @@ func run() -> void:
 	check(not is_equal_approx(pivot.rotation.z, other.rotation.z), "independent seats")
 	var laundry_mesh := game.get_node("Yard/Laundry/Artwork") as MeshInstance3D
 	check(laundry_mesh.mesh.subdivide_width > 1 and laundry_mesh.mesh.subdivide_depth > 1, "fabric mesh")
+	await check_arrival(game, Vector3(-2,0,1))
 	await check_apartment(game)
 	game.set_mode(1)
 	check(not player.exploring,"mode")
@@ -243,6 +271,66 @@ func run() -> void:
 		OS.delay_msec(30)
 		await process_frame
 	quit(failures)
+
+func check_laptop(player: CharacterBody3D) -> void:
+	var sprite: AnimatedSprite3D = player.sprite
+	player.cancel_idle()
+	player.animate(Vector2.LEFT, "idle")
+	var start := player.position
+	for i in 475:
+		await physics_frame
+	check(sprite.animation == &"idle_e" and sprite.flip_h, "laptop waits eight seconds")
+	for i in 10:
+		await physics_frame
+	check(sprite.animation == &"idle_action" and not sprite.flip_h, "laptop faces camera")
+	for i in 300:
+		await physics_frame
+	check(sprite.animation == &"idle_action" and sprite.frame in range(8,40), "typing")
+	for i in 265:
+		await physics_frame
+	check(sprite.animation == &"idle_e" and sprite.flip_h and player.position.distance_to(start) < 0.01, "laptop restores facing and position")
+	player.idle_seconds = 8.0
+	await physics_frame
+	Input.action_press("right")
+	await physics_frame
+	await physics_frame
+	Input.action_release("right")
+	check(sprite.animation == &"walk_e", "walking interrupts laptop")
+	await physics_frame
+	await physics_frame
+	player.idle_seconds = 8.0
+	await physics_frame
+	player.navigate(start)
+	check(sprite.animation.begins_with("idle_") and sprite.animation != &"idle_action" and player.idle_seconds == 0.0, "route interrupts laptop")
+	await physics_frame
+	player.idle_seconds = 8.0
+	await physics_frame
+	player.switch_hero()
+	check(player.hero.display_name == "Обрыган" and sprite.animation != &"idle_action" and player.idle_seconds == 0.0, "switch interrupts laptop")
+
+func check_arrival(game: Node3D, goal: Vector3) -> void:
+	var player: CharacterBody3D = game.player
+	var nav_map := player.get_world_3d().navigation_map
+	var start := player.global_position
+	for i in player.roster.size():
+		var point := NavigationServer3D.map_get_closest_point(nav_map, start if i == 1 else goal)
+		player.navigate(point)
+		for step in 240:
+			await physics_frame
+			if not player.routing:
+				break
+		await physics_frame
+		var pos := player.global_position
+		var anim: StringName = player.sprite.animation
+		var flip: bool = player.sprite.flip_h
+		var stable: bool = not player.routing and anim.begins_with("idle_")
+		for step in 60:
+			await physics_frame
+			var drift := player.global_position - pos
+			stable = stable and Vector2(drift.x, drift.z).length() < 0.001
+			stable = stable and player.sprite.animation == anim and player.sprite.flip_h == flip
+		check(stable and pos.distance_to(point) < 0.3, "stable arrival " + player.hero.display_name + (" indoors" if game.indoors else " outside"))
+		player.switch_hero()
 
 func check_apartment(game: Node3D) -> void:
 	var hero: CharacterBody3D = game.player
@@ -264,8 +352,10 @@ func check_apartment(game: Node3D) -> void:
 		await physics_frame
 		check(game.indoors and game.apartment.visible and hero.hero == original, "enter flat")
 		if marker == game.entrances[0]:
+			await check_arrival(game, game.apartment.to_global(Vector3(-4.75,0,0.65)))
 			hero.switch_hero()
 			var active: Resource = hero.hero
+			check(active.display_name == "Айтишник", "IT guy in apartment")
 			for goal: Vector3 in [Vector3(-4.75,0,0.65),Vector3(0.3,0,-4.6),Vector3(4.24,0,1),Vector3(0.45,0,4.92),Vector3(-0.78,0,0.28)]:
 				var point: Vector3 = game.apartment.to_global(goal)
 				var mouse := InputEventMouseButton.new()
@@ -287,6 +377,7 @@ func check_apartment(game: Node3D) -> void:
 					root.push_input(use.duplicate(), true)
 					check(game.indoors, "no exit in bedroom")
 			check(hero.hero == active,"indoor hero")
+			hero.switch_hero()
 			hero.switch_hero()
 		root.push_input(use.duplicate(), true)
 		check(not game.indoors and hero.global_position.distance_to(doorstep) < 0.05, "same doorstep")

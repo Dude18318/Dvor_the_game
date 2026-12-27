@@ -89,6 +89,7 @@ func _relocate(inside: bool, destination: Vector3) -> void:
 	apartment.visible = indoors
 	$Grid.position = apartment.position if indoors else Vector3.ZERO
 	player.routing = false
+	player.cancel_idle()
 	player.velocity = Vector3.ZERO
 	player.global_position = destination
 	player.agent.target_position = player.global_position

@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/characters/hero_profile.gd" id="profile"]
 [ext_resource type="Resource" path="res://resources/characters/obrygan_profile.tres" id="first"]
 [ext_resource type="Resource" path="res://resources/characters/krasavchik_profile.tres" id="second"]
+[ext_resource type="Resource" path="res://resources/characters/it_guy_profile.tres" id="third"]
 [sub_resource type="CapsuleShape3D" id="body"]
 radius = 0.29
 height = 1.8
@@ -25,7 +26,7 @@ top_radius = 0.3
 bottom_radius = 0.3
 [node name="Obrygan" type="CharacterBody3D"]
 script = ExtResource("1")
-roster = Array[ExtResource("profile")]([ExtResource("first"), ExtResource("second")])
+roster = Array[ExtResource("profile")]([ExtResource("first"), ExtResource("second"), ExtResource("third")])
 collision_layer = 4
 collision_mask = 3
 [node name="Collision" type="CollisionShape3D" parent="."]
